@@ -12,6 +12,9 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import dev.pambudi.moka.data.AppStore
+import dev.pambudi.moka.data.MainTab
+import dev.pambudi.moka.engine.Downloads
+import dev.pambudi.moka.engine.Notifier
 import dev.pambudi.moka.engine.Engine
 import dev.pambudi.moka.ui.AppRoot
 import dev.pambudi.moka.ui.theme.MokaTheme
@@ -49,6 +52,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun takeShared(intent: Intent?) {
+        intent?.getStringExtra(Notifier.EXTRA_RETRY)?.let { Downloads.retry(this, it) }
+        if (intent?.getStringExtra(Notifier.EXTRA_TAB) == "history" || intent?.hasExtra(Notifier.EXTRA_RETRY) == true) {
+            AppStore.requestTab(MainTab.HISTORY)
+        }
         val text = when (intent?.action) {
             Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)
             Intent.ACTION_PROCESS_TEXT -> intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()

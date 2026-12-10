@@ -182,4 +182,18 @@
     <string name="size_estimate">≈ %1$s</string>
     <string name="size_unknown">Ukuran tidak diketahui</string>
     <string name="download">Unduh</string>
+    <string name="downloading">Mengunduh…</string>
+    <string name="stage_queued">Menunggu</string>
+    <string name="stage_download">Mengunduh</string>
+    <string name="stage_cut">Memotong</string>
+    <string name="stage_convert">Mengonversi</string>
+    <string name="stage_save">Menyimpan</string>
+    <string name="saved">Tersimpan %1$s</string>
+    <string name="saved_short">Tersimpan</string>
+    <string name="seconds_left">%1$d dtk lagi</string>
+    <string name="download_cancelled">Unduhan dibatalkan</string>
+    <string name="cancel">Batal</string>
+    <string name="share">Bagikan</string>
+    <string name="channel_progress">Unduhan berjalan</string>
+    <string name="channel_result">Unduhan selesai</string>
 </resources>

@@ -424,24 +424,31 @@ private fun WorksWith() {
     }
 }
 
-/** Range and Output cards, then the actions (K2). */
+/** Range and Output cards, then the actions (K2) and the running job (K3). */
 @Composable
 internal fun EditorSection(p: ClipPhase.Ready) {
+    val context = LocalContext.current
     val editor by ClipSession.editor.collectAsStateWithLifecycle()
-    val locked = false
-    RangeCard(p, editor, locked)
-    OutputCard(p, editor, locked)
+    val jobId by ClipSession.jobId.collectAsStateWithLifecycle()
+    val library by dev.pambudi.moka.data.Library.data.collectAsStateWithLifecycle()
+    val job = jobId?.let { id -> library.jobs.firstOrNull { it.id == id } }
+    val running = job?.state?.waiting == true
+    JobCard(job, actions = null)
+    RangeCard(p, editor, running)
+    OutputCard(p, editor, running)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         PreviewButton(p, editor)
         Button(
-            onClick = {},
-            enabled = false,
+            onClick = { ClipSession.startDownload(context) },
+            enabled = editor.valid && !running,
             modifier = Modifier.weight(1f).heightIn(min = 56.dp),
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(R.string.download))
-                estimateText(p, editor)?.let {
-                    Text(stringResource(R.string.size_estimate, dev.pambudi.moka.ui.formatBytes(it)), style = MaterialTheme.typography.labelSmall)
+                Text(stringResource(if (running) R.string.downloading else R.string.download))
+                if (!running) {
+                    estimateText(p, editor)?.let {
+                        Text(stringResource(R.string.size_estimate, dev.pambudi.moka.ui.formatBytes(it)), style = MaterialTheme.typography.labelSmall)
+                    }
                 }
             }
         }

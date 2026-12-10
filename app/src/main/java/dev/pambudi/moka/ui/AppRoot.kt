@@ -131,6 +131,10 @@ private fun MainScreen(host: SnackbarHostState) {
         }
         goTo(MainTab.CLIP)
     }
+    val tabRequest by AppStore.tabRequest.collectAsStateWithLifecycle()
+    LaunchedEffect(tabRequest) {
+        tabRequest?.let { goTo(it); AppStore.requestTab(null) }
+    }
     // A shared link always lands on the Clip tab.
     val incoming by AppStore.incoming.collectAsStateWithLifecycle()
     LaunchedEffect(incoming) { if (incoming != null) goTo(MainTab.CLIP) }

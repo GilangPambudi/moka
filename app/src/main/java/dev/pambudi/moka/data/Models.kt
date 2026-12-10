@@ -31,4 +31,6 @@ data class Settings(
     /** 0 = best available. */
     val defaultHeight: Int = 1080,
     val defaultFormat: String = "mp4",
+    /** Where videos go: "movies" → Movies/Moka, "download" → Download/Moka. Audio always goes to Music/Moka. */
+    val videoDir: String = "movies",
 )

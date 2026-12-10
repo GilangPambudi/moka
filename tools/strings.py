@@ -183,6 +183,20 @@ STRINGS = {
     'size_estimate': ('≈ %1$s', '≈ %1$s'),
     'size_unknown': ('Unknown size', 'Ukuran tidak diketahui'),
     'download': ('Download', 'Unduh'),
+    'downloading': ('Downloading…', 'Mengunduh…'),
+    'stage_queued': ('Waiting', 'Menunggu'),
+    'stage_download': ('Downloading', 'Mengunduh'),
+    'stage_cut': ('Cutting', 'Memotong'),
+    'stage_convert': ('Converting', 'Mengonversi'),
+    'stage_save': ('Saving', 'Menyimpan'),
+    'saved': ('Saved %1$s', 'Tersimpan %1$s'),
+    'saved_short': ('Saved', 'Tersimpan'),
+    'seconds_left': ('%1$d s left', '%1$d dtk lagi'),
+    'download_cancelled': ('Download cancelled', 'Unduhan dibatalkan'),
+    'cancel': ('Cancel', 'Batal'),
+    'share': ('Share', 'Bagikan'),
+    'channel_progress': ('Downloads in progress', 'Unduhan berjalan'),
+    'channel_result': ('Finished downloads', 'Unduhan selesai'),
 }
 
 # Never translated.

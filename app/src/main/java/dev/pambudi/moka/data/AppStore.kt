@@ -38,6 +38,11 @@ object AppStore {
         prefs.edit().putString("settings", json.encodeToString(Settings.serializer(), next)).apply()
     }
 
+    /** A tab another part of the app wants shown, e.g. History from a notification. */
+    private val _tabRequest = MutableStateFlow<MainTab?>(null)
+    val tabRequest: StateFlow<MainTab?> = _tabRequest.asStateFlow()
+    fun requestTab(tab: MainTab?) { _tabRequest.value = tab }
+
     fun share(link: String) {
         _incoming.value = link
     }

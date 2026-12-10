@@ -64,6 +64,34 @@ object ClipSession {
     private val _forced = MutableStateFlow<Platform?>(null)
     val forced: StateFlow<Platform?> = _forced.asStateFlow()
     private var job: Job? = null
+    /** The download started from this editor, for the progress card (K3). */
+    private val _jobId = MutableStateFlow<String?>(null)
+    val jobId: StateFlow<String?> = _jobId.asStateFlow()
+
+    fun startDownload(context: Context): Boolean {
+        val ready = _phase.value as? ClipPhase.Ready ?: return false
+        val e = _editor.value
+        if (!e.valid) return false
+        val base = dev.pambudi.moka.util.Filenames.sanitize(e.fileName.ifBlank { autoName(e, ready.info) })
+        val j = dev.pambudi.moka.engine.Downloads.newJob(
+            url = ready.link.url,
+            videoKey = ready.link.key ?: ready.link.url,
+            platform = ready.link.platform,
+            title = ready.info.title,
+            start = e.start,
+            end = e.end,
+            duration = ready.info.durationSec,
+            format = e.format,
+            height = e.height,
+            fileBase = base,
+            estimate = Quality.estimateBytes(ready.info.formats, e.height, e.format.isAudio, e.length(ready.info.durationSec)),
+        )
+        dev.pambudi.moka.engine.Downloads.enqueue(context, j)
+        _jobId.value = j.id
+        return true
+    }
+
+    fun forgetJob() { _jobId.value = null }
     /** Range to apply once the next probe finishes (Cut again). */
     private var pendingRange: Pair<Int, Int>? = null
 
