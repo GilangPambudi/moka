@@ -424,16 +424,27 @@ private fun WorksWith() {
     }
 }
 
-/** Range and Output cards; filled in by the next iteration. */
+/** Range and Output cards, then the actions (K2). */
 @Composable
 internal fun EditorSection(p: ClipPhase.Ready) {
-    Row(
-        Modifier.fillMaxWidth().card(segmentShape(0, 1)).padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Icon(Icons.Filled.Memory, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(stringResource(R.string.editor_next), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val editor by ClipSession.editor.collectAsStateWithLifecycle()
+    val locked = false
+    RangeCard(p, editor, locked)
+    OutputCard(p, editor, locked)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        PreviewButton(p, editor)
+        Button(
+            onClick = {},
+            enabled = false,
+            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(R.string.download))
+                estimateText(p, editor)?.let {
+                    Text(stringResource(R.string.size_estimate, dev.pambudi.moka.ui.formatBytes(it)), style = MaterialTheme.typography.labelSmall)
+                }
+            }
+        }
     }
 }
 

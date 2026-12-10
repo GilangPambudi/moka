@@ -64,6 +64,20 @@ class Snack(private val host: SnackbarHostState, private val scope: CoroutineSco
             host.showSnackbar(text)
         }
     }
+
+    /** A snackbar with one action that stays [millis] ms; [onAction] runs when it is tapped. */
+    fun action(text: String, label: String, millis: Long, onDismiss: () -> Unit = {}, onAction: () -> Unit) {
+        scope.launch {
+            host.currentSnackbarData?.dismiss()
+            val timer = launch {
+                kotlinx.coroutines.delay(millis)
+                host.currentSnackbarData?.dismiss()
+            }
+            val result = host.showSnackbar(text, actionLabel = label, duration = androidx.compose.material3.SnackbarDuration.Indefinite)
+            timer.cancel()
+            if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) onAction() else onDismiss()
+        }
+    }
 }
 
 val LocalSnack = staticCompositionLocalOf<Snack?> { null }
