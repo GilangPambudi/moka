@@ -14,28 +14,16 @@ Read this first, then `docs/PROJECT.md` for the full spec.
 
 ## Status
 
-- Branch `dev` has every iteration (0 to 7, one commit each), all CI runs green. `main` = `dev` up to the crash reporter commit.
-- Releases: **v0.1.0** and **v0.1.1** (v0.1.1 adds the crash screen) on GitHub Releases.
-- **v0.1.0 crashes right after launch on a Galaxy S21 FE** (One UI shows "Moka is crashing frequently"). Cause unknown: no log was available. Nothing has run on a phone yet, so treat every screen as untested.
-- v0.1.1 opens a plain-view crash screen (separate `:crash` process) with Copy and Share, so the stack trace can be read on the phone. With a phone on USB, use adb instead.
-
-## First job: find the startup crash
-
-```bash
-./gradlew assembleDebug                       # debug = no R8; appId dev.pambudi.moka.debug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb logcat -c && adb shell monkey -p dev.pambudi.moka.debug 1
-adb logcat -b crash -d                        # the stack trace
-```
-
-Then the same with the release APK (`./gradlew assembleRelease`, appId `dev.pambudi.moka`). If only release crashes, it is R8 (`isMinifyEnabled` + `isShrinkResources` in `app/build.gradle.kts`, rules in `app/proguard-rules.pro`).
-
-Suspects, most likely first (none confirmed):
-1. R8 in release: Jackson inside youtubedl-android, kotlinx.serialization classes outside `dev.pambudi.moka.data` (`engine/FormatInfo`), WorkManager, Media3.
-2. `MokaApp.onCreate` work on the main thread: `Library.init` (JSON file), `Notifier.ensureChannels`, `Downloads.sweep`, `WorkManager` (androidx.startup).
-3. Classic style is the default and the only one using IBM Plex Mono (`ui/theme/Theme.kt`: `PlexMono`, `typographyOf`, `ClassicShapes`, `MaterialExpressiveTheme(shapes = …)`).
-4. `Locales.apply` in `MainActivity` recreating the activity on first run.
-5. Manifest additions: WorkManager `SystemForegroundService` merge (`dataSync`), `CancelReceiver`, `PROCESS_TEXT` filter.
+- Branch `dev` has every iteration (0 to 7), the startup crash fixes and the first round of on-phone UI fixes. Releases: **v0.1.0**, **v0.1.1** (crash screen), and the next release with the fixes below.
+- **Startup crash (v0.1.0, v0.1.1), fixed 10 Dec 2026, found on a Galaxy M23 over adb.** Release only (debug ran fine), so R8. Two causes, one rule each in `app/proguard-rules.pro`:
+  1. `NoSuchMethodException: androidx.work.impl.WorkDatabase_Impl.<init>` from `androidx.startup.InitializationProvider`, before `Application.onCreate` (which is why the v0.1.1 crash screen never showed). WorkManager 2.10 pulls Room 2.6.1, whose consumer rule keeps `*_Impl` classes but not their no-arg constructor, and R8 full mode strips it. Fix: `-keep class * extends androidx.room.RoomDatabase { <init>(); }`.
+  2. Engine stuck on "failed": `RuntimeException: class AsiExtraField is not a concrete class` in `YoutubeDL.initPython` → `ZipUtils.unzip`. commons-compress 1.12 creates zip extra-field classes with `newInstance()`, and R8 removed their constructors. Fix: `-keep class * implements org.apache.commons.compress.archivers.zip.ZipExtraField { <init>(); }`.
+- On the M23 (release build): onboarding reaches engine "Ready" (yt-dlp updated on first run), and a YouTube probe and preview work. A YouTube probe takes about 40 s.
+- To debug on a phone: `./gradlew assembleDebug` (no R8, appId `dev.pambudi.moka.debug`) or `assembleRelease` (appId `dev.pambudi.moka`), `adb install -r …`, `adb shell monkey -p <appId> 1`, `adb logcat -b crash -d`. R8 removals are listed in `app/build/outputs/mapping/release/usage.txt`; obfuscated names resolve through `mapping.txt`.
+- UI changes from the first phone review (owner's notes): Klip-Klop slogan as subtitle; file names use `-`; phone-style player (back 5 / play / forward 5 in the middle, time and mute/fullscreen at the bottom, no stop button, no range marks), portrait again after leaving full screen; trim-frame range slider; ±1 buttons dropped (FR-21); one Preview button; Whole video next to Clip length; Format and Quality as two dropdowns like Klip-Klop mobile; size estimate hidden (still used for the storage check); Classic buttons 8 dp (`StyleSpec.button`), Modern stays pill; "floating with paste" nav style dropped; navbar indicator fills the tab slot like Sheesh's `FloatingPillNavBar`; real YouTube/TikTok/Instagram logos (Simple Icons paths, monochrome).
+- Second round: Preview/Download can be pinned above the navbar once a video is loaded (Settings → "Pin Preview and Download", on by default; not yet confirmed on a phone). Download shows its stage ("Fetching video info", Downloading, Cutting with a percent from ffmpeg's `-progress`, Saving). Quality labels follow YouTube's `format_note` (a 3840×1920 video is 2160p, not 1920p), and downloads pick the stream with `-S res:<label>` instead of a `height<=` filter, which also fits vertical videos. Instagram login was blank: the WebView needs explicit `MATCH_PARENT` layout params (same fix as Streaktok's login).
+- A YouTube probe takes about 40 s on the M23. Not profiled yet.
+- From now on, phone testing uses the APK built by GitHub Actions, not local builds.
 
 ## Build, test, release
 
@@ -98,5 +86,6 @@ Suspects, most likely first (none confirmed):
 
 ## Known gaps to check on a phone
 
-- Every flow: onboarding (engine unpack + first update), probe per platform, preview (YouTube direct stream, TikTok/IG local file), range slider drag and zoom, time boxes, `?t=` offer, download per format, notifications, cancel, interrupted jobs after killing the app, history actions, missing-file marking, Instagram sign-in, engine update/reset, clear cache, both styles in light and dark, Indonesian strings, landscape.
+- Done on the M23: onboarding, YouTube probe.
+- Every flow: probe for TikTok and Instagram, preview (YouTube direct stream, TikTok/IG local file), range slider drag and zoom, time boxes, `?t=` offer, download per format, notifications, cancel, interrupted jobs after killing the app, history actions, missing-file marking, Instagram sign-in, engine update/reset, clear cache, both styles in light and dark, Indonesian strings, landscape.
 - Speed of cutting on the M23 (decides Transformer).
