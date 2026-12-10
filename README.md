@@ -7,7 +7,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/GilangPambudi/moka/build.yml?branch=main&style=flat-square&label=Build)](https://github.com/GilangPambudi/moka/actions/workflows/build.yml)
 ![Android 10+](https://img.shields.io/badge/Android-10%2B%20(API%2029)-1B7F5C?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)](LICENSE)
 
 </div>
 
@@ -64,8 +64,8 @@ CI builds a test APK on every push to `main` and `dev`, and publishes a release 
 
 ## Download
 
-Test builds are attached to each run on the [Actions](https://github.com/GilangPambudi/moka/actions/workflows/build.yml) page. Releases will appear on the [Releases](https://github.com/GilangPambudi/moka/releases) page.
+Test builds are attached to each run on the [Actions](https://github.com/GilangPambudi/moka/actions/workflows/build.yml) page. Releases are on the [Releases](https://github.com/GilangPambudi/moka/releases) page.
 
 ## License
 
-Moka's own code is [MIT](LICENSE). The APK also contains youtubedl-android (GPL-3.0), FFmpeg (GPL) and other open source components; Settings → About → Open source licenses lists them.
+Moka is licensed under the [GNU General Public License v3.0](LICENSE), the same as youtubedl-android, which it bundles together with FFmpeg and other open source components. Settings → About → Open source licenses lists them.
