@@ -79,7 +79,7 @@ open class MokaPlayer {
 
     fun load(context: Context, source: String) {
         val p = ensure(context)
-        val uri = if (source.startsWith("http")) Uri.parse(source) else Uri.fromFile(File(source))
+        val uri = if (source.startsWith("http") || source.startsWith("content:")) Uri.parse(source) else Uri.fromFile(File(source))
         stopAtMs = 0
         _ui.value = PlayerUi(muted = p.volume == 0f)
         p.setMediaItem(MediaItem.fromUri(uri))

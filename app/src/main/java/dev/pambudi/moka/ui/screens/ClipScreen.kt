@@ -110,6 +110,7 @@ data class ClipActions(
     val openEngine: () -> Unit = {},
     val openInstagram: () -> Unit = {},
     val openHistory: () -> Unit = {},
+    val openClip: (Long) -> Unit = {},
 )
 
 @Composable
@@ -197,7 +198,10 @@ fun ClipScreen(actions: ClipActions = ClipActions()) {
                     InfoCard(p)
                     EditorSection(p)
                 }
-                ClipPhase.Empty, is ClipPhase.Invalid -> WorksWith()
+                ClipPhase.Empty, is ClipPhase.Invalid -> {
+                    WorksWith()
+                    Recent(actions)
+                }
                 else -> Unit
             }
             Spacer(Modifier.size(16.dp + LocalNavBarSpace.current))
@@ -399,6 +403,33 @@ private fun InfoCard(p: ClipPhase.Ready) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(Icons.Filled.Warning, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(stringResource(R.string.long_video), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+/** The last three clips (K1). */
+@Composable
+private fun Recent(actions: ClipActions) {
+    val data by dev.pambudi.moka.data.Library.data.collectAsStateWithLifecycle()
+    val recent = data.clips.filterNot { it.missing }.take(3)
+    if (recent.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.recent), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f).padding(start = 4.dp))
+            TextButton(onClick = actions.openHistory) { Text(stringResource(R.string.see_all)) }
+        }
+        recent.forEachIndexed { i, clip ->
+            Row(
+                Modifier.fillMaxWidth().card(segmentShape(i, recent.size)).clickable { actions.openClip(clip.id) }.padding(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Thumb(clip, 64.dp, 36.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(clip.fileName, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(clipMeta(clip), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
     }

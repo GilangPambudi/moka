@@ -20,6 +20,8 @@ Moka is a native Android version of [Klip-Klop](https://klip.pambudi.dev). Paste
 - Paste a link or share a video to Moka from YouTube, TikTok, Instagram or the browser
 - Reads the title, length and available qualities on the phone
 - Preview player with Klip-Klop's controls: tap to play, double-tap to jump 5 s, full screen
+- Downloads in the background with a notification; clips land in Movies/Moka or Music/Moka
+- History with filters, share, open with, cut again and delete with undo
 - Two styles: Classic and Modern, each with light and dark themes
 - English and Bahasa Indonesia
 - yt-dlp can be updated from inside the app when a site changes

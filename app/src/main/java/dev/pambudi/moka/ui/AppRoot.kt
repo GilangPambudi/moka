@@ -50,7 +50,9 @@ import dev.pambudi.moka.player.PreviewPlayer
 import dev.pambudi.moka.ui.screens.ClipActions
 import dev.pambudi.moka.ui.screens.ClipScreen
 import dev.pambudi.moka.ui.screens.ClipSession
+import dev.pambudi.moka.ui.screens.ClipDetailsScreen
 import dev.pambudi.moka.ui.screens.EngineScreen
+import dev.pambudi.moka.ui.screens.HistoryActions
 import dev.pambudi.moka.ui.screens.HistoryScreen
 import dev.pambudi.moka.ui.screens.OnboardingScreen
 import dev.pambudi.moka.ui.screens.SettingsScreen
@@ -94,11 +96,7 @@ private fun MainScreen(host: SnackbarHostState) {
     var engineOpen by rememberSaveable { mutableStateOf(false) }
     val fullscreen by PreviewPlayer.fullscreen.collectAsStateWithLifecycle()
     val clipEditor by ClipSession.editor.collectAsStateWithLifecycle()
-    val clipActions = ClipActions(
-        openEngine = { engineOpen = true },
-        openInstagram = { engineOpen = false },
-        openHistory = {},
-    )
+    var detailsId by rememberSaveable { mutableStateOf<Long?>(null) }
     var navHidden by remember { mutableStateOf(false) }
     val autoHide by rememberUpdatedState(settings.autoHide)
     val hideOnScroll = remember {
@@ -131,6 +129,18 @@ private fun MainScreen(host: SnackbarHostState) {
         }
         goTo(MainTab.CLIP)
     }
+    val clipActions = ClipActions(
+        openEngine = { engineOpen = true },
+        openInstagram = { engineOpen = false },
+        openHistory = { goTo(MainTab.HISTORY) },
+        openClip = { detailsId = it },
+    )
+    val cutAgain: (dev.pambudi.moka.data.ClipRecord) -> Unit = { clip ->
+        detailsId = null
+        ClipSession.openWithRange(context, clip.sourceUrl, (clip.startMs / 1000).toInt(), (clip.endMs / 1000).toInt())
+        goTo(MainTab.CLIP)
+    }
+    val historyActions = HistoryActions(open = { detailsId = it }, cutAgain = cutAgain, start = { goTo(MainTab.CLIP) })
     val tabRequest by AppStore.tabRequest.collectAsStateWithLifecycle()
     LaunchedEffect(tabRequest) {
         tabRequest?.let { goTo(it); AppStore.requestTab(null) }
@@ -152,7 +162,7 @@ private fun MainScreen(host: SnackbarHostState) {
             ) { page ->
                 when (tabs[page]) {
                     MainTab.CLIP -> ClipScreen(clipActions)
-                    MainTab.HISTORY -> HistoryScreen(onStart = { goTo(MainTab.CLIP) })
+                    MainTab.HISTORY -> HistoryScreen(historyActions)
                     MainTab.SETTINGS -> SettingsScreen(onOpenEngine = { engineOpen = true })
                 }
             }
@@ -181,6 +191,16 @@ private fun MainScreen(host: SnackbarHostState) {
             exit = slideOutHorizontally { it / 3 } + fadeOut(),
         ) {
             EngineScreen(onBack = { engineOpen = false })
+        }
+        AnimatedVisibility(
+            visible = detailsId != null,
+            enter = slideInHorizontally { it / 3 } + fadeIn(),
+            exit = slideOutHorizontally { it / 3 } + fadeOut(),
+        ) {
+            // Keep the last id while the page slides out.
+            val shownId = remember { mutableStateOf(0L) }
+            detailsId?.let { shownId.value = it }
+            ClipDetailsScreen(shownId.value, onBack = { detailsId = null }, onCutAgain = cutAgain)
         }
         if (fullscreen) {
             FullscreenPlayer(
