@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -41,7 +42,7 @@ class MainActivity : ComponentActivity() {
                 if (needsRecreate && settings.language != first) recreate()
             }
             MokaTheme(settings.style, settings.theme, settings.palette) {
-                AppRoot()
+                androidx.compose.material3.Surface(androidx.compose.ui.Modifier.fillMaxSize()) { AppRoot() }
             }
         }
     }
