@@ -48,7 +48,10 @@ open class MokaPlayer {
 
     fun ensure(context: Context): ExoPlayer {
         exo?.let { return it }
-        val p = ExoPlayer.Builder(context.applicationContext).build()
+        val app = context.applicationContext
+        val p = ExoPlayer.Builder(app)
+            .setMediaSourceFactory(androidx.media3.exoplayer.source.DefaultMediaSourceFactory(ChunkedDataSource.Factory(app)))
+            .build()
         p.addListener(object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 _ui.update { it.copy(playing = isPlaying) }
