@@ -145,7 +145,8 @@ fun ClipScreen(actions: ClipActions = ClipActions()) {
 
     val loaded = stringResource(R.string.loaded)
     LaunchedEffect(phase) {
-        if (phase is ClipPhase.Ready) snack?.show(loaded)
+        val p = phase
+        if (p is ClipPhase.Ready && ClipSession.announce(p.link.key + p.info.title)) snack?.show(loaded)
     }
 
     Scaffold(contentWindowInsets = TabInsets) { padding ->

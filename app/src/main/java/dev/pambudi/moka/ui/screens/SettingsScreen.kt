@@ -93,6 +93,7 @@ import dev.pambudi.moka.ui.theme.LocalStyle
 import dev.pambudi.moka.ui.theme.wallpaperColorsAvailable
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.PhotoCamera
@@ -113,7 +114,7 @@ import kotlinx.coroutines.withContext
 private enum class Sheet { STYLE, NAV, ORDER, PALETTE, LANG, QUALITY, FORMAT, FOLDER }
 
 @Composable
-fun SettingsScreen(onOpenEngine: () -> Unit, onOpenInstagram: () -> Unit) {
+fun SettingsScreen(onOpenEngine: () -> Unit, onOpenInstagram: () -> Unit, onOpenLicenses: () -> Unit) {
     val context = LocalContext.current
     val snack = LocalSnack.current
     val scope = rememberCoroutineScope()
@@ -276,11 +277,12 @@ fun SettingsScreen(onOpenEngine: () -> Unit, onOpenInstagram: () -> Unit) {
             )
 
             SectionTitle(stringResource(R.string.sec_about))
-            SettingRow(Icons.Filled.Info, stringResource(R.string.version), segmentShape(0, 2), subtitle = BuildConfig.VERSION_NAME)
+            SettingRow(Icons.Filled.Info, stringResource(R.string.version), segmentShape(0, 3), subtitle = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            SettingRow(Icons.Filled.Gavel, stringResource(R.string.licenses), segmentShape(1, 3), onClick = onOpenLicenses)
             SettingRow(
                 Icons.AutoMirrored.Filled.OpenInNew,
                 stringResource(R.string.source_code),
-                segmentShape(1, 2),
+                segmentShape(2, 3),
                 subtitle = "github.com/GilangPambudi/moka",
                 onClick = {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/GilangPambudi/moka"))) }

@@ -117,7 +117,10 @@ fun RangeCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
     val zoomUseful = duration > 90 && (editor.start > 0 || editor.end > 0) && clipLen * 3 < duration
     var zoom by remember(p.link.key) { mutableStateOf(true) }
     val showZoom = zoomUseful && zoom
-    val (winStart, winEnd) = if (showZoom) zoomWindow(editor.start, if (editor.end > 0) editor.end else duration, duration) else 0 to duration
+    // The window stays put while a handle is dragged, so the handle does not run away from the finger.
+    var frozen by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    val live = if (showZoom) zoomWindow(editor.start, if (editor.end > 0) editor.end else duration, duration) else 0 to duration
+    val (winStart, winEnd) = frozen ?: live
 
     Column(
         Modifier.fillMaxWidth().card(segmentShape(0, 1)).padding(16.dp),
@@ -140,6 +143,7 @@ fun RangeCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
                 windowStart = winStart,
                 windowEnd = winEnd,
                 enabled = !locked,
+                onDragging = { dragging -> frozen = if (dragging) (winStart to winEnd) else null },
                 onChange = { s, e, movedStart ->
                     ClipSession.edit { it.copy(start = s, end = if (e >= duration) 0 else e) }
                     PreviewPlayer.seekTo((if (movedStart) s else e) * 1000L)
@@ -203,7 +207,15 @@ fun RangeCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
  * values outside it pin to the edge. [onChange] gets the new start, end and which handle moved.
  */
 @Composable
-fun RangeSlider(start: Int, end: Int, windowStart: Int, windowEnd: Int, enabled: Boolean, onChange: (Int, Int, Boolean) -> Unit) {
+fun RangeSlider(
+    start: Int,
+    end: Int,
+    windowStart: Int,
+    windowEnd: Int,
+    enabled: Boolean,
+    onDragging: (Boolean) -> Unit,
+    onChange: (Int, Int, Boolean) -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
     val classic = LocalStyle.current.classic
     val band = colors.primary
@@ -211,6 +223,10 @@ fun RangeSlider(start: Int, end: Int, windowStart: Int, windowEnd: Int, enabled:
     val handle = colors.primary
     var active by remember { mutableIntStateOf(-1) }
     val span = (windowEnd - windowStart).coerceAtLeast(1)
+    // The gesture outlives recompositions, so it reads the latest values through these.
+    val cur by androidx.compose.runtime.rememberUpdatedState(Triple(start, end, windowStart to windowEnd))
+    val change by androidx.compose.runtime.rememberUpdatedState(onChange)
+    val dragging by androidx.compose.runtime.rememberUpdatedState(onDragging)
     val startDesc = stringResource(R.string.start)
     val endDesc = stringResource(R.string.end)
     Box(
@@ -218,32 +234,39 @@ fun RangeSlider(start: Int, end: Int, windowStart: Int, windowEnd: Int, enabled:
             .fillMaxWidth()
             .height(48.dp)
             .semantics { contentDescription = "$startDesc ${formatClock(start)}, $endDesc ${formatClock(end)}" }
-            .pointerInput(windowStart, windowEnd, enabled, start, end) {
+            .pointerInput(enabled) {
                 if (!enabled) return@pointerInput
                 awaitEachGesture {
                     val down = awaitFirstDown()
+                    val (s0, e0, win) = cur
+                    val (ws, we) = win
+                    val sp = (we - ws).coerceAtLeast(1)
                     val w = size.width.toFloat()
-                    fun toSec(x: Float) = windowStart + ((x / w).coerceIn(0f, 1f) * span).toInt()
-                    val sx = (start - windowStart).toFloat() / span * w
-                    val ex = (end - windowStart).toFloat() / span * w
-                    val moveStart = kotlin.math.abs(down.position.x - sx) <= kotlin.math.abs(down.position.x - ex) && !(sx == ex && down.position.x > ex)
+                    fun toSec(x: Float) = ws + ((x / w).coerceIn(0f, 1f) * sp).toInt()
+                    val sx = (s0 - ws).toFloat() / sp * w
+                    val ex = (e0 - ws).toFloat() / sp * w
+                    val ds = kotlin.math.abs(down.position.x - sx)
+                    val de = kotlin.math.abs(down.position.x - ex)
+                    val moveStart = if (ds == de) down.position.x < sx else ds < de
                     active = if (moveStart) 0 else 1
-                    var s = start
-                    var e = end
+                    dragging(true)
+                    var s = s0
+                    var e = e0
                     fun apply(x: Float) {
                         val v = toSec(x)
-                        if (moveStart) s = v.coerceIn(0, e - 1) else e = v.coerceAtLeast(s + 1)
-                        onChange(s, e, moveStart)
+                        if (moveStart) s = v.coerceIn(0, (e - 1).coerceAtLeast(0)) else e = v.coerceAtLeast(s + 1)
+                        change(s, e, moveStart)
                     }
                     apply(down.position.x)
                     while (true) {
                         val event = awaitPointerEvent()
-                        val change = event.changes.firstOrNull() ?: break
-                        if (!change.pressed) break
-                        change.consume()
-                        apply(change.position.x)
+                        val c = event.changes.firstOrNull() ?: break
+                        if (!c.pressed) break
+                        c.consume()
+                        apply(c.position.x)
                     }
                     active = -1
+                    dragging(false)
                 }
             },
     ) {

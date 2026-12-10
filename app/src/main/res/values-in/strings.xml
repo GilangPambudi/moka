@@ -263,4 +263,6 @@
     <string name="reset_body">Moka kembali memakai yt-dlp bawaan app. Pakai ini kalau link berhenti jalan setelah pembaruan.</string>
     <string name="reset">Kembalikan</string>
     <string name="reset_done">Kembali ke yt-dlp bawaan</string>
+    <string name="licenses">Lisensi open source</string>
+    <string name="licenses_body">Moka dibangun di atas proyek-proyek ini. Ketuk untuk membaca lisensinya.</string>
 </resources>

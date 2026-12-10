@@ -264,6 +264,8 @@ STRINGS = {
     'reset_body': ('Moka goes back to the yt-dlp inside the app. Use this if links stopped working after an update.', 'Moka kembali memakai yt-dlp bawaan app. Pakai ini kalau link berhenti jalan setelah pembaruan.'),
     'reset': ('Reset', 'Kembalikan'),
     'reset_done': ('Back to the bundled yt-dlp', 'Kembali ke yt-dlp bawaan'),
+    'licenses': ('Open source licenses', 'Lisensi open source'),
+    'licenses_body': ('Moka is built on these projects. Tap one to read its license.', 'Moka dibangun di atas proyek-proyek ini. Ketuk untuk membaca lisensinya.'),
 }
 
 # Never translated.

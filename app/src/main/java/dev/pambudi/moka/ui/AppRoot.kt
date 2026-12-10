@@ -56,6 +56,7 @@ import dev.pambudi.moka.ui.screens.EngineScreen
 import dev.pambudi.moka.ui.screens.HistoryActions
 import dev.pambudi.moka.ui.screens.HistoryScreen
 import dev.pambudi.moka.ui.screens.InstagramScreen
+import dev.pambudi.moka.ui.screens.LicensesScreen
 import dev.pambudi.moka.ui.screens.OnboardingScreen
 import dev.pambudi.moka.ui.screens.SettingsScreen
 import dev.pambudi.moka.util.readClipboard
@@ -100,6 +101,7 @@ private fun MainScreen(host: SnackbarHostState) {
     val clipEditor by ClipSession.editor.collectAsStateWithLifecycle()
     var detailsId by rememberSaveable { mutableStateOf<Long?>(null) }
     var instagramOpen by rememberSaveable { mutableStateOf(false) }
+    var licensesOpen by rememberSaveable { mutableStateOf(false) }
     var navHidden by remember { mutableStateOf(false) }
     val autoHide by rememberUpdatedState(settings.autoHide)
     val hideOnScroll = remember {
@@ -166,7 +168,7 @@ private fun MainScreen(host: SnackbarHostState) {
                 when (tabs[page]) {
                     MainTab.CLIP -> ClipScreen(clipActions)
                     MainTab.HISTORY -> HistoryScreen(historyActions)
-                    MainTab.SETTINGS -> SettingsScreen(onOpenEngine = { engineOpen = true }, onOpenInstagram = { instagramOpen = true })
+                    MainTab.SETTINGS -> SettingsScreen(onOpenEngine = { engineOpen = true }, onOpenInstagram = { instagramOpen = true }, onOpenLicenses = { licensesOpen = true })
                 }
             }
         }
@@ -204,6 +206,13 @@ private fun MainScreen(host: SnackbarHostState) {
             val shownId = remember { mutableStateOf(0L) }
             detailsId?.let { shownId.value = it }
             ClipDetailsScreen(shownId.value, onBack = { detailsId = null }, onCutAgain = cutAgain)
+        }
+        AnimatedVisibility(
+            visible = licensesOpen,
+            enter = slideInHorizontally { it / 3 } + fadeIn(),
+            exit = slideOutHorizontally { it / 3 } + fadeOut(),
+        ) {
+            LicensesScreen(onBack = { licensesOpen = false })
         }
         val signedInText = stringResource(dev.pambudi.moka.R.string.ig_signed_in_snack)
         AnimatedVisibility(

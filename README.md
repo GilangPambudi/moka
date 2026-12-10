@@ -35,8 +35,19 @@ Switch in Settings → Appearance → Style. Theme (light/dark), navigation bar 
 
 ## How it works
 
+```mermaid
+flowchart LR
+    A[Link from Share,<br/>paste or clipboard] --> B[yt-dlp probe<br/>title, length, qualities]
+    B --> C[Preview player<br/>pick Start and End]
+    C --> D[Download job<br/>yt-dlp + FFmpeg cut]
+    D --> E[Movies/Moka<br/>or Music/Moka]
+```
+
 - [youtubedl-android](https://github.com/JunkFood02/youtubedl-android) 0.18 bundles Python 3.12, yt-dlp, QuickJS (for YouTube's JavaScript challenges) and FFmpeg as native libraries. Moka unpacks them on first start and updates yt-dlp from its GitHub releases.
-- Reading a link uses the same yt-dlp call as Klip-Klop's `/api/info`; cutting uses the same `--download-sections` approach as Klip-Klop's server.
+- Reading a link uses the same yt-dlp call as Klip-Klop's `/api/info`. YouTube previews stream straight from YouTube; TikTok and Instagram previews are small MP4 files in the cache.
+- Cutting uses Klip-Klop's approach: `--download-sections` with `--force-keyframes-at-cuts`, so the clip starts and ends on the second you picked. Audio is cut from the m4a stream and converted with FFmpeg.
+- Downloads run one at a time in a WorkManager foreground job, so they continue when Moka is closed.
+- Instagram posts that need a login use the cookies from Settings → Accounts → Instagram, stored only on the phone.
 - Only `arm64-v8a` is built.
 
 ## Building from source
@@ -44,12 +55,17 @@ Switch in Settings → Appearance → Style. Theme (light/dark), navigation bar 
 JDK 21 and the Android SDK (compile SDK 37) are needed.
 
 ```bash
-./gradlew testDebugUnitTest   # link parser and file name tests
+python3 tools/gen_strings.py  # after editing tools/strings.py
+./gradlew testDebugUnitTest   # link parser, file names, range and size math
 ./gradlew assembleRelease     # signed with signing/debug.keystore unless MOKA_KEYSTORE is set
 ```
 
 CI builds a test APK on every push to `main` and `dev`, and publishes a release for tags `v*`. A release key is used when the `MOKA_KEYSTORE_BASE64`, `MOKA_KEYSTORE_PASSWORD`, `MOKA_KEY_ALIAS` and `MOKA_KEY_PASSWORD` secrets are set.
 
+## Download
+
+Test builds are attached to each run on the [Actions](https://github.com/GilangPambudi/moka/actions/workflows/build.yml) page. Releases will appear on the [Releases](https://github.com/GilangPambudi/moka/releases) page.
+
 ## License
 
-[MIT](LICENSE)
+Moka's own code is [MIT](LICENSE). The APK also contains youtubedl-android (GPL-3.0), FFmpeg (GPL) and other open source components; Settings → About → Open source licenses lists them.

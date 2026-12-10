@@ -264,4 +264,6 @@
     <string name="reset_body">Moka goes back to the yt-dlp inside the app. Use this if links stopped working after an update.</string>
     <string name="reset">Reset</string>
     <string name="reset_done">Back to the bundled yt-dlp</string>
+    <string name="licenses">Open source licenses</string>
+    <string name="licenses_body">Moka is built on these projects. Tap one to read its license.</string>
 </resources>

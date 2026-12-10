@@ -92,6 +92,15 @@ object ClipSession {
     }
 
     fun forgetJob() { _jobId.value = null }
+
+    private var announced: String? = null
+
+    /** True the first time a loaded video is seen, so "Video loaded" shows once per video. */
+    fun announce(key: String?): Boolean {
+        if (key == null || key == announced) return false
+        announced = key
+        return true
+    }
     /** Range to apply once the next probe finishes (Cut again). */
     private var pendingRange: Pair<Int, Int>? = null
 
