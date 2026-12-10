@@ -26,7 +26,7 @@ class DownloadRunner(private val context: Context, private val jobId: String) {
             // E_STORAGE: the work needs about three times the file (parts, merge, gallery copy).
             val need = (job.estimateBytes ?: 0) * 3
             if (need > 0 && Downloads.freeBytes(context.cacheDir) < need) throw EngineException("E_STORAGE", "need $need bytes")
-            set { it.copy(state = JobState.DOWNLOADING, progress = -1f) }
+            set { it.copy(state = JobState.PREPARING, progress = -1f) }
             val format = OutputFormat.of(job.format)
             val req = Downloads.request(context, job, dir)
             val response = try {
@@ -106,6 +106,12 @@ class DownloadRunner(private val context: Context, private val jobId: String) {
                 val eta = p.getOrNull(4)?.toDoubleOrNull()?.toLong() ?: -1
                 val progress = if (done != null && total != null && total > 0) (done / total).toFloat().coerceIn(0f, 1f) else -1f
                 Library.updateJob(jobId) { it.copy(state = JobState.DOWNLOADING, progress = progress, speed = speed, etaSec = eta) }
+            }
+            text.startsWith("out_time_us=") -> {
+                val sec = (text.substringAfter('=').toLongOrNull() ?: return) / 1_000_000.0
+                val length = (if (job.endSec > 0) job.endSec else job.durationSec) - job.startSec
+                val progress = if (length > 0) (sec / length).toFloat().coerceIn(0f, 1f) else -1f
+                Library.updateJob(jobId) { it.copy(state = JobState.CUTTING, progress = progress, speed = 0, etaSec = -1) }
             }
             text.startsWith("[ExtractAudio]") -> Library.updateJob(jobId) { it.copy(state = JobState.CONVERTING, progress = -1f, speed = 0) }
             text.startsWith("[Merger]") || text.startsWith("[VideoRemuxer]") || text.startsWith("[VideoConvertor]") ||

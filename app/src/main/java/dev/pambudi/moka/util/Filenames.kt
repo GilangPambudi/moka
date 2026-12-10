@@ -4,16 +4,16 @@ package dev.pambudi.moka.util
 object Filenames {
     fun sanitize(raw: String): String {
         val cleaned = raw.trim()
-            .replace(Regex("[^A-Za-z0-9_-]+"), "_")
-            .replace(Regex("_{2,}"), "_")
+            .replace(Regex("[^A-Za-z0-9_-]+"), "-")
+            .replace(Regex("-{2,}"), "-")
             .replace(Regex("^[_-]+|[_-]+$"), "")
         return cleaned.take(200).ifEmpty { "clip" }
     }
 
-    private fun underscore(text: String) = text.trim()
-        .replace(Regex("[^A-Za-z0-9]+"), "_")
-        .replace(Regex("_{2,}"), "_")
-        .replace(Regex("^_+|_+$"), "")
+    private fun hyphenate(text: String) = text.trim()
+        .replace(Regex("[^A-Za-z0-9]+"), "-")
+        .replace(Regex("-{2,}"), "-")
+        .replace(Regex("^-+|-+$"), "")
 
     /** "Title-75s-1080p", "Title-full-best", "Title-75s-audio". End 0 means "to the end". */
     fun build(title: String, startSec: Int, endSec: Int, durationSec: Int, audio: Boolean, height: Int): String {
@@ -26,7 +26,7 @@ object Filenames {
         }
         val dur = if (length > 0) "${length}s" else "full"
         val res = if (audio) "audio" else if (height > 0) "${height}p" else "best"
-        val base = underscore(title).ifEmpty { "clip" }
+        val base = hyphenate(title).ifEmpty { "clip" }
         return "$base-$dur-$res"
     }
 

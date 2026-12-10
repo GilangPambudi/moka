@@ -131,7 +131,10 @@ data class StyleSpec(
     val groupInner: Dp,
     val border: Dp,
     val pill: Dp,
-)
+) {
+    val button: RoundedCornerShape
+        get() = if (classic) RoundedCornerShape(medium) else androidx.compose.foundation.shape.CircleShape
+}
 
 val ClassicSpec = StyleSpec(classic = true, large = 8.dp, medium = 8.dp, small = 6.dp, groupOuter = 8.dp, groupInner = 8.dp, border = 2.dp, pill = 12.dp)
 val ModernSpec = StyleSpec(classic = false, large = 28.dp, medium = 16.dp, small = 12.dp, groupOuter = 24.dp, groupInner = 6.dp, border = 0.dp, pill = 36.dp)

@@ -35,9 +35,9 @@ data class ClipRecord(
 
 @Serializable
 enum class JobState {
-    QUEUED, DOWNLOADING, CUTTING, CONVERTING, SAVING, DONE, FAILED, CANCELLED, INTERRUPTED;
+    QUEUED, PREPARING, DOWNLOADING, CUTTING, CONVERTING, SAVING, DONE, FAILED, CANCELLED, INTERRUPTED;
 
-    val active: Boolean get() = this == DOWNLOADING || this == CUTTING || this == CONVERTING || this == SAVING
+    val active: Boolean get() = this == PREPARING || this == DOWNLOADING || this == CUTTING || this == CONVERTING || this == SAVING
     val waiting: Boolean get() = this == QUEUED || active
 }
 

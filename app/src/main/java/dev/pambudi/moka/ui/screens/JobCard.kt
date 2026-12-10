@@ -172,7 +172,7 @@ fun JobCard(job: JobRecord?, actions: ClipActions?) {
                 }
                 when {
                     job.state.waiting -> TextButton(onClick = { Downloads.cancel(context, job.id) }) { Text(stringResource(R.string.cancel)) }
-                    failed -> FilledTonalButton(onClick = { Downloads.retry(context, job.id) }) { Text(stringResource(R.string.retry)) }
+                    failed -> FilledTonalButton(onClick = { Downloads.retry(context, job.id) }, shape = LocalStyle.current.button) { Text(stringResource(R.string.retry)) }
                     else -> Unit
                 }
             }

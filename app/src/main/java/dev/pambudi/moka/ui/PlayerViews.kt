@@ -34,7 +34,6 @@ import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Replay5
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -71,11 +70,11 @@ import dev.pambudi.moka.R
 import dev.pambudi.moka.player.MokaPlayer
 import kotlinx.coroutines.delay
 
-private val Scrim = Color(0xB3000000)
+private val Scrim = Color(0x59000000)
 
 /**
- * The video with Klip-Klop's controls: a big play button while paused, tap to play or pause,
- * double-tap a side to jump 5 s, and a bar with the range band (FR-10 to FR-14).
+ * The video with phone-style controls: tap shows or hides them, back 5 / play / forward 5 in the
+ * middle, double-tap a side to jump 5 s, and a seek bar with the range band (FR-10 to FR-14).
  * [rangeStartMs]/[rangeEndMs] draw the band; end 0 = to the end; both 0 = no band.
  */
 @AndroidOptIn(UnstableApi::class)
@@ -132,7 +131,7 @@ fun VideoPlayer(
                     detectTapGestures(
                         onTap = {
                             touch++
-                            if (!controls) controls = true else player.toggle()
+                            controls = !controls
                         },
                         onDoubleTap = { at ->
                             touch++
@@ -162,86 +161,66 @@ fun VideoPlayer(
                 }
             }
         }
-        // The big play button while paused.
-        AnimatedVisibility(!ui.playing && !ui.buffering, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.align(Alignment.Center)) {
-            Surface(
-                onClick = { touch++; player.toggle() },
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(64.dp),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.PlayArrow, stringResource(R.string.play), Modifier.size(36.dp))
+        AnimatedVisibility(controls, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().background(Scrim)) {
+                Row(
+                    Modifier.align(Alignment.Center),
+                    horizontalArrangement = Arrangement.spacedBy(32.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RoundButton(Icons.Filled.Replay5, stringResource(R.string.back_5), 44.dp) { touch++; player.seekBy(-5000) }
+                    if (ui.buffering) {
+                        androidx.compose.material3.LoadingIndicator(Modifier.size(60.dp), color = Color.White)
+                    } else {
+                        RoundButton(
+                            if (ui.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                            stringResource(if (ui.playing) R.string.pause else R.string.play),
+                            60.dp,
+                        ) { touch++; player.toggle() }
+                    }
+                    RoundButton(Icons.Filled.Forward5, stringResource(R.string.forward_5), 44.dp) { touch++; player.seekBy(5000) }
+                }
+                Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "${formatClock((ui.positionMs / 1000).toInt())} / ${formatClock((ui.durationMs / 1000).toInt())}",
+                            color = Color.White,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontFamily = FontFamily.Monospace,
+                            maxLines = 1,
+                            modifier = Modifier.weight(1f),
+                        )
+                        CtrlButton(if (ui.muted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp, stringResource(if (ui.muted) R.string.unmute else R.string.mute)) { touch++; player.toggleMute() }
+                        if (onFullscreen != null) {
+                            CtrlButton(
+                                if (fullscreen) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen,
+                                stringResource(if (fullscreen) R.string.exit_fullscreen else R.string.fullscreen),
+                            ) { touch++; onFullscreen() }
+                        }
+                    }
+                    SeekBar(ui.positionMs, ui.durationMs, rangeStartMs, rangeEndMs, onSeek = { touch++; player.seekTo(it) })
                 }
             }
         }
-        if (ui.buffering) {
-            androidx.compose.material3.LoadingIndicator(Modifier.align(Alignment.Center).size(56.dp), color = Color.White)
-        }
-        AnimatedVisibility(
-            controls,
-            enter = fadeIn(),
-            exit = fadeOut(),
-            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
-        ) {
-            ControlBar(player, ui.playing, ui.muted, ui.positionMs, ui.durationMs, rangeStartMs, rangeEndMs, fullscreen, onFullscreen) { touch++ }
+        if (!controls && ui.buffering) {
+            androidx.compose.material3.LoadingIndicator(Modifier.align(Alignment.Center).size(60.dp), color = Color.White)
         }
     }
 }
 
 @Composable
-private fun ControlBar(
-    player: MokaPlayer,
-    playing: Boolean,
-    muted: Boolean,
-    positionMs: Long,
-    durationMs: Long,
-    startMs: Long,
-    endMs: Long,
-    fullscreen: Boolean,
-    onFullscreen: (() -> Unit)?,
-    onTouch: () -> Unit,
-) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color.Transparent, Scrim)))
-            .padding(horizontal = 8.dp)
-            .padding(top = 16.dp, bottom = 2.dp),
-    ) {
-        SeekBar(positionMs, durationMs, startMs, endMs, onSeek = { onTouch(); player.seekTo(it) })
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            CtrlButton(if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, stringResource(if (playing) R.string.pause else R.string.play)) { onTouch(); player.toggle() }
-            CtrlButton(Icons.Filled.Replay5, stringResource(R.string.back_5)) { onTouch(); player.seekBy(-5000) }
-            CtrlButton(Icons.Filled.Stop, stringResource(R.string.stop)) { onTouch(); player.stop() }
-            CtrlButton(Icons.Filled.Forward5, stringResource(R.string.forward_5)) { onTouch(); player.seekBy(5000) }
-            Text(
-                "${formatClock((positionMs / 1000).toInt())} / ${formatClock((durationMs / 1000).toInt())}",
-                color = Color.White,
-                style = MaterialTheme.typography.labelMedium,
-                fontFamily = FontFamily.Monospace,
-                maxLines = 1,
-                modifier = Modifier.padding(start = 4.dp),
-            )
-            Spacer(Modifier.weight(1f))
-            CtrlButton(if (muted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp, stringResource(if (muted) R.string.unmute else R.string.mute)) { onTouch(); player.toggleMute() }
-            if (onFullscreen != null) {
-                CtrlButton(
-                    if (fullscreen) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen,
-                    stringResource(if (fullscreen) R.string.exit_fullscreen else R.string.fullscreen),
-                ) { onTouch(); onFullscreen() }
-            }
-        }
+private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, size: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
+    Surface(onClick = onClick, shape = CircleShape, color = Color(0x66000000), contentColor = Color.White, modifier = Modifier.size(size)) {
+        Box(contentAlignment = Alignment.Center) { Icon(icon, label, Modifier.size(size * 0.55f)) }
     }
 }
 
 @Composable
 private fun CtrlButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
-    IconButton(onClick = onClick) { Icon(icon, label, tint = Color.White) }
+    IconButton(onClick = onClick, modifier = Modifier.size(40.dp)) { Icon(icon, label, tint = Color.White, modifier = Modifier.size(22.dp)) }
 }
 
-/** Progress bar with the Start–End band and a mark at each end (FR-11). Drag or tap to seek. */
+/** Progress bar with the Start–End band (FR-11). Drag or tap to seek. */
 @Composable
 fun SeekBar(positionMs: Long, durationMs: Long, startMs: Long, endMs: Long, onSeek: (Long) -> Unit) {
     val band = MaterialTheme.colorScheme.primary
@@ -275,9 +254,7 @@ fun SeekBar(positionMs: Long, durationMs: Long, startMs: Long, endMs: Long, onSe
         if (durationMs > 0 && (startMs > 0 || endMs > 0)) {
             val s = (startMs.toFloat() / durationMs).coerceIn(0f, 1f) * size.width
             val e = (if (endMs > 0) endMs.toFloat() / durationMs else 1f).coerceIn(0f, 1f) * size.width
-            drawRect(bandColor.copy(alpha = 0.55f), Offset(s, y - h), Size((e - s).coerceAtLeast(2f), h * 2))
-            drawRect(bandColor, Offset(s - 1.dp.toPx(), y - 3 * h), Size(2.dp.toPx(), 6 * h))
-            drawRect(bandColor, Offset(e - 1.dp.toPx(), y - 3 * h), Size(2.dp.toPx(), 6 * h))
+            drawRect(bandColor.copy(alpha = 0.55f), Offset(s, y - h / 2), Size((e - s).coerceAtLeast(2f), h))
         }
         drawRoundRect(Color.White, Offset(0f, y - h / 2), Size(size.width * fraction, h), r)
         drawCircle(Color.White, 6.dp.toPx(), Offset(size.width * fraction, y))
@@ -301,7 +278,18 @@ fun FullscreenPlayer(player: MokaPlayer, rangeStartMs: Long, rangeEndMs: Long, o
         controller?.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
         onDispose {
             controller?.show(androidx.core.view.WindowInsetsCompat.Type.systemBars())
-            activity?.requestedOrientation = before ?: android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            if (activity != null) {
+                activity.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                val restore = before ?: android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                object : android.view.OrientationEventListener(activity) {
+                    override fun onOrientationChanged(degrees: Int) {
+                        if (degrees != ORIENTATION_UNKNOWN && (degrees < 20 || degrees > 340)) {
+                            activity.requestedOrientation = restore
+                            disable()
+                        }
+                    }
+                }.enable()
+            }
         }
     }
     VideoPlayer(player, Modifier.fillMaxSize(), rangeStartMs, rangeEndMs, fullscreen = true, onFullscreen = onExit)

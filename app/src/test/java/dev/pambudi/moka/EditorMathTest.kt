@@ -46,4 +46,11 @@ class EditorMathTest {
         assertEquals(5_160_000L, Quality.estimateBytes(f, 0, false, 10))
         assertNull(Quality.estimateBytes(listOf(FormatInfo(height = 720, vcodec = "avc1")), 720, false, 10))
     }
+
+    @Test fun qualityLabel() {
+        assertEquals(2160, FormatInfo(height = 1920, width = 3840, note = "2160p").quality)
+        assertEquals(1080, FormatInfo(height = 960, width = 1920, note = "1080p60").quality)
+        assertEquals(1080, FormatInfo(height = 1920, width = 1080).quality)
+        assertEquals(720, FormatInfo(height = 720, note = "DASH video").quality)
+    }
 }

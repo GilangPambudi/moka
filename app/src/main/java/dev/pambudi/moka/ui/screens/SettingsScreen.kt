@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.DragHandle
@@ -185,12 +186,12 @@ fun SettingsScreen(onOpenEngine: () -> Unit, onOpenInstagram: () -> Unit, onOpen
             SettingRow(
                 Icons.Filled.AutoAwesome,
                 stringResource(R.string.style),
-                segmentShape(0, 6),
+                segmentShape(0, 7),
                 subtitle = stringResource(styleLabel(settings.style)),
                 onClick = { sheet = Sheet.STYLE },
             )
             Column(
-                Modifier.fillMaxWidth().card(segmentShape(1, 6)).padding(16.dp),
+                Modifier.fillMaxWidth().card(segmentShape(1, 7)).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -203,7 +204,7 @@ fun SettingsScreen(onOpenEngine: () -> Unit, onOpenInstagram: () -> Unit, onOpen
                         SegmentedButton(
                             selected = settings.theme == mode,
                             onClick = { change { it.copy(theme = mode) } },
-                            shape = SegmentedButtonDefaults.itemShape(i, modes.size),
+                            shape = SegmentedButtonDefaults.itemShape(i, modes.size, LocalStyle.current.button),
                         ) { Text(stringResource(label), maxLines = 1) }
                     }
                 }
@@ -211,7 +212,7 @@ fun SettingsScreen(onOpenEngine: () -> Unit, onOpenInstagram: () -> Unit, onOpen
             SettingRow(
                 Icons.Filled.Palette,
                 stringResource(R.string.colors),
-                segmentShape(2, 6),
+                segmentShape(2, 7),
                 subtitle = stringResource(
                     when {
                         classic -> R.string.colors_classic
@@ -222,16 +223,19 @@ fun SettingsScreen(onOpenEngine: () -> Unit, onOpenInstagram: () -> Unit, onOpen
                 enabled = !classic,
                 onClick = { sheet = Sheet.PALETTE },
             )
-            SettingRow(Icons.Filled.WebAsset, stringResource(R.string.nav_style), segmentShape(3, 6), subtitle = stringResource(navLabel(settings.navStyle)), onClick = { sheet = Sheet.NAV })
+            SettingRow(Icons.Filled.WebAsset, stringResource(R.string.nav_style), segmentShape(3, 7), subtitle = stringResource(navLabel(settings.navStyle)), onClick = { sheet = Sheet.NAV })
             SettingRow(
                 Icons.Filled.SwapVert,
                 stringResource(R.string.tab_order),
-                segmentShape(4, 6),
+                segmentShape(4, 7),
                 subtitle = settings.tabOrder.map { stringResource(it.spec().label) }.joinToString(" · "),
                 onClick = { sheet = Sheet.ORDER },
             )
-            SwitchRow(Icons.Filled.VisibilityOff, stringResource(R.string.auto_hide), stringResource(R.string.auto_hide_sub), settings.autoHide, segmentShape(5, 6)) { v ->
+            SwitchRow(Icons.Filled.VisibilityOff, stringResource(R.string.auto_hide), stringResource(R.string.auto_hide_sub), settings.autoHide, segmentShape(5, 7)) { v ->
                 change { it.copy(autoHide = v) }
+            }
+            SwitchRow(Icons.Filled.PushPin, stringResource(R.string.sticky_actions), stringResource(R.string.sticky_actions_sub), settings.stickyActions, segmentShape(6, 7)) { v ->
+                change { it.copy(stickyActions = v) }
             }
             Spacer(Modifier.height(2.dp))
             SettingRow(
@@ -387,14 +391,12 @@ private fun navLabel(style: NavStyle): Int = when (style) {
     NavStyle.CLASSIC -> R.string.nav_classic
     NavStyle.PILL -> R.string.nav_pill
     NavStyle.PILL_LABEL -> R.string.nav_pill_label
-    NavStyle.PILL_CENTER -> R.string.nav_pill_center
 }
 
 private fun navDesc(style: NavStyle): Int = when (style) {
     NavStyle.CLASSIC -> R.string.nav_classic_desc
     NavStyle.PILL -> R.string.nav_pill_desc
     NavStyle.PILL_LABEL -> R.string.nav_pill_label_desc
-    NavStyle.PILL_CENTER -> R.string.nav_pill_center_desc
 }
 
 /** A list of choices; the picked one is filled (violet container in Modern, ink in Classic). */
@@ -436,7 +438,7 @@ fun <T> ChoiceSheet(title: String, options: List<Triple<T, Int, Int?>>, selected
                     if (on) Icon(Icons.Filled.Check, null, tint = fg)
                 }
             }
-            Button(onClick = onClose, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 56.dp)) { Text(stringResource(R.string.done)) }
+            Button(onClick = onClose, shape = LocalStyle.current.button, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 56.dp)) { Text(stringResource(R.string.done)) }
         }
     }
 }
@@ -500,7 +502,7 @@ private fun OrderSheet(order: List<MainTab>, onClose: () -> Unit, onChange: (Lis
                     }
                 }
             }
-            Button(onClick = onClose, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 56.dp)) { Text(stringResource(R.string.done)) }
+            Button(onClick = onClose, shape = LocalStyle.current.button, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 56.dp)) { Text(stringResource(R.string.done)) }
         }
     }
 }

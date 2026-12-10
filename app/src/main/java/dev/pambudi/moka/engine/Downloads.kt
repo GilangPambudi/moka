@@ -115,7 +115,7 @@ object Downloads {
             req.addOption("--audio-quality", "0")
         } else {
             val h = job.height
-            req.addOption("-f", if (h > 0) "bestvideo[height<=$h]+bestaudio/best[height<=$h]/best" else "bestvideo+bestaudio/best")
+            req.addOption("-f", "bestvideo+bestaudio/best")
             req.addOption("--merge-output-format", "mp4")
             req.addOption("--remux-video", "mp4")
             req.addOption("--force-keyframes-at-cuts")
@@ -129,7 +129,10 @@ object Downloads {
             startZero -> "*00:00:00-${TimeText.hms(job.endSec)}"
             else -> "*${TimeText.hms(job.startSec)}-${TimeText.hms(job.endSec)}"
         }
-        if (sections != null) req.addOption("--download-sections", sections)
+        if (sections != null) {
+            req.addOption("--download-sections", sections)
+            req.addOption("--downloader-args", "ffmpeg:-progress pipe:1 -nostats")
+        }
         req.addOption("-o", File(dir, "${job.fileBase.ifBlank { "clip" }}.%(ext)s").absolutePath)
         req.addOption("--print", "after_move:filepath")
         // --print makes yt-dlp quiet; these bring progress lines back in a form Moka reads.

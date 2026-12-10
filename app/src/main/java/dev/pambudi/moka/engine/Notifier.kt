@@ -126,6 +126,7 @@ object Notifier {
 
     fun stageLabel(state: JobState): Int = when (state) {
         JobState.QUEUED -> R.string.stage_queued
+        JobState.PREPARING -> R.string.stage_prepare
         JobState.CUTTING -> R.string.stage_cut
         JobState.CONVERTING -> R.string.stage_convert
         JobState.SAVING -> R.string.stage_save

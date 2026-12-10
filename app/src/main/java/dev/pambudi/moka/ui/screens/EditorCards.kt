@@ -6,15 +6,14 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,33 +21,32 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.material.icons.filled.ZoomOutMap
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,16 +75,12 @@ import dev.pambudi.moka.data.OutputFormat
 import dev.pambudi.moka.player.PreviewPlayer
 import dev.pambudi.moka.ui.LocalSnack
 import dev.pambudi.moka.ui.card
-import dev.pambudi.moka.ui.formatBytes
 import dev.pambudi.moka.ui.formatClock
 import dev.pambudi.moka.ui.segmentShape
 import dev.pambudi.moka.ui.theme.LocalStyle
 import dev.pambudi.moka.util.Filenames
-import dev.pambudi.moka.util.Quality
 import dev.pambudi.moka.util.TimeText
 import dev.pambudi.moka.util.zoomWindow
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 /** Range card (FR-15 to FR-22). Seconds everywhere; end 0 = to the end. */
 @Composable
@@ -126,16 +120,7 @@ fun RangeCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
         Modifier.fillMaxWidth().card(segmentShape(0, 1)).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.range), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-            if (zoomUseful) {
-                TextButton(onClick = { zoom = !zoom }) {
-                    Icon(if (zoom) Icons.Filled.ZoomOutMap else Icons.Filled.ZoomIn, null, Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(if (zoom) R.string.whole_video else R.string.zoom))
-                }
-            }
-        }
+        Text(stringResource(R.string.range), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         if (duration > 0) {
             RangeSlider(
                 start = editor.start,
@@ -149,7 +134,7 @@ fun RangeCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
                     PreviewPlayer.seekTo((if (movedStart) s else e) * 1000L)
                 },
             )
-            Row {
+            Row(Modifier.padding(horizontal = HandleWidth)) {
                 Text(formatClock(winStart), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                 Text(formatClock(winEnd), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -160,7 +145,6 @@ fun RangeCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
             max = duration,
             error = false,
             enabled = !locked,
-            live = { ClipSession.editor.value.start },
             onChange = { v -> ClipSession.edit { it.copy(start = v) }; PreviewPlayer.seekTo(v * 1000L) },
         )
         TimeRow(
@@ -169,7 +153,6 @@ fun RangeCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
             max = duration,
             error = !editor.valid,
             enabled = !locked,
-            live = { ClipSession.editor.value.end.takeIf { it > 0 } ?: duration },
             onChange = { v ->
                 val end = if (duration > 0 && v >= duration) 0 else v
                 ClipSession.edit { it.copy(end = end) }
@@ -179,7 +162,7 @@ fun RangeCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
         AnimatedVisibility(!editor.valid) {
             Text(stringResource(R.string.end_after_start), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.heightIn(min = 36.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 when {
                     editor.start == 0 && editor.end == 0 -> stringResource(R.string.full_video)
@@ -190,17 +173,25 @@ fun RangeCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
             )
-            TextButton(
-                onClick = { PreviewPlayer.playRange(editor.start * 1000L, editor.end * 1000L) },
-                enabled = editor.valid && p.info.preview.isNotBlank(),
-            ) {
-                Icon(Icons.Filled.PlayArrow, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(stringResource(R.string.preview))
+            if (zoomUseful) {
+                val style = LocalStyle.current
+                androidx.compose.material3.OutlinedButton(
+                    onClick = { zoom = !zoom },
+                    shape = style.button,
+                    border = androidx.compose.foundation.BorderStroke(if (style.classic) style.border else 1.dp, MaterialTheme.colorScheme.outline),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.heightIn(min = 36.dp),
+                ) {
+                    Icon(if (zoom) Icons.Filled.ZoomOutMap else Icons.Filled.ZoomIn, null, Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(if (zoom) R.string.whole_video else R.string.zoom), style = MaterialTheme.typography.labelLarge)
+                }
             }
         }
     }
 }
+
+private val HandleWidth = 14.dp
 
 /**
  * Two handles that never cross (1 s apart at least). The view covers [windowStart]–[windowEnd];
@@ -221,6 +212,7 @@ fun RangeSlider(
     val band = colors.primary
     val track = colors.surfaceContainerHighest
     val handle = colors.primary
+    val grip = colors.onPrimary
     var active by remember { mutableIntStateOf(-1) }
     val span = (windowEnd - windowStart).coerceAtLeast(1)
     // The gesture outlives recompositions, so it reads the latest values through these.
@@ -241,19 +233,20 @@ fun RangeSlider(
                     val (s0, e0, win) = cur
                     val (ws, we) = win
                     val sp = (we - ws).coerceAtLeast(1)
-                    val w = size.width.toFloat()
-                    fun toSec(x: Float) = ws + ((x / w).coerceIn(0f, 1f) * sp).toInt()
-                    val sx = (s0 - ws).toFloat() / sp * w
-                    val ex = (e0 - ws).toFloat() / sp * w
-                    val ds = kotlin.math.abs(down.position.x - sx)
-                    val de = kotlin.math.abs(down.position.x - ex)
+                    val pad = HandleWidth.toPx()
+                    val inner = (size.width - 2 * pad).coerceAtLeast(1f)
+                    fun toSec(x: Float) = ws + (((x - pad) / inner).coerceIn(0f, 1f) * sp).toInt()
+                    val sx = pad + (s0 - ws).toFloat() / sp * inner
+                    val ex = pad + (e0 - ws).toFloat() / sp * inner
+                    val ds = kotlin.math.abs(down.position.x - (sx - pad / 2))
+                    val de = kotlin.math.abs(down.position.x - (ex + pad / 2))
                     val moveStart = if (ds == de) down.position.x < sx else ds < de
                     active = if (moveStart) 0 else 1
                     dragging(true)
                     var s = s0
                     var e = e0
                     fun apply(x: Float) {
-                        val v = toSec(x)
+                        val v = toSec(if (moveStart) x + pad / 2 else x - pad / 2)
                         if (moveStart) s = v.coerceIn(0, (e - 1).coerceAtLeast(0)) else e = v.coerceAtLeast(s + 1)
                         change(s, e, moveStart)
                     }
@@ -272,43 +265,46 @@ fun RangeSlider(
     ) {
         Canvas(Modifier.fillMaxWidth().height(48.dp)) {
             val y = size.height / 2
-            val h = 6.dp.toPx()
-            val r = CornerRadius(h / 2)
-            val sx = ((start - windowStart).toFloat() / span).coerceIn(0f, 1f) * size.width
-            val ex = ((end - windowStart).toFloat() / span).coerceIn(0f, 1f) * size.width
-            drawRoundRect(track, Offset(0f, y - h / 2), Size(size.width, h), r)
-            drawRoundRect(band, Offset(sx, y - h / 2), Size((ex - sx).coerceAtLeast(2f), h), r)
-            listOf(sx to (active == 0), ex to (active == 1)).forEach { (x, on) ->
-                val hw = if (on) 6.dp.toPx() else 4.dp.toPx()
-                val hh = 28.dp.toPx()
-                drawRoundRect(handle, Offset(x - hw / 2, y - hh / 2), Size(hw, hh), CornerRadius(if (classic) 1.dp.toPx() else hw / 2))
+            val pad = HandleWidth.toPx()
+            val inner = size.width - 2 * pad
+            val h = 4.dp.toPx()
+            val frameH = 40.dp.toPx()
+            val top = y - frameH / 2
+            val edge = 3.dp.toPx()
+            val sx = pad + ((start - windowStart).toFloat() / span).coerceIn(0f, 1f) * inner
+            val ex = pad + ((end - windowStart).toFloat() / span).coerceIn(0f, 1f) * inner
+            val width = (ex - sx).coerceAtLeast(1f)
+            drawRoundRect(track, Offset(pad, y - h / 2), Size(inner, h), CornerRadius(h / 2))
+            drawRect(band.copy(alpha = 0.12f), Offset(sx, top), Size(width, frameH))
+            drawRect(band, Offset(sx, top), Size(width, edge))
+            drawRect(band, Offset(sx, top + frameH - edge), Size(width, edge))
+            val corner = CornerRadius(if (classic) 4.dp.toPx() else 8.dp.toPx())
+            listOf(sx - pad to (active == 0), ex to (active == 1)).forEach { (x, on) ->
+                drawRoundRect(handle, Offset(x, top), Size(pad, frameH), corner)
+                val gh = if (on) 18.dp.toPx() else 12.dp.toPx()
+                drawRoundRect(grip, Offset(x + pad / 2 - 1.dp.toPx(), y - gh / 2), Size(2.dp.toPx(), gh), CornerRadius(1.dp.toPx()))
             }
         }
     }
 }
 
-/** "Start" + HH : MM : SS boxes + −1 / +1 + use the player position (FR-16, 17, 21). */
+/** "Start" + HH : MM : SS boxes + use the player position (FR-16, 17). */
 @Composable
-private fun TimeRow(label: String, seconds: Int, max: Int, error: Boolean, enabled: Boolean, live: () -> Int, onChange: (Int) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TimeBoxes(seconds, max, error, enabled, onChange)
-            Spacer(Modifier.weight(1f))
-            RepeatButton("−1", stringResource(R.string.minus_one), enabled) { onChange((live() - 1).coerceIn(0, max)) }
-            RepeatButton("+1", stringResource(R.string.plus_one), enabled) { onChange((live() + 1).coerceIn(0, max)) }
-            IconButton(onClick = { onChange(((PreviewPlayer.positionMs() / 1000).toInt()).coerceIn(0, max)) }, enabled = enabled) {
-                Icon(Icons.Filled.MyLocation, stringResource(R.string.use_current))
-            }
+private fun TimeRow(label: String, seconds: Int, max: Int, error: Boolean, enabled: Boolean, onChange: (Int) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(56.dp))
+        TimeBoxes(seconds, max, error, enabled, Modifier.weight(1f), onChange)
+        IconButton(onClick = { onChange(((PreviewPlayer.positionMs() / 1000).toInt()).coerceIn(0, max)) }, enabled = enabled) {
+            Icon(Icons.Filled.MyLocation, stringResource(R.string.use_current))
         }
     }
 }
 
 @Composable
-private fun TimeBoxes(seconds: Int, max: Int, error: Boolean, enabled: Boolean, onChange: (Int) -> Unit) {
+private fun TimeBoxes(seconds: Int, max: Int, error: Boolean, enabled: Boolean, modifier: Modifier, onChange: (Int) -> Unit) {
     val parts = TimeText.split(seconds)
     val focus = remember { List(3) { FocusRequester() } }
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         for (i in 0..2) {
             if (i > 0) Text(":", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 2.dp))
             TwoDigits(
@@ -317,6 +313,7 @@ private fun TimeBoxes(seconds: Int, max: Int, error: Boolean, enabled: Boolean, 
                 error = error,
                 enabled = enabled,
                 focus = focus[i],
+                modifier = Modifier.weight(1f),
                 onDone = { if (i < 2) focus[i + 1].requestFocus() },
                 onCommit = { v ->
                     val next = parts.toMutableList().also { it[i] = v }
@@ -328,7 +325,7 @@ private fun TimeBoxes(seconds: Int, max: Int, error: Boolean, enabled: Boolean, 
 }
 
 @Composable
-private fun TwoDigits(value: Int, limit: Int, error: Boolean, enabled: Boolean, focus: FocusRequester, onDone: () -> Unit, onCommit: (Int) -> Unit) {
+private fun TwoDigits(value: Int, limit: Int, error: Boolean, enabled: Boolean, focus: FocusRequester, modifier: Modifier, onDone: () -> Unit, onCommit: (Int) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val style = LocalStyle.current
     var focused by remember { mutableStateOf(false) }
@@ -356,8 +353,7 @@ private fun TwoDigits(value: Int, limit: Int, error: Boolean, enabled: Boolean, 
         textStyle = MaterialTheme.typography.titleMedium.copy(color = colors.onSurface, textAlign = TextAlign.Center, fontFamily = FontFamily.Monospace),
         cursorBrush = SolidColor(colors.primary),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-        modifier = Modifier
-            .width(44.dp)
+        modifier = modifier
             .focusRequester(focus)
             .onFocusChanged { state ->
                 if (state.isFocused && !focused) {
@@ -380,41 +376,6 @@ private fun TwoDigits(value: Int, limit: Int, error: Boolean, enabled: Boolean, 
     )
 }
 
-/** Press = once; hold = again every 100 ms after 400 ms (FR-21). */
-@Composable
-private fun RepeatButton(text: String, description: String, enabled: Boolean, action: () -> Unit) {
-    val scope = rememberCoroutineScope()
-    val colors = MaterialTheme.colorScheme
-    val act by androidx.compose.runtime.rememberUpdatedState(action)
-    Surface(
-        shape = RoundedCornerShape(LocalStyle.current.small),
-        color = colors.surfaceContainerHigh,
-        contentColor = if (enabled) colors.onSurface else colors.onSurface.copy(alpha = 0.38f),
-        modifier = Modifier
-            .size(width = 44.dp, height = 40.dp)
-            .semantics { contentDescription = description }
-            .pointerInput(enabled) {
-                if (!enabled) return@pointerInput
-                detectTapGestures(onPress = {
-                    act()
-                    val job = scope.launch {
-                        delay(400)
-                        while (true) {
-                            act()
-                            delay(100)
-                        }
-                    }
-                    tryAwaitRelease()
-                    job.cancel()
-                })
-            },
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(text, style = MaterialTheme.typography.labelLarge, fontFamily = FontFamily.Monospace)
-        }
-    }
-}
-
 /** Output card: file name, format, quality and size (FR-23 to FR-27). */
 @Composable
 fun OutputCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
@@ -434,80 +395,97 @@ fun OutputCard(p: ClipPhase.Ready, editor: Editor, locked: Boolean) {
             } else {
                 null
             },
-            supportingText = {
-                val clean = Filenames.sanitize(editor.fileName)
-                if (clean != editor.fileName && editor.fileName.isNotEmpty()) Text(stringResource(R.string.saved_as, "$clean.${editor.format.ext}"))
+            supportingText = Filenames.sanitize(editor.fileName).takeIf { it != editor.fileName && editor.fileName.isNotEmpty() }?.let { clean ->
+                { Text(stringResource(R.string.saved_as, "$clean.${editor.format.ext}")) }
             },
             singleLine = true,
             enabled = !locked,
             shape = RoundedCornerShape(LocalStyle.current.medium),
             modifier = Modifier.fillMaxWidth(),
         )
-        Text(stringResource(R.string.format), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            OutputFormat.entries.forEach { f ->
-                if (f == OutputFormat.MP3) {
-                    Box(Modifier.height(32.dp).padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
-                        Text("|", color = MaterialTheme.colorScheme.outline)
-                    }
-                }
-                FilterChip(
-                    selected = editor.format == f,
-                    onClick = { ClipSession.edit { it.copy(format = f) } },
-                    label = { Text(f.ext.uppercase()) },
-                    leadingIcon = if (editor.format == f) {
-                        { Icon(Icons.Filled.Check, null, Modifier.size(18.dp)) }
-                    } else {
-                        null
-                    },
-                    enabled = !locked,
-                )
-            }
+        val best = stringResource(R.string.best)
+        val quality = if (editor.format.isAudio) 0 else editor.height
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            MenuField(
+                label = stringResource(R.string.format),
+                value = editor.format.ext.uppercase(),
+                enabled = !locked,
+                options = OutputFormat.entries.map { f -> f.ext.uppercase() to (editor.format == f) },
+                dividerBefore = OutputFormat.entries.indexOf(OutputFormat.MP3),
+                onPick = { i -> ClipSession.edit { it.copy(format = OutputFormat.entries[i]) } },
+                modifier = Modifier.weight(1f),
+            )
+            val choices = listOf(0) + heights
+            MenuField(
+                label = stringResource(R.string.quality),
+                value = if (quality <= 0) best else "${quality}p",
+                enabled = !locked && !editor.format.isAudio && heights.isNotEmpty(),
+                options = choices.map { h -> (if (h <= 0) best else "${h}p") to (h == quality) },
+                onPick = { i -> ClipSession.edit { it.copy(height = choices[i]) } },
+                modifier = Modifier.weight(1f),
+            )
         }
-        Text(stringResource(R.string.quality), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        QualityMenu(heights, if (editor.format.isAudio) 0 else editor.height, enabled = !locked && !editor.format.isAudio && heights.isNotEmpty())
-        val bytes = Quality.estimateBytes(p.info.formats, editor.height, editor.format.isAudio, editor.length(p.info.durationSec))
-        Text(
-            if (bytes != null) stringResource(R.string.size_estimate, formatBytes(bytes)) else stringResource(R.string.size_unknown),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
 @Composable
-private fun QualityMenu(heights: List<Int>, selected: Int, enabled: Boolean) {
+private fun MenuField(
+    label: String,
+    value: String,
+    enabled: Boolean,
+    options: List<Pair<String, Boolean>>,
+    onPick: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    dividerBefore: Int = -1,
+) {
     var open by remember { mutableStateOf(false) }
-    val best = stringResource(R.string.best)
-    Box {
-        OutlinedButton(onClick = { open = true }, enabled = enabled, shape = RoundedCornerShape(LocalStyle.current.small)) {
-            Text(if (selected <= 0) best else "${selected}p")
-            Icon(Icons.Filled.ArrowDropDown, null)
-        }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            (listOf(0) + heights).forEach { h ->
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    val close = { open = false; focus.clearFocus() }
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { if (enabled) open = it; if (!open) focus.clearFocus() }, modifier = modifier) {
+        OutlinedTextField(
+            value = value,
+            onValueChange = {},
+            readOnly = true,
+            enabled = enabled,
+            singleLine = true,
+            label = { Text(label) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
+            shape = RoundedCornerShape(LocalStyle.current.medium),
+            modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
+        )
+        ExposedDropdownMenu(expanded = open, onDismissRequest = close) {
+            options.forEachIndexed { i, (text, selected) ->
+                if (i == dividerBefore) HorizontalDivider()
                 DropdownMenuItem(
-                    text = { Text(if (h <= 0) best else "${h}p") },
-                    trailingIcon = { if (h == selected) Icon(Icons.Filled.Check, null) },
-                    onClick = { open = false; ClipSession.edit { it.copy(height = h) } },
+                    text = { Text(text) },
+                    trailingIcon = { if (selected) Icon(Icons.Filled.Check, null) },
+                    onClick = { close(); onPick(i) },
                 )
             }
         }
     }
 }
 
-/** Size estimate for the action bar. */
-fun estimateText(p: ClipPhase.Ready, editor: Editor): Long? =
-    Quality.estimateBytes(p.info.formats, editor.height, editor.format.isAudio, editor.length(p.info.durationSec))
-
 @Composable
-fun PreviewButton(p: ClipPhase.Ready, editor: Editor) {
-    FilledTonalButton(
-        onClick = { PreviewPlayer.playRange(editor.start * 1000L, editor.end * 1000L) },
-        enabled = editor.valid && p.info.preview.isNotBlank(),
-    ) {
+fun PreviewButton(p: ClipPhase.Ready, editor: Editor, modifier: Modifier = Modifier) {
+    val style = LocalStyle.current
+    val onClick = { PreviewPlayer.playRange(editor.start * 1000L, editor.end * 1000L) }
+    val enabled = editor.valid && p.info.preview.isNotBlank()
+    val content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
         Icon(Icons.Filled.PlayArrow, null, Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
         Text(stringResource(R.string.preview))
+    }
+    if (style.classic) {
+        androidx.compose.material3.OutlinedButton(
+            onClick = onClick,
+            enabled = enabled,
+            shape = style.button,
+            border = androidx.compose.foundation.BorderStroke(style.border, MaterialTheme.colorScheme.outline),
+            modifier = modifier.heightIn(min = 56.dp),
+            content = content,
+        )
+    } else {
+        FilledTonalButton(onClick = onClick, enabled = enabled, shape = style.button, modifier = modifier.heightIn(min = 56.dp), content = content)
     }
 }

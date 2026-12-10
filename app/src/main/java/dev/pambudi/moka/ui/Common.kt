@@ -56,6 +56,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 val LocalNavBarSpace = compositionLocalOf { 0.dp }
+val LocalNavBarVisible = compositionLocalOf { 0.dp }
 
 class Snack(private val host: SnackbarHostState, private val scope: CoroutineScope) {
     fun show(text: String) {
@@ -146,15 +147,15 @@ fun toneColors(tone: Tone): Pair<Color, Color> {
 }
 
 @Composable
-fun StatusPill(text: String, tone: Tone, icon: ImageVector? = null) {
+fun StatusPill(text: String, tone: Tone, icon: ImageVector? = null, modifier: Modifier = Modifier) {
     val (bg, fg) = toneColors(tone)
     Row(
-        Modifier.clip(RoundedCornerShape(LocalStyle.current.small)).background(bg).padding(PaddingValues(horizontal = 10.dp, vertical = 4.dp)),
+        modifier.clip(RoundedCornerShape(LocalStyle.current.small)).background(bg).padding(PaddingValues(horizontal = 10.dp, vertical = 4.dp)),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
     ) {
         if (icon != null) Icon(icon, null, tint = fg, modifier = Modifier.size(14.dp))
-        Text(text, style = MaterialTheme.typography.labelMedium, color = fg, fontWeight = FontWeight.SemiBold)
+        Text(text, style = MaterialTheme.typography.labelMedium, color = fg, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
 }
 

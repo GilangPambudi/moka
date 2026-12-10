@@ -21,8 +21,8 @@ object Quality {
         val kbps: Double = if (audioOnly) {
             audio ?: formats.filter { it.hasAudio }.mapNotNull { it.tbr }.minOrNull() ?: return null
         } else {
-            val videos = formats.filter { it.hasVideo && (height <= 0 || (it.height ?: 0) <= height) }
-            val best = videos.filter { it.tbr != null }.maxByOrNull { (it.height ?: 0) * 100_000.0 + (it.tbr ?: 0.0) } ?: return null
+            val videos = formats.filter { it.hasVideo && (height <= 0 || (it.quality ?: 0) <= height) }
+            val best = videos.filter { it.tbr != null }.maxByOrNull { (it.quality ?: 0) * 100_000.0 + (it.tbr ?: 0.0) } ?: return null
             (best.tbr ?: return null) + if (best.hasAudio) 0.0 else (audio ?: 0.0)
         }
         return (kbps * 1000 / 8 * seconds).roundToLong()

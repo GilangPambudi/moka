@@ -166,7 +166,7 @@ fun HistoryScreen(actions: HistoryActions) {
 
             if (clips.isEmpty() && jobs.isEmpty()) {
                 EmptyState(Icons.Filled.History, stringResource(R.string.empty_history_title), stringResource(R.string.empty_history_body))
-                Button(onClick = actions.start, modifier = Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp)) {
+                Button(onClick = actions.start, shape = LocalStyle.current.button, modifier = Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp)) {
                     Icon(Icons.Filled.ContentCut, null)
                     Text(stringResource(R.string.make_clip), modifier = Modifier.padding(start = 8.dp))
                 }

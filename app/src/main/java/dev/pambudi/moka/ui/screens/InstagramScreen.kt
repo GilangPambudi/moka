@@ -61,9 +61,12 @@ fun InstagramScreen(onClose: () -> Unit, onSignedIn: () -> Unit) {
         AndroidView(
             factory = { ctx ->
                 WebView(ctx).apply {
+                    layoutParams = android.view.ViewGroup.LayoutParams(
+                        android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                        android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    )
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
-                    // Instagram turns some WebViews away; look like Chrome on Android.
                     settings.userAgentString = settings.userAgentString.replace("; wv", "")
                     CookieManager.getInstance().setAcceptCookie(true)
                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
@@ -79,6 +82,8 @@ fun InstagramScreen(onClose: () -> Unit, onSignedIn: () -> Unit) {
                             if (Instagram.captureCookies(view.context)) onSignedIn()
                         }
                     }
+                    resumeTimers()
+                    onResume()
                     loadUrl(Instagram.LOGIN_URL)
                     webView = this
                 }

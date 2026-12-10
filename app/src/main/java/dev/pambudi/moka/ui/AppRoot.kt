@@ -59,7 +59,6 @@ import dev.pambudi.moka.ui.screens.InstagramScreen
 import dev.pambudi.moka.ui.screens.LicensesScreen
 import dev.pambudi.moka.ui.screens.OnboardingScreen
 import dev.pambudi.moka.ui.screens.SettingsScreen
-import dev.pambudi.moka.util.readClipboard
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
@@ -125,15 +124,6 @@ private fun MainScreen(host: SnackbarHostState) {
         val i = tabs.indexOf(tab)
         if (i >= 0) scope.launch { pager.animateScrollToPage(i) }
     }
-    val paste: () -> Unit = {
-        val text = readClipboard(context)
-        if (text.isNullOrBlank()) {
-            snack?.show(context.getString(dev.pambudi.moka.R.string.clipboard_empty))
-        } else {
-            AppStore.share(text)
-        }
-        goTo(MainTab.CLIP)
-    }
     val clipActions = ClipActions(
         openEngine = { engineOpen = true },
         openInstagram = { instagramOpen = true },
@@ -155,7 +145,10 @@ private fun MainScreen(host: SnackbarHostState) {
     LaunchedEffect(incoming) { if (incoming != null) goTo(MainTab.CLIP) }
 
     Box(Modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalNavBarSpace provides with(density) { barHeight.toDp() }) {
+        CompositionLocalProvider(
+            LocalNavBarSpace provides with(density) { barHeight.toDp() },
+            LocalNavBarVisible provides if (classic) 0.dp else with(density) { (barHeight * (1f - hide)).toDp() },
+        ) {
             HorizontalPager(
                 state = pager,
                 beyondViewportPageCount = 1,
@@ -184,7 +177,6 @@ private fun MainScreen(host: SnackbarHostState) {
             tabs = tabs,
             position = pager.currentPage + pager.currentPageOffsetFraction,
             onSelect = { i -> scope.launch { pager.animateScrollToPage(i) } },
-            onPaste = paste,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .onSizeChanged { barHeight = it.height }

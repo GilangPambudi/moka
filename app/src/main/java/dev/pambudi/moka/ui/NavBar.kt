@@ -25,7 +25,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.border
 import androidx.compose.material.icons.filled.ContentCut
-import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.ContentCut
@@ -76,7 +75,7 @@ fun MainTab.spec(): TabSpec = when (this) {
     MainTab.SETTINGS -> TabSpec(R.string.tab_settings, Icons.Filled.Settings, Icons.Outlined.Settings)
 }
 
-private val PILL_HEIGHT = 72.dp
+private val PILL_HEIGHT = 68.dp
 private val PILL_MARGIN = 16.dp
 
 @Composable
@@ -85,7 +84,6 @@ fun MainNavBar(
     tabs: List<MainTab>,
     position: Float,
     onSelect: (Int) -> Unit,
-    onPaste: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val selected = position.roundToInt()
@@ -110,9 +108,7 @@ fun MainNavBar(
             tabs = tabs,
             position = position,
             wide = style == NavStyle.PILL_LABEL,
-            center = style == NavStyle.PILL_CENTER,
             onSelect = onSelect,
-            onPaste = onPaste,
             modifier = modifier,
         )
     }
@@ -123,20 +119,17 @@ private fun PillBar(
     tabs: List<MainTab>,
     position: Float,
     wide: Boolean,
-    center: Boolean,
     onSelect: (Int) -> Unit,
-    onPaste: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val slots = remember(tabs, wide, center) { mutableStateMapOf<Int, LayoutCoordinates>() }
+    val slots = remember(tabs, wide) { mutableStateMapOf<Int, LayoutCoordinates>() }
     var box by remember { mutableStateOf<LayoutCoordinates?>(null) }
     val clamped = position.coerceIn(0f, (tabs.size - 1).coerceAtLeast(0).toFloat())
     val density = LocalDensity.current
     val colors = MaterialTheme.colorScheme
-    val fabAt = if (center) tabs.size / 2 else -1
     val style = LocalStyle.current
     val barShape = if (style.classic) RoundedCornerShape(style.pill) else CircleShape
-    val indicatorShape = if (style.classic) RoundedCornerShape(8.dp) else CircleShape
+    val indicatorShape = if (style.classic) RoundedCornerShape(style.medium) else CircleShape
     val indicatorColor = if (style.classic) colors.primary else colors.primaryContainer
 
     Surface(
@@ -172,16 +165,14 @@ private fun PillBar(
                 }
             }
             Row(
-                Modifier.fillMaxSize().padding(horizontal = 8.dp),
+                Modifier.fillMaxSize().padding(if (wide) 6.dp else 0.dp).padding(horizontal = if (wide) 0.dp else 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(if (wide) 4.dp else 0.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 tabs.forEachIndexed { i, tab ->
-                    if (i == fabAt) {
-                        Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-                            PasteButton(onClick = onPaste)
-                        }
-                    }
-                    Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                    var slot = Modifier.weight(1f).fillMaxHeight()
+                    if (wide) slot = slot.onGloballyPositioned { slots[i] = it }
+                    Box(slot, contentAlignment = Alignment.Center) {
                         PillTab(
                             spec = tab.spec(),
                             selected = i == clamped.roundToInt(),
@@ -192,33 +183,6 @@ private fun PillBar(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun PasteButton(onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val shape = RoundedCornerShape(if (LocalStyle.current.classic) 8.dp else 18.dp)
-    Surface(
-        shape = shape,
-        color = colors.primary,
-        contentColor = colors.onPrimary,
-        shadowElevation = if (LocalStyle.current.classic) 0.dp else 3.dp,
-        modifier = Modifier
-            .size(56.dp)
-            .scale(if (pressed) 0.92f else 1f)
-            .clip(shape)
-            .clickable(interactionSource = interaction, indication = ripple(), onClick = onClick),
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(
-                Icons.Filled.ContentPaste,
-                stringResource(R.string.paste_link),
-                modifier = Modifier.size(26.dp),
-            )
         }
     }
 }
@@ -235,25 +199,24 @@ private fun PillTab(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val classic = LocalStyle.current.classic
-    // In Classic the indicator only sits behind the icon in the narrow bar; in the wide bar it covers the label too.
     val tint = when {
         !selected -> colors.onSurfaceVariant
         classic -> colors.onPrimary
         else -> colors.onPrimaryContainer
     }
-    var outer = Modifier.clip(if (classic) RoundedCornerShape(8.dp) else CircleShape)
-    if (wide) outer = outer.widthIn(min = 76.dp).onGloballyPositioned(onPlaced)
+    var outer = Modifier.clip(if (classic) RoundedCornerShape(LocalStyle.current.medium) else CircleShape)
+    if (wide) outer = outer.fillMaxSize()
     Column(
         modifier = outer
             .clickable(interactionSource = interaction, indication = ripple(), onClick = onClick)
-            .padding(horizontal = if (wide) 12.dp else 4.dp, vertical = 6.dp),
+            .padding(horizontal = if (wide) 0.dp else 4.dp, vertical = if (wide) 0.dp else 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(if (wide) 2.dp else 4.dp),
+        verticalArrangement = Arrangement.spacedBy(if (wide) 2.dp else 4.dp, Alignment.CenterVertically),
     ) {
         var iconBox = Modifier.size(width = if (wide) 24.dp else 60.dp, height = if (wide) 24.dp else 32.dp)
         if (!wide) iconBox = iconBox.onGloballyPositioned(onPlaced)
         Box(iconBox.scale(if (pressed) 0.9f else 1f), contentAlignment = Alignment.Center) {
-            Icon(if (selected) spec.selected else spec.icon, null, tint = tint, modifier = Modifier.size(24.dp))
+            Icon(if (selected) spec.selected else spec.icon, null, tint = tint, modifier = Modifier.size(if (wide) 22.dp else 24.dp))
         }
         Text(
             stringResource(spec.label),

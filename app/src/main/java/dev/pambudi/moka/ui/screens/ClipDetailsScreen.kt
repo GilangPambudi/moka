@@ -126,18 +126,18 @@ fun ClipDetailsScreen(clipId: Long, onBack: () -> Unit, onCutAgain: (ClipRecord)
                 }
             }
         }
-        Button(onClick = { ClipIntents.share(context, clip, shareTitle) }, enabled = !clip.missing, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+        Button(onClick = { ClipIntents.share(context, clip, shareTitle) }, enabled = !clip.missing, shape = LocalStyle.current.button, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
             Icon(Icons.Filled.Share, null)
             Spacer(Modifier.size(8.dp))
             Text(stringResource(R.string.share))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilledTonalButton(onClick = { ClipIntents.openWith(context, clip, openTitle) }, enabled = !clip.missing, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+            FilledTonalButton(onClick = { ClipIntents.openWith(context, clip, openTitle) }, enabled = !clip.missing, shape = LocalStyle.current.button, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                 Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(18.dp))
                 Spacer(Modifier.size(6.dp))
                 Text(stringResource(R.string.open_with))
             }
-            FilledTonalButton(onClick = { onCutAgain(clip) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+            FilledTonalButton(onClick = { onCutAgain(clip) }, shape = LocalStyle.current.button, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                 Icon(Icons.Filled.ContentCut, null, Modifier.size(18.dp))
                 Spacer(Modifier.size(6.dp))
                 Text(stringResource(R.string.cut_again))

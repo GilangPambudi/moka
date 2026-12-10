@@ -132,12 +132,13 @@ fun OnboardingScreen() {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (step > 0) {
-                FilledTonalButton(onClick = { step -= 1 }, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
+                FilledTonalButton(onClick = { step -= 1 }, shape = LocalStyle.current.button, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
                     Text(stringResource(R.string.back))
                 }
             }
             val failed = engine.status == EngineStatus.FAILED
             Button(
+                shape = LocalStyle.current.button,
                 onClick = {
                     when {
                         step == 0 -> step = 1
@@ -178,8 +179,8 @@ private fun Welcome() {
     }
     Title(stringResource(R.string.ob_welcome_title), stringResource(R.string.ob_welcome_body))
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        SettingRow(Icons.Filled.ContentCut, stringResource(R.string.ob_f1), segmentShape(0, 3), tint = MaterialTheme.colorScheme.primary)
-        SettingRow(Icons.Filled.Share, stringResource(R.string.ob_f2), segmentShape(1, 3), tint = MaterialTheme.colorScheme.primary)
+        SettingRow(Icons.Filled.Share, stringResource(R.string.ob_f1), segmentShape(0, 3), tint = MaterialTheme.colorScheme.primary)
+        SettingRow(Icons.Filled.ContentCut, stringResource(R.string.ob_f2), segmentShape(1, 3), tint = MaterialTheme.colorScheme.primary)
         SettingRow(Icons.Filled.PhoneAndroid, stringResource(R.string.ob_f3), segmentShape(2, 3), tint = MaterialTheme.colorScheme.primary)
     }
 }
@@ -227,7 +228,7 @@ private fun Prepare(tick: Int, onNotif: () -> Unit) {
         if (notif) {
             StatusPill(stringResource(R.string.allowed), Tone.GOOD, Icons.Filled.CheckCircle)
         } else {
-            Button(onClick = onNotif) { Text(stringResource(R.string.allow)) }
+            Button(onClick = onNotif, shape = LocalStyle.current.button) { Text(stringResource(R.string.allow)) }
         }
     }
 }

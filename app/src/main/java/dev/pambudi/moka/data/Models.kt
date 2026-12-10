@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 enum class AppStyle { CLASSIC, MODERN }
 
 @Serializable
-enum class NavStyle { CLASSIC, PILL, PILL_LABEL, PILL_CENTER }
+enum class NavStyle { CLASSIC, PILL, PILL_LABEL }
 
 @Serializable
 enum class MainTab { CLIP, HISTORY, SETTINGS }
@@ -25,6 +25,7 @@ data class Settings(
     val navStyle: NavStyle = NavStyle.PILL_LABEL,
     val tabOrder: List<MainTab> = MainTab.entries.toList(),
     val autoHide: Boolean = true,
+    val stickyActions: Boolean = true,
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val palette: Palette = Palette.VIOLET,
     val language: String = "en",

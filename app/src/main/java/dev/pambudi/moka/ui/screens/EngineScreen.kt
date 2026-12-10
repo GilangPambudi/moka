@@ -135,6 +135,7 @@ fun EngineScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.size(16.dp))
         Button(
+            shape = LocalStyle.current.button,
             onClick = {
                 scope.launch {
                     val ok = runCatching { Engine.update(context) }
@@ -178,6 +179,7 @@ fun EngineScreen(onBack: () -> Unit) {
         }
         if (engine.status == EngineStatus.FAILED) {
             FilledTonalButton(
+                shape = LocalStyle.current.button,
                 onClick = { scope.launch { Engine.prepare(context) } },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(top = 8.dp),
             ) { Text(stringResource(R.string.retry)) }

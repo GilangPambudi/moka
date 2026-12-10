@@ -37,7 +37,12 @@ data class FormatInfo(
     val vcodec: String? = null,
     val acodec: String? = null,
     val ext: String? = null,
+    val width: Int? = null,
+    @kotlinx.serialization.SerialName("format_note") val note: String? = null,
 ) {
+    val quality: Int?
+        get() = note?.let { Regex("^(\\d+)p").find(it)?.groupValues?.get(1)?.toIntOrNull() }
+            ?: listOfNotNull(width, height).filter { it > 0 }.minOrNull()
     val hasVideo: Boolean get() = !vcodec.isNullOrBlank() && vcodec != "none"
     val hasAudio: Boolean get() = !acodec.isNullOrBlank() && acodec != "none"
 }
@@ -140,7 +145,7 @@ object Engine {
         if (platform == Platform.INSTAGRAM && file.exists()) req.addOption("--cookies", file.absolutePath)
     }
 
-    private val FORMATS_TEMPLATE = "%(formats.:.{height,tbr,vcodec,acodec,ext})j"
+    private val FORMATS_TEMPLATE = "%(formats.:.{height,width,format_note,tbr,vcodec,acodec,ext})j"
 
     /**
      * Klip-Klop's /api/info for YouTube (a direct MP4 stream for the preview), and its
@@ -193,7 +198,7 @@ object Engine {
             previewDir.listFiles()?.firstOrNull { it.name.startsWith(token) && it.extension == "mp4" }?.absolutePath.orEmpty()
         }
         if (title.isBlank()) throw EngineException("E_NOT_FOUND", out.take(300))
-        val heights = formats.filter { it.hasVideo }.mapNotNull { it.height }.filter { it > 0 }.distinct().sortedDescending()
+        val heights = formats.filter { it.hasVideo }.mapNotNull { it.quality }.filter { it > 0 }.distinct().sortedDescending()
         ProbeResult(title, duration, heights, formats, thumbnail, preview)
     }
 
