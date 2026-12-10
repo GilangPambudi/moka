@@ -266,6 +266,9 @@ STRINGS = {
     'reset_done': ('Back to the bundled yt-dlp', 'Kembali ke yt-dlp bawaan'),
     'licenses': ('Open source licenses', 'Lisensi open source'),
     'licenses_body': ('Moka is built on these projects. Tap one to read its license.', 'Moka dibangun di atas proyek-proyek ini. Ketuk untuk membaca lisensinya.'),
+    'crash_title': ('Moka crashed', 'Moka crash'),
+    'crash_body': ('Copy or share this log and send it to the developer.', 'Salin atau bagikan log ini lalu kirim ke developer.'),
+    'crash_restart': ('Open again', 'Buka lagi'),
 }
 
 # Never translated.

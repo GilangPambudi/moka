@@ -9,6 +9,10 @@ import dev.pambudi.moka.engine.Notifier
 class MokaApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        // The crash screen runs in its own process and needs none of the app's setup,
+        // which may be the very thing that crashed.
+        if (getProcessName().endsWith(":crash")) return
+        CrashReporter.install(this)
         AppStore.init(this)
         Library.init(this)
         Notifier.ensureChannels(this)

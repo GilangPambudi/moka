@@ -266,4 +266,7 @@
     <string name="reset_done">Back to the bundled yt-dlp</string>
     <string name="licenses">Open source licenses</string>
     <string name="licenses_body">Moka is built on these projects. Tap one to read its license.</string>
+    <string name="crash_title">Moka crashed</string>
+    <string name="crash_body">Copy or share this log and send it to the developer.</string>
+    <string name="crash_restart">Open again</string>
 </resources>

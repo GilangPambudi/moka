@@ -265,4 +265,7 @@
     <string name="reset_done">Kembali ke yt-dlp bawaan</string>
     <string name="licenses">Lisensi open source</string>
     <string name="licenses_body">Moka dibangun di atas proyek-proyek ini. Ketuk untuk membaca lisensinya.</string>
+    <string name="crash_title">Moka crash</string>
+    <string name="crash_body">Salin atau bagikan log ini lalu kirim ke developer.</string>
+    <string name="crash_restart">Buka lagi</string>
 </resources>
