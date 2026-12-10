@@ -40,6 +40,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,6 +55,7 @@ import dev.pambudi.moka.ui.screens.ClipDetailsScreen
 import dev.pambudi.moka.ui.screens.EngineScreen
 import dev.pambudi.moka.ui.screens.HistoryActions
 import dev.pambudi.moka.ui.screens.HistoryScreen
+import dev.pambudi.moka.ui.screens.InstagramScreen
 import dev.pambudi.moka.ui.screens.OnboardingScreen
 import dev.pambudi.moka.ui.screens.SettingsScreen
 import dev.pambudi.moka.util.readClipboard
@@ -97,6 +99,7 @@ private fun MainScreen(host: SnackbarHostState) {
     val fullscreen by PreviewPlayer.fullscreen.collectAsStateWithLifecycle()
     val clipEditor by ClipSession.editor.collectAsStateWithLifecycle()
     var detailsId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var instagramOpen by rememberSaveable { mutableStateOf(false) }
     var navHidden by remember { mutableStateOf(false) }
     val autoHide by rememberUpdatedState(settings.autoHide)
     val hideOnScroll = remember {
@@ -131,7 +134,7 @@ private fun MainScreen(host: SnackbarHostState) {
     }
     val clipActions = ClipActions(
         openEngine = { engineOpen = true },
-        openInstagram = { engineOpen = false },
+        openInstagram = { instagramOpen = true },
         openHistory = { goTo(MainTab.HISTORY) },
         openClip = { detailsId = it },
     )
@@ -163,7 +166,7 @@ private fun MainScreen(host: SnackbarHostState) {
                 when (tabs[page]) {
                     MainTab.CLIP -> ClipScreen(clipActions)
                     MainTab.HISTORY -> HistoryScreen(historyActions)
-                    MainTab.SETTINGS -> SettingsScreen(onOpenEngine = { engineOpen = true })
+                    MainTab.SETTINGS -> SettingsScreen(onOpenEngine = { engineOpen = true }, onOpenInstagram = { instagramOpen = true })
                 }
             }
         }
@@ -201,6 +204,23 @@ private fun MainScreen(host: SnackbarHostState) {
             val shownId = remember { mutableStateOf(0L) }
             detailsId?.let { shownId.value = it }
             ClipDetailsScreen(shownId.value, onBack = { detailsId = null }, onCutAgain = cutAgain)
+        }
+        val signedInText = stringResource(dev.pambudi.moka.R.string.ig_signed_in_snack)
+        AnimatedVisibility(
+            visible = instagramOpen,
+            enter = slideInHorizontally { it / 3 } + fadeIn(),
+            exit = slideOutHorizontally { it / 3 } + fadeOut(),
+        ) {
+            InstagramScreen(
+                onClose = { instagramOpen = false },
+                onSignedIn = {
+                    instagramOpen = false
+                    snack?.show(signedInText)
+                    // A link that needed the login loads again by itself.
+                    val phase = ClipSession.phase.value
+                    if (phase is dev.pambudi.moka.ui.screens.ClipPhase.Failed && phase.code == "E_LOGIN_REQUIRED") ClipSession.retry(context)
+                },
+            )
         }
         if (fullscreen) {
             FullscreenPlayer(

@@ -24,6 +24,8 @@ data class EngineState(
     val ytdlpVersion: String = "",
     val updating: Boolean = false,
     val error: String = "",
+    /** True when yt-dlp came from an in-app update rather than the APK. */
+    val updated: Boolean = false,
 )
 
 /** One stream yt-dlp can fetch; enough to list qualities and estimate a file size. */
@@ -85,7 +87,7 @@ object Engine {
                     runCatching { YoutubeDL.getInstance().updateYoutubeDL(app, YoutubeDL.UpdateChannel.STABLE) }
                 }
                 _state.update {
-                    it.copy(status = EngineStatus.READY, progress = 1f, ytdlpVersion = YoutubeDL.getInstance().version(app).orEmpty())
+                    it.copy(status = EngineStatus.READY, progress = 1f, ytdlpVersion = currentVersion(app), updated = YoutubeDL.getInstance().version(app) != null)
                 }
             } catch (e: Throwable) {
                 _state.update { it.copy(status = EngineStatus.FAILED, progress = -1f, error = e.message ?: e.javaClass.simpleName) }
@@ -99,7 +101,7 @@ object Engine {
         _state.update { it.copy(updating = true, error = "") }
         try {
             val status = YoutubeDL.getInstance().updateYoutubeDL(context.applicationContext, YoutubeDL.UpdateChannel.STABLE)
-            _state.update { it.copy(ytdlpVersion = YoutubeDL.getInstance().version(context.applicationContext).orEmpty()) }
+            _state.update { it.copy(ytdlpVersion = currentVersion(context.applicationContext), updated = YoutubeDL.getInstance().version(context.applicationContext) != null) }
             status == YoutubeDL.UpdateStatus.DONE
         } catch (e: Throwable) {
             _state.update { it.copy(error = e.message ?: "update failed") }
@@ -107,6 +109,27 @@ object Engine {
         } finally {
             _state.update { it.copy(updating = false) }
         }
+    }
+
+    /** The version the updater recorded, else what the bundled yt-dlp says about itself. */
+    private fun currentVersion(app: Context): String =
+        YoutubeDL.getInstance().version(app)?.takeIf { it.isNotBlank() }
+            ?: runCatching {
+                YoutubeDL.getInstance().execute(YoutubeDLRequest(emptyList<String>()).addOption("--version"), null, null).out.trim().lines().lastOrNull()
+            }.getOrNull().orEmpty()
+
+    /**
+     * Back to the yt-dlp inside the APK (NFR-16): delete the updated copy and the updater's record,
+     * then let the library copy its bundled file again. Needs no internet.
+     */
+    suspend fun resetToBundled(context: Context) = withContext(Dispatchers.IO) {
+        prepare(context)
+        val app = context.applicationContext
+        val dir = java.io.File(java.io.File(app.noBackupFilesDir, YoutubeDL.baseName), YoutubeDL.ytdlpDirName)
+        dir.deleteRecursively()
+        app.getSharedPreferences("youtubedl-android", Context.MODE_PRIVATE).edit().remove("dlpVersion").remove("dlpVersionName").apply()
+        YoutubeDL.getInstance().init_ytdlp(app, dir)
+        _state.update { it.copy(ytdlpVersion = currentVersion(app), updated = false, error = "") }
     }
 
     /** Instagram cookies saved by the sign-in screen, in Netscape format. */

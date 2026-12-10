@@ -89,7 +89,12 @@ fun EngineScreen(onBack: () -> Unit) {
             },
         )
         SectionTitle(stringResource(R.string.sec_status))
-        SettingRow(Icons.Filled.Memory, "yt-dlp", segmentShape(0, 3), subtitle = engine.ytdlpVersion.ifBlank { "—" }) {
+        SettingRow(
+            Icons.Filled.Memory,
+            "yt-dlp",
+            segmentShape(0, 3),
+            subtitle = listOf(engine.ytdlpVersion.ifBlank { "—" }, stringResource(if (engine.updated) R.string.source_updated else R.string.source_bundled)).joinToString(" · "),
+        ) {
             when (engine.status) {
                 EngineStatus.READY -> StatusPill(stringResource(R.string.ready), Tone.GOOD)
                 EngineStatus.FAILED -> StatusPill(stringResource(R.string.failed), Tone.BAD)
@@ -97,7 +102,7 @@ fun EngineScreen(onBack: () -> Unit) {
                 EngineStatus.IDLE -> StatusPill(stringResource(R.string.not_started), Tone.NEUTRAL)
             }
         }
-        SettingRow(Icons.Filled.Terminal, "Python · QuickJS · FFmpeg", segmentShape(1, 3), subtitle = stringResource(R.string.engine_bundled))
+        SettingRow(Icons.Filled.Terminal, "Python 3.12 · QuickJS · FFmpeg", segmentShape(1, 3), subtitle = stringResource(R.string.engine_bundled))
         SettingRow(
             Icons.Filled.Speed,
             stringResource(R.string.engine_test),
@@ -134,6 +139,7 @@ fun EngineScreen(onBack: () -> Unit) {
                 scope.launch {
                     val ok = runCatching { Engine.update(context) }
                     ok.onSuccess { snack?.show(if (it) updated else upToDate) }
+                    ok.onFailure { snack?.show(context.getString(R.string.update_failed, Engine.state.value.ytdlpVersion)) }
                 }
             },
             enabled = !engine.updating && engine.status != EngineStatus.PREPARING,
@@ -146,6 +152,29 @@ fun EngineScreen(onBack: () -> Unit) {
             }
             Spacer(Modifier.width(10.dp))
             Text(stringResource(if (engine.updating) R.string.engine_updating else R.string.engine_update))
+        }
+        var confirmReset by remember { mutableStateOf(false) }
+        val resetDone = stringResource(R.string.reset_done)
+        androidx.compose.material3.TextButton(
+            onClick = { confirmReset = true },
+            enabled = engine.updated && !engine.updating,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 4.dp),
+        ) { Text(stringResource(R.string.reset_bundled), color = if (engine.updated) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant) }
+        if (confirmReset) {
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = { confirmReset = false },
+                title = { Text(stringResource(R.string.reset_bundled)) },
+                text = { Text(stringResource(R.string.reset_body)) },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(onClick = {
+                        confirmReset = false
+                        scope.launch {
+                            runCatching { Engine.resetToBundled(context) }.onSuccess { snack?.show(resetDone) }
+                        }
+                    }) { Text(stringResource(R.string.reset), color = MaterialTheme.colorScheme.error) }
+                },
+                dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.cancel)) } },
+            )
         }
         if (engine.status == EngineStatus.FAILED) {
             FilledTonalButton(
