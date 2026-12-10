@@ -161,7 +161,7 @@ object Engine {
         val req = base(url).apply {
             addCookies(context, this, platform)
             if (youtube) {
-                addOption("--extractor-args", "youtube:player_client=default,web_embedded")
+                addOption("--extractor-args", "youtube:player_client=default,android_vr;player_skip=js")
                 addOption("-g")
                 addOption("-f", "best[ext=mp4][vcodec!=none][acodec!=none][protocol=https]/best")
             } else {
