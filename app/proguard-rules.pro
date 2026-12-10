@@ -6,3 +6,4 @@
 -dontwarn org.apache.commons.**
 -dontwarn java.beans.**
 -keep @kotlinx.serialization.Serializable class dev.pambudi.moka.data.** { *; }
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
