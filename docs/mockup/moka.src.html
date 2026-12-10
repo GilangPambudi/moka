@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6B3FD4}a:hover{color:#23005C}
+.g *{box-sizing:border-box}
+.g button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.g button:disabled{cursor:default}
+.g input{font:inherit;color:inherit;background:transparent;border:0;outline:0;width:100%;padding:0;margin:0}
+.g .tap{transition:filter .15s ease,transform .1s ease,background .25s,color .25s,opacity .25s}
+.g .tap:active{filter:brightness(.92);transform:scale(.97)}
+.g .nb:active .ni{transform:scale(.9)}
+.g .ni{transition:transform .15s ease,color .25s}
+.g .sc{scrollbar-width:none}.g .sc::-webkit-scrollbar{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes morph{0%{border-radius:50%;transform:rotate(0) scale(.85)}33%{border-radius:36% 64% 42% 58%;transform:rotate(120deg) scale(1)}66%{border-radius:28%;transform:rotate(240deg) scale(.9)}100%{border-radius:50%;transform:rotate(360deg) scale(.85)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes down{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes row{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes wave{to{transform:translateX(-24px)}}
+@keyframes ripple{0%{opacity:.5}100%{opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.g *{animation-duration:1ms!important;transition-duration:1ms!important}}
+</style>
+</helmet>
+<div class="g" style="{{vars}} width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--s); color: var(--on); font-family: var(--ff); transition: background .35s ease, color .35s ease">
+
+<sc-if value="{{isOnboarding}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: 48px 24px 28px; animation: up .45s cubic-bezier(.2,.9,.3,1)">
+<div style="display: flex; gap: 6px; align-items: center; height: 8px">
+<sc-for list="{{obDots}}" as="d" hint-placeholder-count="2"><span style="{{d.style}} height: 8px; border-radius: 4px; transition: width .4s cubic-bezier(.34,1.4,.6,1), background .3s"></span></sc-for>
+</div>
+<sc-if value="{{ob0}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding-top: 36px; animation: up .4s cubic-bezier(.2,.9,.3,1)">
+<div style="position: relative; width: 112px; height: 112px; color: var(--onpc)">
+<svg width="112" height="112" viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 0"><path d="{{cookie}}" fill="var(--pc)"></path></svg>
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 28px; top: 28px"><path d="{{I.logo}}"></path><path d="M10 9.5v5l4-2.5z" fill="currentColor"></path></svg>
+</div>
+<h1 style="margin: 8px 0 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -.3px">{{L.obTitle}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--onv)">{{L.obBody}}</p>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-top: 4px">
+<sc-for list="{{obFeats}}" as="f" hint-placeholder-count="3"><div style="{{f.radius}} display: flex; gap: 16px; align-items: center; padding: 14px 16px; background: var(--sn); border: var(--bw) solid var(--bd)"><span style="color: var(--p); display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.icon}}"></path></svg></span><span style="font-size: 15px; line-height: 20px">{{f.text}}</span></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--rM); background: var(--sh); border: var(--bw) solid var(--bd); margin-top: 4px">
+<div style="display: flex; align-items: center; gap: 10px">
+<sc-if value="{{engineReady}}" hint-placeholder-val="{{ false }}"><span style="width: 24px; height: 24px; border-radius: 12px; background: var(--gc); color: var(--ongc); display: flex; align-items: center; justify-content: center; animation: pop .3s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span></sc-if>
+<sc-if value="{{enginePrep}}" hint-placeholder-val="{{ true }}"><span style="width: 20px; height: 20px; background: var(--p); animation: morph 1.2s linear infinite"></span></sc-if>
+<span style="flex: 1; font-size: 15px; line-height: 20px; font-weight: 600">{{engineLabel}}</span>
+<span style="font-size: 13px; color: var(--onv); font-variant-numeric: tabular-nums">{{engineSub}}</span>
+</div>
+<div style="height: 6px; border-radius: 3px; background: var(--shh); overflow: hidden"><span style="{{engineBar}} display: block; height: 6px; border-radius: 3px; background: var(--p); transition: width .3s linear"></span></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ob1}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding-top: 36px; animation: up .4s cubic-bezier(.2,.9,.3,1)">
+<h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -.3px">{{L.ob2Title}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: var(--onv)">{{L.ob2Body}}</p>
+<div style="margin-top: 8px; padding: 20px 16px 16px; border-radius: var(--rL); background: var(--sh); border: var(--bw) solid var(--bd)">
+<div style="display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--ov)">
+<span style="width: 56px; height: 32px; border-radius: 6px; background: var(--scene1)"></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">Bromo Brompton Challenge 2026</span><span style="display: block; font-size: 12px; color: var(--onv)">youtu.be/Bx7kQ2mPz4c</span></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-top: 16px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--onv)"><span style="width: 52px; height: 52px; border-radius: 26px; background: var(--shh)"></span>Quick Share</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--onv)"><span style="width: 52px; height: 52px; border-radius: 26px; background: var(--shh)"></span>Messages</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--on); animation: blink 1.6s ease-in-out infinite"><span style="width: 52px; height: 52px; border-radius: 26px; background: var(--p); color: var(--onp); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px var(--pc)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.logo}}"></path><path d="M10 9.5v5l4-2.5z" fill="currentColor"></path></svg></span>Moka</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--onv)"><span style="width: 52px; height: 52px; border-radius: 26px; background: var(--shh)"></span>Drive</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--onv)">{{L.ob2Tip}}</p>
+</div>
+</sc-if>
+<div style="display: flex; gap: 12px; padding-top: 16px">
+<sc-if value="{{ob1}}" hint-placeholder-val="{{ false }}"><button class="tap" onClick="{{obBack}}" style="flex: 1; height: 56px; border-radius: var(--rB); background: var(--sc); color: var(--onsc); border: var(--bw) solid var(--bd); font-size: 16px; font-weight: 600; text-align: center">{{L.back}}</button></sc-if>
+<button class="tap" onClick="{{obNext}}" style="flex: 2; height: 56px; border-radius: var(--rB); background: var(--p); color: var(--onp); font-size: 16px; font-weight: 600; text-align: center">{{obNextLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMain}}" hint-placeholder-val="{{ true }}">
+<div style="{{mainStyle}} position: absolute; inset: 0; transition: transform .3s cubic-bezier(.2,0,0,1), opacity .25s">
+<div onPointerDown="{{pd}}" onPointerMove="{{pm}}" onPointerUp="{{pu}}" onPointerCancel="{{pu}}" onPointerLeave="{{pu}}" onClickCapture="{{cc}}" style="position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; user-select: none">
+<div style="{{track}} position: absolute; top: 0; left: 0; width: 1170px; height: 844px">
+
+<div style="position: absolute; top: 0; left: {{pageLeft.clip}}px; width: 390px; height: 844px">
+<div class="sc" onScroll="{{scClip}}" style="position: absolute; inset: 0; overflow-y: auto; padding: 28px 16px 0">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 4px 4px">
+<span style="width: 40px; height: 40px; border-radius: var(--rS); background: var(--p); color: var(--onp); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.logo}}"></path><path d="M10 9.5v5l4-2.5z" fill="currentColor"></path></svg></span>
+<div style="flex: 1"><div style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.3px">Moka</div><div style="font-size: 14px; line-height: 18px; color: var(--onv)">{{L.cutSub}}</div></div>
+</div>
+
+<div style="position: relative">
+<div style="{{urlBox}} display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px 0 6px; border-radius: var(--rM); background: var(--sn); transition: border-color .2s, background .2s">
+<sc-if value="{{urlEmpty}}" hint-placeholder-val="{{ true }}"><span style="width: 40px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--onv); flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.link}}"></path></svg></span></sc-if>
+<sc-if value="{{urlFilled}}" hint-placeholder-val="{{ false }}"><button class="tap" onClick="{{togglePlatMenu}}" aria-label="{{platLabel}}" style="height: 36px; padding: 0 6px 0 8px; border-radius: var(--rS); background: var(--sc); color: var(--onsc); display: flex; align-items: center; gap: 2px; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{platIcon}}"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"></path></svg></button></sc-if>
+<input value="{{url}}" onChange="{{onUrl}}" onFocus="{{urlFocus}}" onBlur="{{urlBlur}}" placeholder="{{L.urlHintShort}}" aria-label="{{L.urlHint}}" style="flex: 1; min-width: 0; font-size: 15px; height: 44px; padding-left: 4px">
+<sc-if value="{{showPasteBtn}}" hint-placeholder-val="{{ false }}"><button class="tap" onClick="{{pasteNext}}" style="height: 40px; padding: 0 14px; border-radius: var(--rB); color: var(--p); font-size: 14px; font-weight: 700; flex-shrink: 0">{{L.paste}}</button></sc-if>
+<sc-if value="{{urlFilled}}" hint-placeholder-val="{{ false }}"><button class="tap" onClick="{{clearUrl}}" aria-label="{{L.clear}}" style="width: 44px; height: 44px; border-radius: var(--rS); display: flex; align-items: center; justify-content: center; color: var(--onv); flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{urlBad}}" hint-placeholder-val="{{ false }}"><div style="padding: 6px 16px 0; font-size: 13px; color: var(--e); animation: down .2s">{{L.notSupported}}</div></sc-if>
+<sc-if value="{{platMenu}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closePlatMenu}}" style="position: fixed; inset: 0; z-index: 20"></div>
+<div style="position: absolute; left: 4px; top: 54px; width: 220px; padding: 8px 0; border-radius: var(--rS); background: var(--shh); border: var(--bw) solid var(--bd); box-shadow: 0 6px 18px rgba(0,0,0,.2); z-index: 21; transform-origin: top left; animation: pop .15s cubic-bezier(.2,0,0,1)">
+<sc-for list="{{platOpts}}" as="o" hint-placeholder-count="4"><button class="tap" onClick="{{o.pick}}" style="width: 100%; height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--onv)"><path d="{{o.icon}}"></path></svg><span style="flex: 1; font-size: 15px">{{o.label}}</span><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--p)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if></button></sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showChip}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 8px 10px 14px; border-radius: var(--rM); background: var(--pc); color: var(--onpc); border: var(--bw) solid var(--bd); animation: down .25s cubic-bezier(.2,0,0,1)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="{{I.paste}}"></path></svg><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; line-height: 18px; opacity: .8">{{L.clipTitle}}</span><span style="display: block; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{chipText}}</span></span><button class="tap" onClick="{{useChip}}" style="height: 40px; padding: 0 16px; border-radius: var(--rB); background: var(--onpc); color: var(--pc); font-size: 14px; font-weight: 700; flex-shrink: 0">{{L.paste}}</button></div></sc-if>
+
+<sc-if value="{{stEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; animation: up .35s cubic-bezier(.2,.9,.3,1)">
+<div style="border-radius: var(--rL); background: var(--sn); border: var(--bw) solid var(--bd); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 28px 16px 16px; text-align: center">
+<span style="width: 64px; height: 64px; border-radius: 20px; background: var(--pc); color: var(--onpc); display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.clip}}"></path></svg></span>
+<div style="font-size: 18px; line-height: 24px; font-weight: 700">{{L.emptyTitle}}</div>
+<div style="font-size: 14px; line-height: 20px; color: var(--onv); max-width: 280px">{{L.emptyBody}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 8px">
+<sc-for list="{{platChips}}" as="p" hint-placeholder-count="3"><span style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; border-radius: var(--rS); background: var(--s); border: var(--bw) solid var(--bd); font-size: 13px; font-weight: 600; color: var(--onv)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg>{{p.label}}</span></sc-for>
+</div>
+</div>
+<div style="font-size: 14px; font-weight: 700; padding: 12px 4px 0">{{L.recent}}</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{recent}}" as="r" hint-placeholder-count="3"><button class="tap" onClick="{{r.open}}" style="{{r.radius}} display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--sn); border: var(--bw) solid var(--bd)"><span style="{{r.thumb}} width: 64px; height: 36px; border-radius: 8px; flex-shrink: 0"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="display: block; font-size: 12px; line-height: 16px; color: var(--onv)">{{r.meta}}</span></span></button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{stLoaded}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div data-noswipe="1" onClick="{{tapVideo}}" style="position: relative; aspect-ratio: 16 / 9; border-radius: var(--rL); overflow: hidden; background: #000; color: #fff">
+<sc-if value="{{stLoading}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: var(--sn); color: var(--on); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px"><span style="width: 44px; height: 44px; background: var(--p); animation: morph 1.6s linear infinite"></span><span style="font-size: 14px; color: var(--onv)">{{L.loading}}</span></div></sc-if>
+<sc-if value="{{stError}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: var(--ec); color: var(--onec); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; animation: pop .25s"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 17.5h.01"></path></svg><span style="font-size: 16px; line-height: 22px; font-weight: 700">{{errTitle}}</span><span style="font-size: 13px; line-height: 18px; opacity: .85">{{errBody}}</span>
+<div style="display: flex; gap: 8px; margin-top: 4px"><button class="tap" onClick="{{errAction}}" style="height: 40px; padding: 0 18px; border-radius: var(--rB); background: var(--e); color: var(--s); font-size: 14px; font-weight: 600">{{errActionLabel}}</button><button class="tap" onClick="{{copyDetails}}" style="height: 40px; padding: 0 14px; border-radius: var(--rB); font-size: 14px; font-weight: 600; color: var(--onec)">{{L.copyDetails}}</button></div></div></sc-if>
+<sc-if value="{{stReady}}" hint-placeholder-val="{{ true }}">
+<svg width="100%" height="100%" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><rect width="160" height="90" fill="{{sc.sky}}"></rect><circle cx="{{sc.sunX}}" cy="{{sc.sunY}}" r="9" fill="{{sc.sun}}"></circle><path d="{{sc.far}}" fill="{{sc.m1}}"></path><path d="{{sc.near}}" fill="{{sc.m2}}"></path><path d="M0 78 L160 70 L160 90 L0 90 Z" fill="{{sc.road}}"></path><g transform="{{sc.bike}}"><circle cx="0" cy="0" r="3.2" fill="none" stroke="#111" stroke-width="1"></circle><circle cx="9" cy="0" r="3.2" fill="none" stroke="#111" stroke-width="1"></circle><path d="M0 0 L4 -5 L9 0 M4 -5 L3 -9 M2 -9 h3" stroke="#111" stroke-width="1" fill="none"></path><circle cx="3.5" cy="-12" r="1.8" fill="#111"></circle></g></svg>
+<div style="{{ctrlStyle}} position: absolute; inset: 0; transition: opacity .2s">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(transparent, rgba(0,0,0,.72))"></div>
+<sc-if value="{{showBigPlay}}" hint-placeholder-val="{{ true }}"><button class="tap" onClick="{{togglePlay}}" aria-label="{{L.play}}" style="position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 32px; background: rgba(0,0,0,.55); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button></sc-if>
+<div data-noswipe="1" onPointerDown="{{seekDown}}" onPointerMove="{{seekMove}}" onPointerUp="{{seekUp}}" style="position: absolute; left: 12px; right: 12px; bottom: 40px; height: 16px; cursor: pointer; touch-action: none">
+<div style="position: absolute; left: 0; right: 0; top: 6px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3)"></div>
+<sc-if value="{{showBand}}" hint-placeholder-val="{{ true }}"><div style="{{bandStyle}} position: absolute; top: 5px; height: 6px; background: rgba(255,255,255,.45); border-left: 2px solid #fff; border-right: 2px solid #fff"></div></sc-if>
+<div style="{{playedStyle}} position: absolute; left: 0; top: 6px; height: 4px; border-radius: 2px; background: #fff"></div>
+<div style="{{knobStyle}} position: absolute; top: 2px; width: 12px; height: 12px; margin-left: -6px; border-radius: 6px; background: #fff"></div>
+</div>
+<div style="position: absolute; left: 4px; right: 4px; bottom: 2px; height: 38px; display: flex; align-items: center; font-size: 12px; font-variant-numeric: tabular-nums">
+<button class="tap" onClick="{{togglePlay}}" aria-label="{{L.play}}" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"></path></svg></button>
+<button class="tap" onClick="{{back5}}" aria-label="Back 5 seconds" style="width: 32px; height: 36px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg></button>
+<button class="tap" onClick="{{stopPlay}}" aria-label="Stop" style="width: 32px; height: 36px; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg></button>
+<button class="tap" onClick="{{fwd5}}" aria-label="Forward 5 seconds" style="width: 32px; height: 36px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"></path></svg></button>
+<span style="padding-left: 6px; flex: 1">{{timeText}}</span>
+<button class="tap" onClick="{{toggleMute}}" aria-label="Mute" style="width: 34px; height: 36px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{muteIcon}}"></path></svg></button>
+<button class="tap" onClick="{{openFull}}" aria-label="Full screen" style="width: 34px; height: 36px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+</div>
+</div>
+<sc-if value="{{hasDbl}}" hint-placeholder-val="{{ false }}"><div style="{{dblStyle}} position: absolute; top: 0; bottom: 0; width: 45%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; animation: ripple .6s ease-out forwards">{{dblText}}</div></sc-if>
+</sc-if>
+</div>
+
+<sc-if value="{{stReady}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 2px 4px; animation: up .35s cubic-bezier(.2,.9,.3,1)">
+<div style="font-size: 18px; line-height: 24px; font-weight: 600">{{vid.title}}</div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--onv)"><span style="display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--rS); background: var(--sc); color: var(--onsc); font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{vid.icon}}"></path></svg>{{vid.platLabel}}</span><span>{{vid.durText}}</span><span>·</span><span>{{vid.maxText}}</span></div>
+</div>
+
+<sc-if value="{{hasJob}}" hint-placeholder-val="{{ false }}">
+<div style="{{jobCard}} display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--rL); border: var(--bw) solid var(--bd); animation: down .3s cubic-bezier(.2,0,0,1); transition: background .3s, color .3s">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; height: 40px; border-radius: 20px; background: var(--s); color: var(--p); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{job.icon}}"></path></svg></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 16px; line-height: 22px; font-weight: 700">{{job.stage}}</span><span style="display: block; font-size: 13px; line-height: 18px; opacity: .8; font-variant-numeric: tabular-nums">{{job.detail}}</span></span>
+<sc-if value="{{job.running}}" hint-placeholder-val="{{ true }}"><button class="tap" onClick="{{cancelJob}}" style="height: 36px; padding: 0 14px; border-radius: var(--rB); background: var(--s); color: var(--on); font-size: 14px; font-weight: 600">{{L.cancel}}</button></sc-if>
+</div>
+<sc-if value="{{job.running}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 4px; height: 8px"><span style="{{job.bar}} height: 6px; border-radius: 3px; background: var(--p); transition: width .3s linear"></span><span style="flex: 1; height: 6px; border-radius: 3px; background: var(--s)"></span><span style="width: 4px; height: 4px; border-radius: 2px; background: var(--p)"></span></div><div style="display: flex; gap: 6px; font-size: 12px; opacity: .85"><sc-for list="{{job.steps}}" as="st" hint-placeholder-count="3"><span style="{{st.style}} display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--rS)">{{st.label}}</span></sc-for></div></sc-if>
+</div>
+</sc-if>
+
+<div style="{{lockStyle}} display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: var(--rL); background: var(--sn); border: var(--bw) solid var(--bd); transition: opacity .25s">
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-size: 16px; font-weight: 700">{{L.range}}</span><button class="tap" onClick="{{toggleZoom}}" aria-pressed="{{zoom}}" style="{{zoomBtn}} display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: var(--rS); font-size: 12px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{zoomIcon}}"></path></svg>{{zoomLabel}}</button></div>
+<div data-noswipe="1" onPointerDown="{{rangeDown}}" onPointerMove="{{rangeMove}}" onPointerUp="{{rangeUp}}" onPointerCancel="{{rangeUp}}" style="position: relative; height: 40px; touch-action: none; cursor: pointer">
+<div style="position: absolute; left: 0; right: 0; top: 17px; height: 6px; border-radius: 3px; background: var(--ov)"></div>
+<div style="{{rangeBand}} position: absolute; top: 15px; height: 10px; border-radius: 5px; background: var(--p)"></div>
+<div style="{{rangePos}} position: absolute; top: 8px; width: 2px; height: 24px; margin-left: -1px; background: var(--on); opacity: .5"></div>
+<div style="{{hS}} position: absolute; top: 4px; width: 20px; height: 32px; margin-left: -10px; border-radius: 10px; background: var(--p); border: 3px solid var(--sn); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s"></div>
+<div style="{{hE}} position: absolute; top: 4px; width: 20px; height: 32px; margin-left: -10px; border-radius: 10px; background: var(--p); border: 3px solid var(--sn); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s"></div>
+<sc-if value="{{hasBubble}}" hint-placeholder-val="{{ false }}"><div style="{{bubble}} position: absolute; top: -26px; transform: translateX(-50%); padding: 2px 8px; border-radius: 8px; background: var(--inv); color: var(--oninv); font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums">{{bubbleText}}</div></sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: -8px; font-size: 11px; color: var(--onv); font-variant-numeric: tabular-nums"><span>{{winA}}</span><span>{{winB}}</span></div>
+<sc-for list="{{timeRows}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 6px">
+<span style="width: 44px; font-size: 14px; font-weight: 600">{{t.label}}</span>
+<button class="tap" onClick="{{t.minus}}" aria-label="Minus one second" style="width: 32px; height: 40px; border-radius: var(--rS); color: var(--onv); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<div style="{{t.box}} flex: 1; display: flex; align-items: center; justify-content: center; gap: 2px; height: 44px; border-radius: var(--rS); background: var(--s); font-variant-numeric: tabular-nums; transition: border-color .2s">
+<input inputMode="numeric" value="{{t.h}}" onChange="{{t.onH}}" onFocus="{{selAll}}" onBlur="{{t.blur}}" aria-label="{{t.hLabel}}" style="width: 28px; text-align: center; font-size: 17px; font-weight: 600"><span style="color: var(--onv)">:</span>
+<input inputMode="numeric" value="{{t.m}}" onChange="{{t.onM}}" onFocus="{{selAll}}" onBlur="{{t.blur}}" aria-label="{{t.mLabel}}" style="width: 28px; text-align: center; font-size: 17px; font-weight: 600"><span style="color: var(--onv)">:</span>
+<input inputMode="numeric" value="{{t.s}}" onChange="{{t.onS}}" onFocus="{{selAll}}" onBlur="{{t.blur}}" aria-label="{{t.sLabel}}" style="width: 28px; text-align: center; font-size: 17px; font-weight: 600">
+</div>
+<button class="tap" onClick="{{t.plus}}" aria-label="Plus one second" style="width: 32px; height: 40px; border-radius: var(--rS); color: var(--onv); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
+<button class="tap" onClick="{{t.useCur}}" aria-label="{{L.useCurrent}}" title="{{L.useCurrent}}" style="width: 44px; height: 44px; border-radius: var(--rS); background: var(--sc); color: var(--onsc); border: var(--bw) solid var(--bd); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path><circle cx="12" cy="12" r="4"></circle></svg></button>
+</div>
+<sc-if value="{{t.err}}" hint-placeholder-val="{{ false }}"><div style="padding-left: 50px; font-size: 12px; color: var(--e); animation: down .2s">{{L.endAfterStart}}</div></sc-if>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 8px; padding-top: 2px"><span style="flex: 1; font-size: 14px; color: var(--onv); font-variant-numeric: tabular-nums">{{lenText}}</span><button class="tap" onClick="{{previewRange}}" style="display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: var(--rB); background: var(--sc); color: var(--onsc); border: var(--bw) solid var(--bd); font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>{{L.previewRange}}</button></div>
+</div>
+
+<div style="{{lockStyle}} display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: var(--rL); background: var(--sn); border: var(--bw) solid var(--bd); transition: opacity .25s">
+<span style="font-size: 16px; font-weight: 700">{{L.output}}</span>
+<label style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px 0 16px; border-radius: var(--rS); border: 1px solid var(--o); position: relative">
+<span style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--sn); font-size: 12px; line-height: 16px; color: var(--onv)">{{L.filename}}</span>
+<input value="{{fname}}" onChange="{{onName}}" aria-label="{{L.filename}}" style="flex: 1; min-width: 0; font-size: 14px">
+<span style="font-size: 13px; color: var(--onv)">{{ext}}</span>
+<sc-if value="{{nameCustom}}" hint-placeholder-val="{{ false }}"><button class="tap" onClick="{{resetName}}" aria-label="{{L.autoName}}" style="width: 40px; height: 40px; border-radius: 20px; color: var(--onv); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg></button></sc-if>
+</label>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: var(--onv)">{{L.format}}</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{fmtChips}}" as="f" hint-placeholder-count="5"><button class="tap" onClick="{{f.pick}}" style="{{f.style}} display: flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: var(--rS); font-size: 13px; font-weight: 600"><sc-if value="{{f.on}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if>{{f.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; position: relative">
+<span style="flex: 1; font-size: 13px; color: var(--onv)">{{L.quality}}</span>
+<button class="tap" onClick="{{toggleQMenu}}" disabled="{{qLocked}}" style="{{qBtn}} display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 14px; border-radius: var(--rS); border: 1px solid var(--o); font-size: 14px; font-weight: 600">{{qLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"></path></svg></button>
+<sc-if value="{{qMenu}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeQMenu}}" style="position: fixed; inset: 0; z-index: 20"></div>
+<div style="position: absolute; right: 0; bottom: 46px; width: 160px; padding: 8px 0; border-radius: var(--rS); background: var(--shh); border: var(--bw) solid var(--bd); box-shadow: 0 6px 18px rgba(0,0,0,.2); z-index: 21; transform-origin: bottom right; animation: pop .15s cubic-bezier(.2,0,0,1)">
+<sc-for list="{{qOpts}}" as="o" hint-placeholder-count="4"><button class="tap" onClick="{{o.pick}}" style="width: 100%; height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 10px; font-size: 15px"><span style="flex: 1">{{o.label}}</span><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--p)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if></button></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div style="{{clipSpacer}} flex-shrink: 0"></div>
+</div>
+</div>
+<sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}">
+<button class="tap" onClick="{{download}}" onPointerDown="{{dlDown}}" onPointerUp="{{dlUp}}" onPointerLeave="{{dlUp}}" disabled="{{dlDisabled}}" aria-label="{{L.download}}" style="{{fabStyle}} position: absolute; right: 16px; height: 56px; padding: 0 20px 0 16px; border-radius: var(--rF); display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.22); transition: bottom .3s cubic-bezier(.2,.9,.3,1), background .3s, color .3s; animation: pop .3s cubic-bezier(.2,0,0,1)">
+<sc-if value="{{fabIdle}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></sc-if>
+<sc-if value="{{fabBusy}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3"></circle><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="{{job.dash}}" transform="rotate(-90 12 12)" style="transition: stroke-dasharray .3s linear"></circle></svg></sc-if>
+<span style="display: flex; flex-direction: column; align-items: flex-start"><span style="font-size: 15px; line-height: 20px; font-weight: 700">{{dlLabel}}</span><span style="font-size: 12px; line-height: 15px; opacity: .85; font-variant-numeric: tabular-nums">{{sizeText}}</span></span>
+</button>
+</sc-if>
+</div>
+
+<div class="sc" onScroll="{{scHistory}}" style="position: absolute; top: 0; left: {{pageLeft.history}}px; width: 390px; height: 844px; overflow-y: auto; padding: 28px 16px 0">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 8px 4px 4px"><div style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.3px">{{L.tabHistory}}</div><div style="font-size: 14px; line-height: 18px; color: var(--onv)">{{histSub}}</div></div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{filterChips}}" as="c" hint-placeholder-count="3"><button class="tap" onClick="{{c.pick}}" style="{{c.style}} display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--rS); font-size: 14px; font-weight: 600"><sc-if value="{{c.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if>{{c.label}}<span style="opacity: .7">{{c.count}}</span></button></sc-for>
+</div>
+<sc-if value="{{hasProgress}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 14px; font-weight: 700; padding: 8px 4px 0">{{L.inProgress}}</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--rM); background: var(--pc); color: var(--onpc); border: var(--bw) solid var(--bd); animation: down .3s">
+<span style="position: relative; width: 40px; height: 40px"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="4"></circle><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="{{job.dash}}" transform="rotate(-90 20 20)"></circle></svg></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{job.name}}</span><span style="display: block; font-size: 12px; opacity: .8">{{job.stage}} · {{job.detail}}</span></span>
+<button class="tap" onClick="{{cancelJob}}" style="height: 36px; padding: 0 12px; border-radius: var(--rB); background: var(--s); color: var(--on); font-size: 13px; font-weight: 600">{{L.cancel}}</button>
+</div>
+</sc-if>
+<sc-for list="{{groups}}" as="gp" hint-placeholder-count="2">
+<div style="font-size: 14px; font-weight: 700; padding: 8px 4px 0">{{gp.label}}</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{gp.rows}}" as="r" hint-placeholder-count="3"><div style="{{r.style}} display: flex; align-items: center; gap: 12px; padding: 10px 4px 10px 10px; background: var(--sn); border: var(--bw) solid var(--bd)">
+<button class="tap" onClick="{{r.open}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px">
+<span style="{{r.thumb}} position: relative; width: 96px; height: 54px; border-radius: 12px; flex-shrink: 0; overflow: hidden"><span style="position: absolute; right: 4px; bottom: 4px; padding: 1px 5px; border-radius: 4px; background: rgba(0,0,0,.65); color: #fff; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums">{{r.dur}}</span><sc-if value="{{r.audio}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 10px; background: rgba(0,0,0,.55); color: #fff; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span></sc-if></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="display: block; font-size: 12px; line-height: 17px; color: var(--onv)">{{r.meta}}</span><span style="display: block; font-size: 12px; line-height: 17px; color: var(--onv)">{{r.time}}</span></span>
+</button>
+<button class="tap" onClick="{{r.more}}" aria-label="{{L.more}}" style="width: 40px; height: 48px; border-radius: 20px; color: var(--onv); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
+</div></sc-for>
+</div>
+</sc-for>
+<sc-if value="{{histEmpty}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 56px 24px; text-align: center; animation: up .3s"><span style="width: 72px; height: 72px; border-radius: 24px; background: var(--sh); color: var(--onv); display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.history}}"></path></svg></span><div style="font-size: 18px; font-weight: 700">{{L.histEmpty}}</div><div style="font-size: 14px; color: var(--onv)">{{L.histEmptyBody}}</div></div></sc-if>
+<div style="{{spacer}} flex-shrink: 0"></div>
+</div>
+</div>
+
+<div class="sc" onScroll="{{scSettings}}" style="position: absolute; top: 0; left: {{pageLeft.settings}}px; width: 390px; height: 844px; overflow-y: auto; padding: 28px 16px 0">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="padding: 8px 4px 8px"><div style="font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.3px">{{L.tabSettings}}</div></div>
+<sc-for list="{{setGroups}}" as="sg" hint-placeholder-count="5">
+<div style="font-size: 14px; font-weight: 700; color: var(--p); padding: 12px 8px 4px">{{sg.title}}</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{sg.rows}}" as="r" hint-placeholder-count="3">
+<sc-if value="{{r.isSeg}}" hint-placeholder-val="{{ false }}"><div style="{{r.radius}} display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; background: var(--sn); border: var(--bw) solid var(--bd)"><div style="display: flex; align-items: center; gap: 16px"><span style="color: var(--onv); display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span><span style="font-size: 16px; line-height: 22px">{{r.label}}</span></div><div style="display: flex; gap: 2px"><sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3"><button class="tap" onClick="{{o.pick}}" style="{{o.style}} flex: 1; height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 600; transition: background .25s, color .25s, border-radius .3s"><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if><span>{{o.label}}</span></button></sc-for></div></div></sc-if>
+<sc-if value="{{r.isRow}}" hint-placeholder-val="{{ true }}"><button class="tap" onClick="{{r.click}}" disabled="{{r.disabled}}" role="{{r.role}}" aria-checked="{{r.on}}" style="{{r.radius}} {{r.dim}} width: 100%; display: flex; gap: 16px; align-items: center; padding: 14px 16px; background: var(--sn); border: var(--bw) solid var(--bd)"><span style="color: var(--onv); display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span><span style="flex: 1; min-width: 0"><span style="{{r.labelStyle}} display: block; font-size: 16px; line-height: 22px">{{r.label}}</span><span style="display: block; font-size: 14px; line-height: 20px; color: var(--onv)">{{r.sub}}</span></span>
+<sc-if value="{{r.isSwitch}}" hint-placeholder-val="{{ false }}"><span style="{{r.track}} position: relative; width: 52px; height: 32px; border-radius: 16px; border: 2px solid; flex-shrink: 0; transition: background .25s, border-color .25s"><span style="{{r.thumb}} position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all .3s cubic-bezier(.34,1.4,.6,1)"><sc-if value="{{r.on}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--p)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if></span></span></sc-if>
+<sc-if value="{{r.badge}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: var(--rS); background: var(--p); color: var(--onp); font-size: 11px; line-height: 16px; font-weight: 700">{{L.newBadge}}</span></sc-if>
+<sc-if value="{{r.chev}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--onv)"><path d="M9 6l6 6-6 6"></path></svg></sc-if>
+</button></sc-if>
+</sc-for>
+</div>
+</sc-for>
+<div style="{{spacer}} flex-shrink: 0"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div style="{{fadeStyle}} position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, transparent, var(--s) 70%); pointer-events: none; transition: opacity .3s"></div>
+<sc-if value="{{navFloating}}" hint-placeholder-val="{{ true }}">
+<div style="{{navStyleBox}} position: absolute; left: 16px; right: 16px; bottom: 20px; height: 72px; border-radius: var(--rN); background: var(--sh); border: var(--bw) solid var(--bd); box-shadow: 0 6px 20px rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.12); transition: transform .3s cubic-bezier(.2,.9,.3,1), background .35s">
+<span style="{{ind}} position: absolute; border-radius: var(--rI); background: var(--pc)"></span>
+<div style="position: absolute; inset: 0 8px; display: flex">
+<sc-for list="{{navCells}}" as="t" hint-placeholder-count="3">
+<sc-if value="{{t.isFab}}" hint-placeholder-val="{{ false }}"><div style="{{t.cell}} display: flex; align-items: center; justify-content: center"><button class="tap" onClick="{{t.click}}" aria-label="{{t.label}}" style="width: 56px; height: 56px; border-radius: var(--rF); background: var(--p); color: var(--onp); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(0,0,0,.2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.paste}}"></path></svg></button></div></sc-if>
+<sc-if value="{{t.isTab}}" hint-placeholder-val="{{ true }}"><button class="nb" onClick="{{t.click}}" aria-label="{{t.label}}" style="{{t.cell}} height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative">
+<span class="ni" style="{{t.iconStyle}} position: relative; width: 60px; height: 32px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{t.sw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.dot}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 14px; top: 3px; width: 8px; height: 8px; border-radius: 4px; background: var(--e); animation: pop .3s"></span></sc-if></span>
+<span style="{{t.labelStyle}} font-size: 12px; line-height: 16px; letter-spacing: .3px; white-space: nowrap; transition: color .25s">{{t.label}}</span>
+</button></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{navClassic}}" hint-placeholder-val="{{ false }}">
+<div style="{{navStyleBox}} position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: var(--sn); border-top: var(--bw) solid var(--bd); display: flex; transition: transform .3s cubic-bezier(.2,.9,.3,1), background .35s">
+<sc-for list="{{navCells}}" as="t" hint-placeholder-count="3">
+<button class="nb" onClick="{{t.click}}" aria-label="{{t.label}}" style="flex: 1; height: 80px; display: flex; flex-direction: column; align-items: center; padding-top: 12px; gap: 4px">
+<span class="ni" style="{{t.iconStyle}} position: relative; width: 64px; height: 32px; display: flex; align-items: center; justify-content: center">
+<span style="{{t.classicInd}} position: absolute; top: 0; bottom: 0; left: 50%; border-radius: var(--rI); background: var(--pc); transition: width .3s cubic-bezier(.34,1.4,.6,1), opacity .2s"></span>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{t.sw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="{{t.icon}}"></path></svg>
+</span>
+<span style="{{t.labelStyle}} font-size: 12px; line-height: 16px; letter-spacing: .3px">{{t.label}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{hasPush}}" hint-placeholder-val="{{ false }}">
+<div style="{{pushStyle}} position: absolute; inset: 0; background: var(--s); z-index: 15; display: flex; flex-direction: column; transition: transform .3s cubic-bezier(.05,.7,.1,1), opacity .25s">
+<div style="display: flex; align-items: center; gap: 4px; height: 64px; padding: 16px 8px 0; flex-shrink: 0">
+<button class="tap" onClick="{{closePush}}" aria-label="{{L.back}}" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pushBackIcon}}"></path></svg></button>
+<span style="flex: 1; min-width: 0; font-size: 20px; line-height: 26px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pushTitle}}</span>
+<sc-if value="{{pushDetail}}" hint-placeholder-val="{{ false }}"><button class="tap" onClick="{{askDeleteDetail}}" aria-label="{{L.delete}}" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: var(--onv)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.trash}}"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{pushIgLoad}}" hint-placeholder-val="{{ false }}"><div style="height: 3px; background: var(--shh); overflow: hidden; flex-shrink: 0"><div style="{{igBar}} height: 3px; background: var(--p); transition: width .4s"></div></div></sc-if>
+<div class="sc" style="flex: 1; overflow-y: auto; padding: 8px 16px 32px">
+
+<sc-if value="{{pushDetail}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div data-noswipe="1" onClick="{{tapDetailVideo}}" style="position: relative; aspect-ratio: 16 / 9; border-radius: var(--rL); overflow: hidden; background: #000; color: #fff">
+<sc-if value="{{det.isVideo}}" hint-placeholder-val="{{ true }}"><svg width="100%" height="100%" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><rect width="160" height="90" fill="{{dsc.sky}}"></rect><circle cx="{{dsc.sunX}}" cy="{{dsc.sunY}}" r="9" fill="{{dsc.sun}}"></circle><path d="{{dsc.far}}" fill="{{dsc.m1}}"></path><path d="{{dsc.near}}" fill="{{dsc.m2}}"></path><path d="M0 78 L160 70 L160 90 L0 90 Z" fill="{{dsc.road}}"></path></svg></sc-if>
+<sc-if value="{{det.isAudio}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: var(--pc); color: var(--onpc); display: flex; align-items: center; justify-content: center; gap: 3px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="24"><span style="{{b.style}} width: 6px; border-radius: 3px; background: currentColor; transition: height .25s"></span></sc-for></div></sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(transparent, rgba(0,0,0,.7))"></div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 40px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3)"><div style="{{dPlayed}} height: 4px; border-radius: 2px; background: #fff"></div></div>
+<div style="position: absolute; left: 4px; right: 8px; bottom: 2px; height: 38px; display: flex; align-items: center; gap: 4px; font-size: 12px; font-variant-numeric: tabular-nums"><button class="tap" onClick="{{toggleDetailPlay}}" aria-label="{{L.play}}" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{dPlayIcon}}"></path></svg></button><span style="flex: 1">{{dTime}}</span></div>
+</div>
+<div style="font-size: 20px; line-height: 26px; font-weight: 600; word-break: break-all">{{det.file}}</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{detRows}}" as="d" hint-placeholder-count="6"><div style="{{d.radius}} display: flex; gap: 12px; padding: 12px 16px; background: var(--sn); border: var(--bw) solid var(--bd); font-size: 14px; line-height: 20px"><span style="width: 76px; flex-shrink: 0; color: var(--onv)">{{d.k}}</span><span style="flex: 1; min-width: 0">{{d.v}}</span></div></sc-for>
+</div>
+<div style="display: flex; gap: 8px">
+<button class="tap" onClick="{{shareDetail}}" style="flex: 1; height: 48px; border-radius: var(--rB); background: var(--p); color: var(--onp); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.share}}"></path></svg>{{L.share}}</button>
+<button class="tap" onClick="{{openWithDetail}}" style="flex: 1; height: 48px; border-radius: var(--rB); background: var(--sc); color: var(--onsc); border: var(--bw) solid var(--bd); font-size: 15px; font-weight: 600">{{L.openWith}}</button>
+</div>
+<button class="tap" onClick="{{cutAgain}}" style="height: 48px; border-radius: var(--rB); background: var(--sc); color: var(--onsc); border: var(--bw) solid var(--bd); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.clip}}"></path></svg>{{L.cutAgain}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{pushEngine}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 16px; border-radius: var(--rL); background: var(--pc); color: var(--onpc); border: var(--bw) solid var(--bd); text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 18px; background: var(--s); color: var(--p); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.engine}}"></path></svg></span>
+<div style="font-size: 18px; font-weight: 700">{{engTitle}}</div>
+<div style="font-size: 14px; line-height: 20px; opacity: .85">{{engBody}}</div>
+<sc-if value="{{engBusy}}" hint-placeholder-val="{{ false }}"><div style="width: 100%; height: 6px; border-radius: 3px; background: var(--s); overflow: hidden"><div style="{{engBar}} height: 6px; background: var(--p); transition: width .3s linear"></div></div></sc-if>
+<button class="tap" onClick="{{engAction}}" disabled="{{engBusy}}" style="{{engBtnStyle}} height: 44px; padding: 0 22px; border-radius: var(--rB); font-size: 15px; font-weight: 600">{{engBtn}}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{engRows}}" as="d" hint-placeholder-count="6"><div style="{{d.radius}} display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: var(--sn); border: var(--bw) solid var(--bd); font-size: 15px"><span style="flex: 1">{{d.k}}</span><span style="color: var(--onv); font-variant-numeric: tabular-nums; font-size: 14px">{{d.v}}</span></div></sc-for>
+</div>
+<button class="tap" onClick="{{testEngine}}" style="height: 52px; border-radius: var(--rM); background: var(--sn); border: var(--bw) solid var(--bd); display: flex; align-items: center; gap: 12px; padding: 0 16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--onv)"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span style="flex: 1; font-size: 16px">{{L.testEngine}}</span><span style="font-size: 14px; color: var(--onv)">{{testText}}</span></button>
+<button class="tap" onClick="{{askReset}}" style="height: 48px; border-radius: var(--rB); font-size: 15px; font-weight: 600; color: var(--e)">{{L.resetBundled}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{pushIg}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 20px; background: var(--sh); font-size: 13px; color: var(--onv)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>instagram.com/accounts/login</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px 20px; border-radius: var(--rM); border: 1px dashed var(--o); text-align: center; align-items: center">
+<span style="width: 56px; height: 56px; border-radius: 18px; background: var(--sh); color: var(--onv); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.globe}}"></path></svg></span>
+<div style="font-size: 16px; font-weight: 700">{{L.igWebTitle}}</div>
+<div style="font-size: 14px; line-height: 20px; color: var(--onv)">{{L.igWebBody}}</div>
+<button class="tap" onClick="{{igSignIn}}" style="height: 44px; padding: 0 22px; border-radius: var(--rB); background: var(--p); color: var(--onp); font-size: 15px; font-weight: 600">{{L.igSimulate}}</button>
+</div>
+<div style="display: flex; gap: 10px; padding: 14px 16px; border-radius: var(--rM); background: var(--sn); border: var(--bw) solid var(--bd); font-size: 13px; line-height: 18px; color: var(--onv)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg><span>{{L.igPrivacy}}</span></div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isFull}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #000; z-index: 60; animation: pop .3s cubic-bezier(.2,0,0,1)">
+<div style="position: absolute; left: 50%; top: 50%; width: 844px; height: 390px; margin: -195px 0 0 -422px; transform: rotate(90deg); color: #fff; overflow: hidden">
+<svg width="844" height="390" viewBox="0 0 160 76" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0"><rect width="160" height="90" fill="{{sc.sky}}"></rect><circle cx="{{sc.sunX}}" cy="{{sc.sunY}}" r="9" fill="{{sc.sun}}"></circle><path d="{{sc.far}}" fill="{{sc.m1}}"></path><path d="{{sc.near}}" fill="{{sc.m2}}"></path><path d="M0 78 L160 70 L160 90 L0 90 Z" fill="{{sc.road}}"></path><g transform="{{sc.bike}}"><circle cx="0" cy="0" r="3.2" fill="none" stroke="#111" stroke-width="1"></circle><circle cx="9" cy="0" r="3.2" fill="none" stroke="#111" stroke-width="1"></circle><path d="M0 0 L4 -5 L9 0 M4 -5 L3 -9 M2 -9 h3" stroke="#111" stroke-width="1" fill="none"></path><circle cx="3.5" cy="-12" r="1.8" fill="#111"></circle></g></svg>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 70px; background: linear-gradient(rgba(0,0,0,.6), transparent); display: flex; align-items: center; gap: 8px; padding: 0 16px"><button class="tap" onClick="{{closeFull}}" aria-label="Exit full screen" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><span style="font-size: 16px; font-weight: 600">{{vid.title}}</span></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(transparent, rgba(0,0,0,.75))"></div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 56px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3)"><div style="{{bandStyle}} position: absolute; top: -1px; height: 6px; background: rgba(255,255,255,.45); border-left: 2px solid #fff; border-right: 2px solid #fff"></div><div style="{{playedStyle}} position: absolute; left: 0; top: 0; height: 4px; border-radius: 2px; background: #fff"></div></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 8px; height: 44px; display: flex; align-items: center; gap: 4px; font-size: 14px; font-variant-numeric: tabular-nums"><button class="tap" onClick="{{togglePlay}}" aria-label="{{L.play}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playIcon}}"></path></svg></button><button class="tap" onClick="{{back5}}" aria-label="Back 5 seconds" style="width: 40px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg></button><button class="tap" onClick="{{fwd5}}" aria-label="Forward 5 seconds" style="width: 40px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"></path></svg></button><span style="flex: 1; padding-left: 8px">{{timeText}}</span><button class="tap" onClick="{{closeFull}}" aria-label="Exit full screen" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path></svg></button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasHeads}}" hint-placeholder-val="{{ false }}">
+<div style="{{headsStyle}} position: absolute; left: 12px; right: 12px; top: 12px; display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 24px; background: var(--shh); border: var(--bw) solid var(--bd); box-shadow: 0 8px 24px rgba(0,0,0,.22); z-index: 70; transition: transform .35s cubic-bezier(.2,.9,.3,1), opacity .25s">
+<span style="width: 36px; height: 36px; border-radius: 18px; background: var(--p); color: var(--onp); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.logo}}"></path><path d="M10 9.5v5l4-2.5z" fill="currentColor"></path></svg></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12px; color: var(--onv)">Moka · {{L.now}}</span><span style="display: block; font-size: 14px; line-height: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{heads.title}}</span><span style="display: block; font-size: 13px; line-height: 18px; color: var(--onv); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{heads.body}}</span></span>
+</div>
+</sc-if>
+
+<sc-if value="{{hasSnack}}" hint-placeholder-val="{{ false }}">
+<div style="{{snackStyle}} position: absolute; left: 16px; right: 16px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 8px 6px 16px; border-radius: var(--rS); background: var(--inv); color: var(--oninv); font-size: 14px; line-height: 20px; box-shadow: 0 4px 12px rgba(0,0,0,.25); transition: transform .25s cubic-bezier(.2,0,0,1), opacity .25s, bottom .3s; z-index: 30"><span style="flex: 1; min-width: 0; padding: 8px 0; word-break: break-word">{{snackText}}</span><sc-if value="{{snackHasAction}}" hint-placeholder-val="{{ false }}"><button class="tap" onClick="{{snackAct}}" style="height: 36px; padding: 0 12px; border-radius: var(--rB); color: var(--ipr); font-size: 14px; font-weight: 700; white-space: nowrap">{{snackActLabel}}</button></sc-if></div>
+</sc-if>
+
+<sc-if value="{{hasSheet}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeSheet}}" style="{{scrim}} position: absolute; inset: 0; background: rgba(0,0,0,.32); transition: opacity .28s; z-index: 40"></div>
+<div onPointerMove="{{om}}" onPointerUp="{{ou}}" onPointerLeave="{{ou}}" style="{{sheetStyle}} position: absolute; left: 0; right: 0; bottom: 0; max-height: 760px; overflow-y: auto; border-radius: var(--rSh); background: var(--sl); border-top: var(--bw) solid var(--bd); padding: 0 16px 28px; z-index: 41; transition: transform .32s cubic-bezier(.2,.9,.3,1)" class="sc">
+<div onPointerDown="{{sheetDragDown}}" style="display: flex; justify-content: center; padding: 16px 0 12px; touch-action: none; cursor: grab"><span style="width: 32px; height: 4px; border-radius: 2px; background: var(--onv); opacity: .4"></span></div>
+<sc-if value="{{sheetHead}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; padding: 0 8px 12px"><span style="{{sh.thumb}} width: 64px; height: 36px; border-radius: 8px; flex-shrink: 0"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sh.name}}</span><span style="display: block; font-size: 12px; color: var(--onv)">{{sh.meta}}</span></span></div></sc-if>
+<sc-if value="{{sheetTitleOn}}" hint-placeholder-val="{{ true }}"><div style="font-size: 22px; line-height: 28px; font-weight: 600; padding: 4px 8px 8px">{{sheetTitle}}</div></sc-if>
+<sc-if value="{{sheetBodyOn}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 8px 12px; font-size: 14px; line-height: 20px; color: var(--onv)">{{sheetBody}}</p></sc-if>
+
+<sc-if value="{{sheetList}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{sheetOpts}}" as="o" hint-placeholder-count="4"><button class="tap" onClick="{{o.pick}}" style="{{o.style}} display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--rM); transition: background .25s">
+<sc-if value="{{o.hasIcon}}" hint-placeholder-val="{{ false }}"><span style="{{o.iconStyle}} display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg></span></sc-if>
+<sc-if value="{{o.hasPrev}}" hint-placeholder-val="{{ false }}"><span style="position: relative; width: 56px; height: 40px; border-radius: 10px; background: var(--s); flex-shrink: 0; overflow: hidden"><span style="{{o.bar}} position: absolute; background: var(--sh)"></span><span style="{{o.dot}} position: absolute; background: var(--pc); border-radius: 999px"></span></span></sc-if>
+<sc-if value="{{o.hasSw}}" hint-placeholder-val="{{ false }}"><span style="display: flex"><span style="{{o.c1}} width: 24px; height: 24px; border-radius: 12px; border: 2px solid var(--sl)"></span><span style="{{o.c2}} width: 24px; height: 24px; border-radius: 12px; margin-left: -8px; border: 2px solid var(--sl)"></span><span style="{{o.c3}} width: 24px; height: 24px; border-radius: 12px; margin-left: -8px; border: 2px solid var(--sl)"></span></span></sc-if>
+<span style="flex: 1; min-width: 0"><span style="{{o.labelStyle}} display: block; font-size: 16px; line-height: 22px; font-weight: 600">{{o.label}}</span><sc-if value="{{o.hasDesc}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 13px; line-height: 18px; color: var(--onv)">{{o.desc}}</span></sc-if></span>
+<sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--p)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if>
+</button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{sheetOrder}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{orderRows}}" as="o" hint-placeholder-count="3"><div style="{{o.style}} display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 8px 0 16px; border-radius: var(--rM); background: var(--sn); border: var(--bw) solid var(--bd); position: relative">
+<span style="color: var(--onv); display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg></span>
+<span style="flex: 1; font-size: 16px; line-height: 22px; font-weight: 500">{{o.label}}</span>
+<sc-if value="{{o.first}}" hint-placeholder-val="{{ true }}"><span style="padding: 2px 8px; border-radius: var(--rS); background: var(--pc); color: var(--onpc); font-size: 11px; line-height: 16px; font-weight: 600">{{L.opensFirst}}</span></sc-if>
+<span onPointerDown="{{o.down}}" aria-label="Drag" style="width: 44px; height: 48px; display: flex; align-items: center; justify-content: center; color: var(--onv); cursor: grab; touch-action: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></svg></span>
+</div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{sheetShare}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; padding: 8px 0 4px">
+<sc-for list="{{shareApps}}" as="a" hint-placeholder-count="8"><button class="tap" onClick="{{a.pick}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; text-align: center; color: var(--on)"><span style="{{a.style}} width: 56px; height: 56px; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg></span>{{a.label}}</button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{sheetDone}}" hint-placeholder-val="{{ false }}"><button class="tap" onClick="{{closeSheet}}" style="width: 100%; height: 56px; margin-top: 16px; border-radius: var(--rB); background: var(--p); color: var(--onp); font-size: 16px; font-weight: 600; text-align: center">{{L.done}}</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{hasDialog}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{dismissDialog}}" style="{{dScrim}} position: absolute; inset: 0; background: rgba(0,0,0,.4); transition: opacity .2s; z-index: 50"></div>
+<div style="{{dialogStyle}} position: absolute; left: 28px; right: 28px; top: 50%; padding: 24px; border-radius: var(--rL); background: var(--shh); border: var(--bw) solid var(--bd); z-index: 51; transition: opacity .2s, transform .2s cubic-bezier(.2,0,0,1)">
+<sc-if value="{{dialogIconOn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: center; color: var(--p); margin-bottom: 16px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{dialogIcon}}"></path></svg></div></sc-if>
+<div style="{{dialogTitleStyle}} font-size: 24px; line-height: 32px; font-weight: 600; margin-bottom: 16px">{{dialogTitle}}</div>
+<sc-if value="{{dialogBodyOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--onv)">{{dialogBody}}</p></sc-if>
+<sc-if value="{{dialogPad}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 40px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums">{{padText}}</div>
+<div data-noswipe="1" onPointerDown="{{padDown}}" onPointerMove="{{padMove}}" onPointerUp="{{padUp}}" style="position: relative; height: 36px; touch-action: none; cursor: pointer">
+<div style="position: absolute; left: 0; right: 0; top: 14px; height: 8px; border-radius: 4px; background: var(--sc)"></div>
+<div style="{{padFill}} position: absolute; left: 0; top: 14px; height: 8px; border-radius: 4px; background: var(--p)"></div>
+<div style="{{padKnob}} position: absolute; top: 2px; width: 6px; height: 32px; margin-left: -3px; border-radius: 3px; background: var(--p)"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--onv)"><span>1 s</span><span>10 s</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--onv)">{{L.padBody}}</p>
+</div>
+</sc-if>
+<sc-if value="{{dialogStacked}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 24px">
+<button class="tap" onClick="{{confirmDialog}}" style="height: 48px; border-radius: var(--rB); background: var(--p); color: var(--onp); font-size: 15px; font-weight: 600; text-align: center">{{confirmLabel}}</button>
+<button class="tap" onClick="{{denyDialog}}" style="height: 48px; border-radius: var(--rB); background: var(--sc); color: var(--onsc); font-size: 15px; font-weight: 600; text-align: center">{{L.dontAllow}}</button>
+</div>
+</sc-if>
+<sc-if value="{{dialogInline}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px">
+<button class="tap" onClick="{{dismissDialog}}" style="height: 40px; padding: 0 16px; border-radius: var(--rB); color: var(--p); font-size: 14px; font-weight: 600">{{L.cancel}}</button>
+<button class="tap" onClick="{{confirmDialog}}" style="{{confirmStyle}} height: 40px; padding: 0 18px; border-radius: var(--rB); font-size: 14px; font-weight: 600">{{confirmLabel}}</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startAt":{"editor":"enum","options":["onboarding","clip","editor","downloading","history","settings"],"default":"__START__"},"skin":{"editor":"enum","options":["gdds","mono"],"default":"__SKIN__"},"$preview":{"width":390,"height":844}}'>
+const VIOLET = {
+  light: {p:'#6B3FD4',onp:'#FFFFFF',pc:'#E9DDFF',onpc:'#23005C',sc:'#E8DEF8',onsc:'#1E192B',s:'#FDF7FF',on:'#1D1B20',onv:'#49454F',sl:'#F7F2FA',sn:'#F3EDF7',sh:'#ECE6F0',shh:'#E6E0E9',o:'#7A757F',ov:'#CAC4D0',e:'#B3261E',ec:'#F9DEDC',onec:'#410E0B',inv:'#322F35',oninv:'#F5EFF7',ipr:'#D0BCFF',bd:'transparent'},
+  dark: {p:'#D0BCFF',onp:'#381E72',pc:'#5227B8',onpc:'#E9DDFF',sc:'#4A4458',onsc:'#E8DEF8',s:'#141218',on:'#E6E0E9',onv:'#CAC4D0',sl:'#1D1B20',sn:'#211F26',sh:'#2B2930',shh:'#36343B',o:'#938F99',ov:'#49454F',e:'#F2B8B5',ec:'#8C1D18',onec:'#F9DEDC',inv:'#E6E0E9',oninv:'#322F35',ipr:'#6B3FD4',bd:'transparent'}
+};
+const WALL = {
+  light: {p:'#006A63',onp:'#FFFFFF',pc:'#9DF2E8',onpc:'#00201D',sc:'#CCE8E4',onsc:'#051F1D',s:'#F4FBF9',on:'#161D1C',onv:'#3F4947',sl:'#EEF5F3',sn:'#E9EFED',sh:'#E3EAE8',shh:'#DDE4E2',o:'#6F7977',ov:'#BEC9C6',e:'#BA1A1A',ec:'#FFDAD6',onec:'#410002',inv:'#2B3231',oninv:'#ECF2F0',ipr:'#81D5CC',bd:'transparent'},
+  dark: {p:'#81D5CC',onp:'#003733',pc:'#00504B',onpc:'#9DF2E8',sc:'#324B48',onsc:'#CCE8E4',s:'#0E1514',on:'#DDE4E2',onv:'#BEC9C6',sl:'#161D1C',sn:'#1A2120',sh:'#252B2A',shh:'#2F3635',o:'#899390',ov:'#3F4947',e:'#FFB4AB',ec:'#93000A',onec:'#FFDAD6',inv:'#DDE4E2',oninv:'#2B3231',ipr:'#006A63',bd:'transparent'}
+};
+const MONO = {
+  light: {p:'#000000',onp:'#FFFFFF',pc:'#1A1C1C',onpc:'#FFFFFF',sc:'#FFFFFF',onsc:'#1A1C1C',s:'#FAF9F9',on:'#1A1C1C',onv:'#6B6766',sl:'#FAF9F9',sn:'#FFFFFF',sh:'#F2F0F0',shh:'#FFFFFF',o:'#CFC4C5',ov:'#CFC4C5',e:'#B3261E',ec:'#F9DEDC',onec:'#410E0B',inv:'#1A1C1C',oninv:'#FAF9F9',ipr:'#FFFFFF',bd:'#CFC4C5'},
+  dark: {p:'#FFFFFF',onp:'#000000',pc:'#E8E6E3',onpc:'#171717',sc:'#1F1F1F',onsc:'#E8E6E3',s:'#171717',on:'#E8E6E3',onv:'#9B9893',sl:'#171717',sn:'#1F1F1F',sh:'#262626',shh:'#1F1F1F',o:'#2F2F2F',ov:'#2F2F2F',e:'#F2B8B5',ec:'#8C1D18',onec:'#F9DEDC',inv:'#E8E6E3',oninv:'#171717',ipr:'#000000',bd:'#2F2F2F'}
+};
+const STATUS = { light: {gc:'#C4EFCB',ongc:'#002109'}, dark: {gc:'#0B5222',ongc:'#C4EFCB'} };
+const SHAPE = {
+  gdds: {ff:'Figtree, system-ui, sans-serif',rL:'28px',rM:'16px',rS:'12px',rB:'999px',rN:'36px',rI:'999px',rF:'18px',rSh:'28px 28px 0 0',bw:'0px',gt:'24px 24px 6px 6px',gm:'6px',gb:'6px 6px 24px 24px',gs:'24px'},
+  mono: {ff:"'IBM Plex Mono', ui-monospace, monospace",rL:'8px',rM:'8px',rS:'6px',rB:'8px',rN:'12px',rI:'6px',rF:'8px',rSh:'12px 12px 0 0',bw:'2px',gt:'8px',gm:'8px',gb:'8px',gs:'8px'}
+};
+const I = {
+  logo:'M4 4h3M4 4v16M4 20h3M20 4h-3M20 4v16M20 20h-3',
+  clip:'M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12',
+  history:'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3',
+  settings:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 20.9 10H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  paste:'M9 3h6v4H9zM9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 14l3 3 3-3M12 10v7',
+  yt:'M3 8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM10 9v6l5-3z',
+  tt:'M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5',
+  ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5h.01',
+  link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+  auto:'M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z',
+  share:'M18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
+  openWith:'M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5',
+  trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
+  engine:'M4 6h16v12H4zM8 10l2 2-2 2M12 14h4',
+  download:'M12 4v11M7 10l5 5 5-5M5 20h14',
+  cut:'M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM20 4L8.1 15.9M14.5 14.5L20 20',
+  convert:'M4 7h13l-3-3M20 17H7l3 3',
+  save:'M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7',
+  check:'M5 12l5 5L20 7',
+  quality:'M3 5h18v14H3zM7 15V9l3 3 3-3v6M16 9h2v6',
+  format:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M9 15l2 2 4-4',
+  pad:'M4 12h16M7 8l-3 4 3 4M17 8l3 4-3 4',
+  folder:'M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  style:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8zM7.5 11h.01M10 7.5h.01M15 7.5h.01',
+  theme:'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z',
+  colors:'M12 3c-5 0-9 3.6-9 8 0 3 2.5 5 5 5h1.5a1.5 1.5 0 0 1 1 2.6A1.5 1.5 0 0 0 11.5 21h.5c5 0 9-4 9-9s-4-9-9-9zM7.5 10.5h.01M11 7h.01M16 8.5h.01',
+  nav:'M3 17h18M7 17v-1a5 5 0 0 1 10 0v1M5 21h14',
+  order:'M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3',
+  hide:'M3 3l18 18M10.6 6.1A9 9 0 0 1 21 12a13 13 0 0 1-2 2.6M6.6 6.6A13 13 0 0 0 3 12s3 6 9 6a9 9 0 0 0 4.4-1.1',
+  lang:'M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 4-3 7-6 8M13 21l4-10 4 10M14.5 17h5',
+  broom:'M19 3l-8 8M7 11l6 6-2 4c-3 0-7-3-8-6l4-4zM9 15l-2 2',
+  info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5h.01',
+  license:'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3',
+  code:'M8 6l-6 6 6 6M16 6l6 6-6 6',
+  copy:'M8 8h12v12H8zM4 16V4h12',
+  msg:'M4 5h16v11H8l-4 4z',
+  drive:'M8 3h8l6 11-4 7H6l-4-7z',
+  near:'M5 12a7 7 0 0 1 14 0M8.5 12a3.5 3.5 0 0 1 7 0M12 12v8',
+  send:'M22 2L11 13M22 2l-7 20-4-9-9-4z',
+  photo:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15 9h.01',
+  music:'M9 18V5l12-2v13M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  play:'M8 5v14l11-7z',
+  pause:'M7 5h3v14H7zM14 5h3v14h-3z',
+  bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4',
+  arrowBack:'M19 12H5M12 19l-7-7 7-7',
+  close:'M6 6l12 12M18 6L6 18'
+};
+const T = {
+  en: {
+    obTitle:'Welcome to Moka', obBody:'Cut clips from YouTube, TikTok and Instagram right on your phone. No server, no account.',
+    obF1:'Share a link from any app', obF2:'Exact cuts, video or audio', obF3:'Only the download leaves your phone',
+    engPrep:'Preparing engine…', engReady:'Engine ready', next:'Next', back:'Back', getStarted:'Get started',
+    ob2Title:'Share, then cut', ob2Body:'In YouTube, TikTok or Instagram tap Share, then Moka. Or copy a link and open Moka.', ob2Tip:'Moka also offers the link on your clipboard when you open it.',
+    cutSub:'Cut a clip', urlHint:'Paste a YouTube, TikTok or Instagram link', urlHintShort:'Paste a video link', clipTitle:'Link in your clipboard', previewRange:'Preview', paste:'Paste', clear:'Clear', notSupported:'This link is not supported',
+    platAuto:'Auto detect', fromClip:'from clipboard', pasteChip:'Paste ', emptyTitle:'Paste or share a link', emptyBody:'The video plays here so you can pick a start and an end.', worksWith:'Works with', recent:'Recent',
+    loading:'Loading video…', loaded:'Video loaded', play:'Play', range:'Range', start:'Start', end:'End', useCurrent:'Use current position', zoomIn:'Zoom', zoomWhole:'Whole video', clipLength:'Clip length ', fullVideo:'Full video', toEnd:' to the end', endAfterStart:'End must be after Start',
+    output:'Output', filename:'Filename', autoName:'Back to the automatic name', format:'Format', quality:'Quality', best:'Best', bestAudio:'Best (audio)', video:'Video', audio:'Audio',
+    preview:'Preview', download:'Download', downloading:'Downloading…', approx:'≈ ', unknownSize:'Unknown size',
+    stDownload:'Downloading', stCut:'Cutting', stConvert:'Converting', stSave:'Saving', stSaved:'Saved', left:' left', cancel:'Cancel', saved:'Saved ', cancelled:'Download cancelled',
+    linkStart:'This link starts at ', useAsStart:'Use as Start', startSet:'Start set to ', undo:'Undo',
+    errLoginT:'Instagram asks you to sign in.', errLoginB:'Sign in once in Moka. The cookie stays on this phone.', signIn:'Sign in', copyDetails:'Copy details', copied:'Details copied',
+    notifTitle:'Allow Moka to send you notifications?', notifBody:'Shows download progress and lets you open a clip when it is saved.', allow:'Allow', dontAllow:"Don't allow",
+    tabClip:'Clip', tabHistory:'History', tabSettings:'Settings', clips:' clips', all:'All', inProgress:'In progress', today:'Today', yesterday:'Yesterday', earlier:'Earlier', more:'More',
+    histEmpty:'No clips yet', histEmptyBody:'Clips you save show up here.', share:'Share', openWith:'Open with', cutAgain:'Cut again', delete:'Delete',
+    deleteTitle:'Delete this clip?', deleteBody:'The file is removed from your phone.', deleted:'Clip deleted', clip:'Clip', shareVia:'Share', openWithT:'Open with',
+    source:'Source', rangeK:'Range', formatK:'Format', size:'Size', savedTo:'Saved to', savedAt:'Saved',
+    secClips:'Clips', defQuality:'Default quality', defFormat:'Default format', padding:'Cut padding', saveTo:'Save videos to',
+    secAccounts:'Accounts', instagram:'Instagram', igOut:'Not signed in', igIn:'Signed in as @gilang.pambudi', igSignedIn:'Signed in as @gilang.pambudi', igOutDone:'Signed out of Instagram',
+    signOutTitle:'Sign out of Instagram?', signOutBody:'Moka forgets the Instagram cookie on this phone.', signOut:'Sign out',
+    secEngine:'Engine', engineRow:'yt-dlp ', upToDate:'Up to date', updAvail:'Update available', newBadge:'New',
+    secAppearance:'Appearance', style:'Style', violet:'Violet', mono:'Mono', theme:'Theme', system:'System', light:'Light', dark:'Dark', colors:'Colours', wallpaper:'Wallpaper', colorsMono:'Mono uses black and white only',
+    violetDesc:'The GDDS violet used across your apps', wallDesc:'Follow the colours of your wallpaper',
+    navStyle:'Navbar style', tabOrder:'Tab order', autoHide:'Hide navbar on scroll', autoHideSub:'The bar slides away while you scroll down', language:'Language',
+    secStorage:'Storage', clearCache:'Clear cache', clearCacheBody:'Removes thumbnails, temporary files and saved video info. Your clips stay.', cacheCleared:'Cache cleared', clearBtn:'Clear',
+    secAbout:'About', version:'Version', licenses:'Open source licenses', sourceCode:'Source code', sourceSub:'github.com/GilangPambudi/moka', opened:'Opens in your browser',
+    navClassic:'Classic', navClassicDesc:'Full-width bar at the bottom', navPill:'Pill', navPillDesc:'Floating pill, marker behind the icon', navPillLabel:'Pill, icon and label', navPillLabelDesc:'Marker wraps the icon and its label', navPillCenter:'Pill, paste in the middle', navPillCenterDesc:'Paste a link from the bar',
+    tabOrderBody:'Hold the handle and drag to reorder. Swiping follows this order, and the first tab opens when Moka starts.', opensFirst:'Opens first',
+    padBody:'Moka downloads this much extra before and after your range, then cuts exactly. More is safer for videos with few keyframes.', padTitle:'Cut padding', save:'Save', padSaved:'Cut padding set to ',
+    moviesDir:'Movies/Moka', moviesDesc:'Shows as an album in Gallery', downloadDir:'Download/Moka', downloadDesc:'Next to your other downloads',
+    engTitleOk:'yt-dlp is up to date', engTitleAvail:'yt-dlp 2026.12.08 is available', engTitleChecking:'Checking for updates…', engTitleUpd:'Updating yt-dlp…', engBodyOk:'Moka checks only when you ask. Updates come from PyPI and do not change the app.', engBodyAvail:'Fixes YouTube player changes from 5 December. 3.1 MB.', check:'Check for updates', update:'Update', updated:'Updated to 2026.12.08',
+    testEngine:'Test engine', testing:'Testing…', resetBundled:'Reset to bundled version', resetTitle:'Reset the engine?', resetBody:'Moka goes back to the yt-dlp that came with the app (2026.11.20). Use this if an update broke downloads.', reset:'Reset', resetDone:'Back to 2026.11.20',
+    pyRow:'Python', ejsRow:'yt-dlp-ejs', qjsRow:'QuickJS-ng', ffRow:'ffmpeg', srcRow:'Source', bundled:'Bundled with the app', updatedSrc:'Updated from PyPI',
+    igTitle:'Sign in to Instagram', igWebTitle:'instagram.com sign-in loads here', igWebBody:'In the real app this is the Instagram website in a WebView. Moka never sees your password, only the cookie after you sign in.', igSimulate:'Simulate sign-in', igPrivacy:'The cookie is stored only on this phone, is not backed up, and is deleted when you sign out.',
+    engineT:'Engine', now:'now', dlNotif:'Downloading ', savedNotif:'Saved to ', liveDemo:'Open with: Gallery, Video player, Files', licensesT:'Open source licenses',
+    shareQuick:'Quick Share', shareMsg:'Messages', shareDrive:'Drive', shareCopy:'Copy', shareNearby:'Nearby', shareMail:'Email', shareSaveFiles:'Files', shareMore:'More',
+    sharedTo:'Sent to ', owGallery:'Gallery', owPlayer:'Video player', owFiles:'Files', owMusic:'Music player'
+  },
+  id: {
+    obTitle:'Selamat datang di Moka', obBody:'Potong klip dari YouTube, TikTok, dan Instagram langsung di HP. Tanpa server, tanpa akun.',
+    obF1:'Bagikan link dari app apa pun', obF2:'Potongan tepat, video atau audio', obF3:'Cuma unduhan yang keluar dari HP',
+    engPrep:'Menyiapkan mesin…', engReady:'Mesin siap', next:'Lanjut', back:'Kembali', getStarted:'Mulai',
+    ob2Title:'Bagikan, lalu potong', ob2Body:'Di YouTube, TikTok, atau Instagram ketuk Bagikan, lalu Moka. Atau salin link lalu buka Moka.', ob2Tip:'Moka juga menawarkan link di clipboard saat dibuka.',
+    cutSub:'Potong klip', urlHint:'Tempel link YouTube, TikTok, atau Instagram', urlHintShort:'Tempel link video', clipTitle:'Link di clipboard', previewRange:'Pratinjau', paste:'Tempel', clear:'Hapus', notSupported:'Link ini tidak didukung',
+    platAuto:'Deteksi otomatis', fromClip:'dari clipboard', pasteChip:'Tempel ', emptyTitle:'Tempel atau bagikan link', emptyBody:'Video diputar di sini supaya kamu bisa memilih awal dan akhir.', worksWith:'Mendukung', recent:'Terbaru',
+    loading:'Memuat video…', loaded:'Video dimuat', play:'Putar', range:'Rentang', start:'Awal', end:'Akhir', useCurrent:'Pakai posisi sekarang', zoomIn:'Perbesar', zoomWhole:'Seluruh video', clipLength:'Panjang klip ', fullVideo:'Video penuh', toEnd:' sampai habis', endAfterStart:'Akhir harus setelah Awal',
+    output:'Keluaran', filename:'Nama file', autoName:'Kembali ke nama otomatis', format:'Format', quality:'Kualitas', best:'Terbaik', bestAudio:'Terbaik (audio)', video:'Video', audio:'Audio',
+    preview:'Pratinjau', download:'Unduh', downloading:'Mengunduh…', approx:'≈ ', unknownSize:'Ukuran tidak diketahui',
+    stDownload:'Mengunduh', stCut:'Memotong', stConvert:'Mengonversi', stSave:'Menyimpan', stSaved:'Tersimpan', left:' lagi', cancel:'Batal', saved:'Tersimpan ', cancelled:'Unduhan dibatalkan',
+    linkStart:'Link ini mulai di ', useAsStart:'Jadikan Awal', startSet:'Awal diatur ke ', undo:'Urungkan',
+    errLoginT:'Instagram minta kamu masuk.', errLoginB:'Masuk sekali di Moka. Cookie tetap di HP ini.', signIn:'Masuk', copyDetails:'Salin detail', copied:'Detail disalin',
+    notifTitle:'Izinkan Moka mengirim notifikasi?', notifBody:'Menampilkan progres unduhan dan membuka klip saat sudah tersimpan.', allow:'Izinkan', dontAllow:'Jangan izinkan',
+    tabClip:'Klip', tabHistory:'Riwayat', tabSettings:'Setelan', clips:' klip', all:'Semua', inProgress:'Sedang berjalan', today:'Hari ini', yesterday:'Kemarin', earlier:'Sebelumnya', more:'Lainnya',
+    histEmpty:'Belum ada klip', histEmptyBody:'Klip yang kamu simpan muncul di sini.', share:'Bagikan', openWith:'Buka dengan', cutAgain:'Potong lagi', delete:'Hapus',
+    deleteTitle:'Hapus klip ini?', deleteBody:'File akan dihapus dari HP.', deleted:'Klip dihapus', clip:'Klip', shareVia:'Bagikan', openWithT:'Buka dengan',
+    source:'Sumber', rangeK:'Rentang', formatK:'Format', size:'Ukuran', savedTo:'Disimpan di', savedAt:'Disimpan',
+    secClips:'Klip', defQuality:'Kualitas default', defFormat:'Format default', padding:'Bantalan potong', saveTo:'Simpan video ke',
+    secAccounts:'Akun', instagram:'Instagram', igOut:'Belum masuk', igIn:'Masuk sebagai @gilang.pambudi', igSignedIn:'Masuk sebagai @gilang.pambudi', igOutDone:'Keluar dari Instagram',
+    signOutTitle:'Keluar dari Instagram?', signOutBody:'Moka melupakan cookie Instagram di HP ini.', signOut:'Keluar',
+    secEngine:'Mesin', engineRow:'yt-dlp ', upToDate:'Versi terbaru', updAvail:'Ada pembaruan', newBadge:'Baru',
+    secAppearance:'Tampilan', style:'Gaya', violet:'Violet', mono:'Mono', theme:'Tema', system:'Sistem', light:'Terang', dark:'Gelap', colors:'Warna', wallpaper:'Wallpaper', colorsMono:'Mono hanya memakai hitam dan putih',
+    violetDesc:'Violet GDDS yang dipakai di app kamu', wallDesc:'Mengikuti warna wallpaper',
+    navStyle:'Gaya navbar', tabOrder:'Urutan tab', autoHide:'Sembunyikan navbar saat scroll', autoHideSub:'Navbar bergeser turun saat daftar di-scroll ke bawah', language:'Bahasa',
+    secStorage:'Penyimpanan', clearCache:'Hapus cache', clearCacheBody:'Menghapus thumbnail, file sementara, dan info video tersimpan. Klip kamu tetap aman.', cacheCleared:'Cache dihapus', clearBtn:'Hapus',
+    secAbout:'Tentang', version:'Versi', licenses:'Lisensi open source', sourceCode:'Kode sumber', sourceSub:'github.com/GilangPambudi/moka', opened:'Dibuka di browser',
+    navClassic:'Klasik', navClassicDesc:'Bar selebar layar di bawah', navPill:'Pill', navPillDesc:'Pill melayang, penanda di belakang ikon', navPillLabel:'Pill, ikon dan label', navPillLabelDesc:'Penanda membungkus ikon dan label', navPillCenter:'Pill, tempel di tengah', navPillCenterDesc:'Tempel link dari bar',
+    tabOrderBody:'Tahan pegangan lalu geser untuk mengubah urutan. Geser antar tab mengikuti urutan ini, dan tab pertama terbuka saat Moka dibuka.', opensFirst:'Dibuka pertama',
+    padBody:'Moka mengunduh ekstra sebanyak ini sebelum dan sesudah rentang, lalu memotong tepat. Lebih besar lebih aman untuk video dengan keyframe jarang.', padTitle:'Bantalan potong', save:'Simpan', padSaved:'Bantalan potong diatur ke ',
+    moviesDir:'Movies/Moka', moviesDesc:'Muncul sebagai album di Galeri', downloadDir:'Download/Moka', downloadDesc:'Bersama unduhan lain',
+    engTitleOk:'yt-dlp versi terbaru', engTitleAvail:'yt-dlp 2026.12.08 tersedia', engTitleChecking:'Memeriksa pembaruan…', engTitleUpd:'Memperbarui yt-dlp…', engBodyOk:'Moka hanya memeriksa saat kamu minta. Pembaruan dari PyPI dan tidak mengubah app.', engBodyAvail:'Memperbaiki perubahan pemutar YouTube sejak 5 Desember. 3,1 MB.', check:'Periksa pembaruan', update:'Perbarui', updated:'Diperbarui ke 2026.12.08',
+    testEngine:'Tes mesin', testing:'Mengetes…', resetBundled:'Kembali ke versi bawaan', resetTitle:'Reset mesin?', resetBody:'Moka kembali ke yt-dlp bawaan app (2026.11.20). Pakai ini kalau pembaruan bikin unduhan rusak.', reset:'Reset', resetDone:'Kembali ke 2026.11.20',
+    pyRow:'Python', ejsRow:'yt-dlp-ejs', qjsRow:'QuickJS-ng', ffRow:'ffmpeg', srcRow:'Sumber', bundled:'Bawaan app', updatedSrc:'Diperbarui dari PyPI',
+    igTitle:'Masuk ke Instagram', igWebTitle:'Halaman masuk instagram.com dimuat di sini', igWebBody:'Di app asli ini adalah situs Instagram di WebView. Moka tidak pernah melihat kata sandi, hanya cookie setelah kamu masuk.', igSimulate:'Simulasikan masuk', igPrivacy:'Cookie hanya disimpan di HP ini, tidak ikut backup, dan dihapus saat kamu keluar.',
+    engineT:'Mesin', now:'sekarang', dlNotif:'Mengunduh ', savedNotif:'Tersimpan di ', liveDemo:'Buka dengan: Galeri, Pemutar video, File', licensesT:'Lisensi open source',
+    shareQuick:'Quick Share', shareMsg:'Pesan', shareDrive:'Drive', shareCopy:'Salin', shareNearby:'Sekitar', shareMail:'Email', shareSaveFiles:'File', shareMore:'Lainnya',
+    sharedTo:'Dikirim ke ', owGallery:'Galeri', owPlayer:'Pemutar video', owFiles:'File', owMusic:'Pemutar musik'
+  }
+};
+const SAMPLES = [
+  {url:'https://youtu.be/Bx7kQ2mPz4c?t=754', plat:'youtube', key:'youtube:Bx7kQ2mPz4c', title:'Bromo Brompton Challenge 2026 · Behind the scenes', dur:1122, heights:[1080,720,480,360], tStart:754, kbps:{1080:2100,720:1150,480:640,360:420}, scene:0},
+  {url:'https://vt.tiktok.com/ZSj8kQ2mP/', plat:'tiktok', key:'tiktok:ZSj8kQ2mP', title:'Sunrise ride to Penanjakan', dur:58, heights:[1080,720,540], tStart:0, kbps:{1080:1700,720:950,540:600}, scene:1},
+  {url:'https://www.instagram.com/reel/DGk2Pq7vXyZ/', plat:'instagram', key:'instagram:DGk2Pq7vXyZ', title:'Folding bike meetup, Malang', dur:30, heights:[1080,720], tStart:0, kbps:{1080:1900,720:1000}, scene:2, login:true},
+  {url:'https://vimeo.com/823456102', plat:null}
+];
+const SCENES = [
+  {sky:'#F6B26B',sun:'#FFF2CC',m1:'#8E6C8A',m2:'#4E3D63',road:'#2F2A36'},
+  {sky:'#9FC5E8',sun:'#FFFFFF',m1:'#6D8FB0',m2:'#3D5A80',road:'#263345'},
+  {sky:'#B6D7A8',sun:'#FFF9DB',m1:'#6AA84F',m2:'#38761D',road:'#2B3A26'},
+  {sky:'#EA9999',sun:'#FFE5E5',m1:'#A64D79',m2:'#741B47',road:'#3A1F2C'},
+  {sky:'#D5A6BD',sun:'#FFF0F6',m1:'#8E7CC3',m2:'#5B4A9B',road:'#2E2648'},
+  {sky:'#FFD966',sun:'#FFFFFF',m1:'#B45F06',m2:'#783F04',road:'#3D2A12'}
+];
+const NOW = 14 * 60 + 36;
+const SEED = [
+  {id:8, name:'Bromo_Brompton_Challenge_2026_Behind_the_scenes-75s-1080p', fmt:'mp4', h:1080, plat:'youtube', mb:18.2, dur:75, day:0, time:'14:32', scene:0, title:'Bromo Brompton Challenge 2026 · Behind the scenes', start:754, end:829, url:'https://youtu.be/Bx7kQ2mPz4c'},
+  {id:7, name:'Sunrise_ride_to_Penanjakan-42s-720p', fmt:'mp4', h:720, plat:'tiktok', mb:6.4, dur:42, day:0, time:'11:08', scene:1, title:'Sunrise ride to Penanjakan', start:8, end:50, url:'https://vt.tiktok.com/ZSj8kQ2mP/'},
+  {id:6, name:'Kajian_Subuh_Masjid_Agung-184s-audio', fmt:'mp3', h:null, plat:'youtube', mb:3.0, dur:184, day:0, time:'09:15', scene:5, title:'Kajian Subuh Masjid Agung', start:312, end:496, url:'https://youtu.be/Qm3vX8pTz1k'},
+  {id:5, name:'Folding_bike_meetup_Malang-30s-1080p', fmt:'mp4', h:1080, plat:'instagram', mb:9.8, dur:30, day:1, time:'21:40', scene:2, title:'Folding bike meetup, Malang', start:0, end:0, url:'https://www.instagram.com/reel/DGk2Pq7vXyZ/'},
+  {id:4, name:'Lofi_coding_mix-full-audio', fmt:'m4a', h:null, plat:'youtube', mb:48.1, dur:3130, day:1, time:'16:02', scene:4, title:'Lofi coding mix', start:0, end:0, url:'https://youtu.be/Lf0cMx92aBc'},
+  {id:3, name:'Tutorial_Tailscale_di_Android-95s-720p', fmt:'mp4', h:720, plat:'youtube', mb:14.6, dur:95, day:3, time:'7 Dec', scene:1, title:'Tutorial Tailscale di Android', start:120, end:215, url:'https://youtu.be/Ts9kQp2LmN0'},
+  {id:2, name:'Car_free_day_Ijen-20s-1080p', fmt:'mp4', h:1080, plat:'tiktok', mb:7.1, dur:20, day:7, time:'3 Dec', scene:3, title:'Car free day Ijen', start:4, end:24, url:'https://vt.tiktok.com/ZSa1bC2dE/'},
+  {id:1, name:'Podcast_ep12_intro-60s-audio', fmt:'opus', h:null, plat:'youtube', mb:0.9, dur:60, day:12, time:'28 Nov', scene:4, title:'Podcast ep. 12', start:0, end:60, url:'https://youtu.be/Pd12xYz9qWe'}
+];
+const PLAT_LABEL = {youtube:'YouTube', tiktok:'TikTok', instagram:'Instagram'};
+const PLAT_ICON = {youtube:I.yt, tiktok:I.tt, instagram:I.ig};
+function pad2(n) { return String(n).padStart(2, '0'); }
+function clock(sec) { sec = Math.max(0, Math.floor(sec)); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : m + ':' + pad2(s); }
+function sizeText(mb) { return mb < 1 ? Math.round(mb * 1000) + ' KB' : (mb < 10 ? mb.toFixed(1) : Math.round(mb * 10) / 10) + ' MB'; }
+function underscore(t) { return t.trim().replace(/[^A-Za-z0-9]+/g, '_').replace(/_{2,}/g, '_').replace(/^_+|_+$/g, ''); }
+function parseLink(text) {
+  const t = (text || '').trim(); if (!t || /\s/.test(t)) return null;
+  let u; try { u = new URL(/^https?:\/\//i.test(t) ? t : 'https://' + t); } catch (e) { return null; }
+  if (!u.hostname.includes('.')) return null;
+  const host = u.hostname.toLowerCase().replace(/^www\./, ''); const hasPath = u.pathname.length > 1 || u.search.length > 1;
+  const m = (h) => host === h || host.endsWith('.' + h);
+  let plat = null;
+  if (m('youtube.com') || m('youtu.be')) plat = 'youtube'; else if (m('tiktok.com')) plat = 'tiktok'; else if (m('instagram.com')) plat = 'instagram';
+  const tm = u.search.match(/[?&](?:t|start)=(\d+)/);
+  return { plat, hasPath, t: tm ? +tm[1] : 0, href: u.href };
+}
+function wavy(cx, cy, r, amp, waves, steps) {
+  let d = '';
+  for (let i = 0; i <= steps; i++) { const a = (i / steps) * Math.PI * 2; const rr = r + amp * Math.cos(waves * a); d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); }
+  return d + 'Z';
+}
+function ridge(base, amp, shift, seed) {
+  let d = 'M0 90 L0 ' + base;
+  for (let x = 0; x <= 160; x += 10) { const y = base - amp * (0.5 + 0.5 * Math.sin((x + shift) / (14 + seed) + seed)) - amp * 0.4 * Math.sin((x + shift) / 6.5 + seed * 2); d += ' L' + x + ' ' + y.toFixed(1); }
+  return d + ' L160 90 Z';
+}
+function scene(i, p) {
+  const c = SCENES[i % SCENES.length]; const shift = p * 160;
+  return { sky: c.sky, sun: c.sun, m1: c.m1, m2: c.m2, road: c.road, sunX: (30 + p * 100).toFixed(1), sunY: (34 - Math.sin(p * Math.PI) * 18).toFixed(1), far: ridge(52, 14, shift * 0.3, i + 1), near: ridge(66, 12, shift * 0.7, i + 3), bike: 'translate(' + (40 + Math.sin(p * 12) * 3).toFixed(1) + ' 76)' };
+}
+function thumb(i) { const c = SCENES[i % SCENES.length]; return 'background: linear-gradient(180deg, ' + c.sky + ' 0%, ' + c.sky + ' 45%, ' + c.m1 + ' 46%, ' + c.m1 + ' 62%, ' + c.m2 + ' 63%, ' + c.m2 + ' 82%, ' + c.road + ' 83%);'; }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const st = (props && props.startAt) || 'onboarding';
+    this.state = {
+      screen: st === 'onboarding' ? 'onboarding' : 'main', ob: 0, engProg: st === 'onboarding' ? 0 : 100,
+      page: st === 'history' ? 1 : st === 'settings' ? 2 : 0, drag: 0, dragging: false, navHidden: false,
+      navStyle: 'pill_label', order: ['clip', 'history', 'settings'], autoHide: true, theme: 'system', sysDark: false, palette: 'violet', lang: 'en', skin: (props && props.skin) || 'gdds',
+      url: '', urlFocused: false, platChoice: 'auto', platMenu: false, sampleIdx: 0, chipIdx: 0, chipUsed: false,
+      load: 'empty', vid: null, err: null, pos: 0, playing: false, muted: false, lastTouch: 0, full: false, dbl: null,
+      zoom: true, start: 0, end: 0, tb: { sh: '00', sm: '00', ss: '00', eh: '00', em: '00', es: '00' }, rdrag: null,
+      fmt: 'mp4', height: 1080, customName: null, qMenu: false,
+      job: null, notifAsked: false, notifOn: false,
+      clips: SEED.slice(), nextId: 20, filter: 'all', pendingDel: null,
+      push: null, pushIn: false, detailId: null, dpos: 0, dplaying: false, igFrom: null, igLoad: 0,
+      igSigned: false, engVer: '2026.11.20', engState: 'idle', engProg: 100, engUpd: 0, testText: '', defH: 1080, defFmt: 'mp4', padS: 3, padDraft: 3, saveDir: 'movies', cacheMb: 42,
+      sheet: null, sheetIn: false, sheetDY: 0, sheetData: null, dialog: null, dialogIn: false, snack: null, snackIn: false, heads: null, headsIn: false, odrag: null
+    };
+    if (st === 'editor' || st === 'downloading') { Object.assign(this.state, this.vidState(SAMPLES[0])); this.state.load = 'ready'; this.state.url = SAMPLES[0].url; this.state.sampleIdx = 1; this.state.chipIdx = 1; this.state.start = 754; this.state.end = 829; this.state.pos = 754; this.state.tb = this.tbOf(754, 829); }
+    if (st === 'downloading') { this.state.notifAsked = true; this.state.job = { state: 'run', stage: 'dl', prog: 38, speed: '6.2', fmt: 'mp4', height: 1080, base: 'Bromo_Brompton_Challenge_2026_Behind_the_scenes-75s-1080p', plat: 'youtube', mb: 19.7, len: 75, scene: 0, title: SAMPLES[0].title, start: 754, end: 829, url: SAMPLES[0].url }; }
+    this.lastTop = {}; this.alive = false;
+  }
+  componentDidMount() {
+    this.alive = true;
+    try { if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) this.setState({ sysDark: true }); } catch (e) {}
+    this.iv = setInterval(() => this.tick(), 250);
+  }
+  componentWillUnmount() { this.alive = false; clearInterval(this.iv); }
+  later(fn, ms) { setTimeout(() => { if (this.alive) fn(); }, ms); }
+  L() { return T[this.state.lang]; }
+  vidState(sm) { return { vid: { title: sm.title, plat: sm.plat, dur: sm.dur, heights: sm.heights, kbps: sm.kbps, scene: sm.scene, key: sm.key, url: sm.url }, height: this.pickHeight(sm.heights), customName: null, pos: 0, playing: false, start: 0, end: 0, tb: this.tbOf(0, 0) }; }
+  pickHeight(hs) { const d = this.state ? this.state.defH : 1080; if (!d) return 0; const f = hs.find(h => h <= d); return f || hs[hs.length - 1]; }
+  tbOf(a, b) { const p = (x) => [pad2(Math.floor(x / 3600)), pad2(Math.floor((x % 3600) / 60)), pad2(x % 60)]; const A = p(a), B = p(b); return { sh: A[0], sm: A[1], ss: A[2], eh: B[0], em: B[1], es: B[2] }; }
+  setRange(a, b) { this.setState({ start: a, end: b, tb: this.tbOf(a, b) }); }
+  tick() {
+    const s = this.state; const up = {};
+    if (s.screen === 'onboarding' && s.engProg < 100) up.engProg = Math.min(100, s.engProg + 2.4);
+    if (s.playing && s.vid && s.load === 'ready') {
+      let p = s.pos + 0.25; const endAt = s.end > 0 ? s.end : s.vid.dur;
+      if (p >= endAt) { p = endAt; up.playing = false; up.lastTouch = Date.now(); }
+      up.pos = p;
+    }
+    if (s.dplaying) { const c = s.clips.find(x => x.id === s.detailId); if (c) { let p = s.dpos + 0.25; if (p >= c.dur) { p = c.dur; up.dplaying = false; } up.dpos = p; } }
+    if (s.job && s.job.state === 'run') up.job = this.advanceJob(s.job);
+    if (s.engState === 'checking' || s.engState === 'updating') { const v = s.engUpd + (s.engState === 'checking' ? 9 : 6); if (v >= 100) { if (s.engState === 'checking') { up.engState = 'avail'; up.engUpd = 0; } else { up.engState = 'idle'; up.engUpd = 0; up.engVer = '2026.12.08'; this.later(() => this.snack(this.L().updated), 50); } } else up.engUpd = v; }
+    if (s.push === 'ig' && s.igLoad < 100) up.igLoad = Math.min(100, s.igLoad + 12);
+    if (Object.keys(up).length) this.setState(up);
+  }
+  advanceJob(j) {
+    const L = this.L(); const n = Object.assign({}, j); const audio = j.fmt !== 'mp4';
+    const rate = { dl: 100 / 18, cut: 100 / 6, conv: 100 / 5, save: 100 / 3 }[j.stage];
+    n.prog = Math.min(100, j.prog + rate * (0.75 + Math.random() * 0.5));
+    if (j.stage === 'dl') { n.speed = (5 + Math.random() * 3).toFixed(1); }
+    if (n.prog >= 100) {
+      const nextStage = j.stage === 'dl' ? 'cut' : j.stage === 'cut' ? (audio ? 'conv' : 'save') : j.stage === 'conv' ? 'save' : 'done';
+      if (nextStage === 'done') { this.later(() => this.finishJob(), 30); n.state = 'finishing'; n.prog = 100; }
+      else { n.stage = nextStage; n.prog = 0; }
+    }
+    return n;
+  }
+  finishJob() {
+    const s = this.state, L = this.L(), j = s.job; if (!j) return;
+    const id = s.nextId;
+    const clip = { id, name: j.base, fmt: j.fmt, h: j.fmt === 'mp4' ? j.height || 1080 : null, plat: j.plat, mb: j.mb, dur: j.len, day: 0, time: '14:' + pad2(36 + (id % 20)), scene: j.scene, title: j.title, start: j.start, end: j.end, url: j.url, isNew: true };
+    this.setState({ clips: [clip].concat(s.clips), nextId: id + 1, job: Object.assign({}, j, { state: 'done' }) });
+    const file = j.base + '.' + j.fmt;
+    this.heads(L.saved + file, L.savedNotif + (j.fmt === 'mp4' ? (s.saveDir === 'movies' ? 'Movies/Moka' : 'Download/Moka') : 'Music/Moka'));
+    this.snack(L.saved + file, { label: L.play, fn: () => this.openDetail(id) }, 6000);
+    this.later(() => { if (this.state.job && this.state.job.state === 'done') this.setState({ job: null }); }, 1600);
+  }
+  snack(text, action, dur) {
+    const id = Date.now() + Math.random(); const d = dur || 3000;
+    this.setState({ snack: { text, action, id }, snackIn: false });
+    this.later(() => this.setState({ snackIn: true }), 30);
+    this.later(() => { if (this.state.snack && this.state.snack.id === id) this.setState({ snackIn: false }); }, d);
+    this.later(() => { if (this.state.snack && this.state.snack.id === id) { this.setState({ snack: null }); if (action && action.onExpire) action.onExpire(); } }, d + 300);
+  }
+  heads(title, body) {
+    const id = Date.now();
+    this.setState({ heads: { title, body, id }, headsIn: false });
+    this.later(() => this.setState({ headsIn: true }), 30);
+    this.later(() => { if (this.state.heads && this.state.heads.id === id) this.setState({ headsIn: false }); }, 2600);
+    this.later(() => { if (this.state.heads && this.state.heads.id === id) this.setState({ heads: null }); }, 3000);
+  }
+  openSheet(k, data) { this.setState({ sheet: k, sheetData: data || null, sheetIn: false, sheetDY: 0, qMenu: false, platMenu: false }); this.later(() => this.setState({ sheetIn: true }), 30); }
+  closeSheet(after) { this.setState({ sheetIn: false, sheetDY: 0 }); this.later(() => { this.setState({ sheet: null, odrag: null, sheetData: null }); if (typeof after === 'function') after(); }, 260); }
+  openDialog(k, data) { this.setState({ dialog: k, dialogData: data || null, dialogIn: false, padDraft: this.state.padS }); this.later(() => this.setState({ dialogIn: true }), 30); }
+  closeDialog(after) { this.setState({ dialogIn: false }); this.later(() => { this.setState({ dialog: null }); if (typeof after === 'function') after(); }, 160); }
+  openPush(k, extra) { this.setState(Object.assign({ push: k, pushIn: false, igLoad: 0 }, extra || {})); this.later(() => this.setState({ pushIn: true }), 30); }
+  closePush(after) { this.setState({ pushIn: false, dplaying: false }); this.later(() => { this.setState({ push: null }); if (typeof after === 'function') after(); }, 250); }
+  goTab(key) { const p = this.state.order.indexOf(key); this.setState({ page: p, navHidden: false }); }
+  // links
+  loadUrl(text) {
+    const L = this.L(); const p = parseLink(text);
+    if (!p || !p.plat) { this.setState({ url: text, load: this.state.vid ? this.state.load : 'empty' }); return; }
+    const sm = SAMPLES.find(x => x.plat === p.plat && x.plat) || SAMPLES[0];
+    if (this.state.vid && this.state.vid.key === sm.key && this.state.load !== 'error') { this.setState({ url: text }); return; }
+    try { document.activeElement && document.activeElement.blur && document.activeElement.blur(); } catch (e) {}
+    this.setState({ url: text, load: 'loading', err: null, vid: null, playing: false, platChoice: this.state.platChoice === 'auto' ? 'auto' : p.plat, page: this.state.order.indexOf('clip') });
+    this.later(() => {
+      if (sm.login && !this.state.igSigned) { this.setState({ load: 'error', err: 'login', pendingSample: sm }); return; }
+      const vs = this.vidState(sm); this.setState(Object.assign(vs, { load: 'ready', lastTouch: Date.now() }));
+      this.snack(L.loaded);
+      if (p.t > 0) this.later(() => this.offerStart(p.t), 900);
+    }, 1600);
+  }
+  offerStart(sec) {
+    const L = this.L();
+    this.snack(L.linkStart + clock(sec), { label: L.useAsStart, fn: () => {
+      const before = { a: this.state.start, b: this.state.end };
+      const b = before.b !== 0 && before.b <= sec ? 0 : before.b;
+      this.setRange(sec, b); this.setState({ pos: sec });
+      this.snack(L.startSet + clock(sec), { label: L.undo, fn: () => this.setRange(before.a, before.b) }, 8000);
+    } }, 12000);
+  }
+  nextSample() { const i = this.state.sampleIdx % SAMPLES.length; this.setState({ sampleIdx: i + 1, chipIdx: i + 1, chipUsed: false }); return SAMPLES[i].url; }
+  // job
+  startJob() {
+    const s = this.state, L = this.L(); const v = s.vid; if (!v) return;
+    const len = (s.end > 0 ? s.end : v.dur) - s.start; const audio = s.fmt !== 'mp4';
+    const kb = audio ? 160 : (v.kbps[s.height] || v.kbps[v.heights[0]]);
+    const job = { state: 'run', stage: 'dl', prog: 0, speed: '0', fmt: s.fmt, height: s.height, base: this.fileBase(), plat: v.plat, mb: Math.max(0.2, kb * len / 8 / 1000), len, scene: v.scene, title: v.title, start: s.start, end: s.end, url: s.url };
+    this.setState({ job });
+    this.heads(L.dlNotif + job.base + '.' + job.fmt, '0% · ' + PLAT_LABEL[v.plat]);
+  }
+  fileBase() {
+    const s = this.state; if (!s.vid) return '';
+    if (s.customName !== null) return s.customName.replace(/[^A-Za-z0-9_-]+/g, '_') || 'clip';
+    const len = s.end > s.start ? s.end - s.start : (s.end === 0 && s.start > 0 ? s.vid.dur - s.start : 0);
+    const d = (s.start === 0 && s.end === 0) ? 'full' : len + 's';
+    const r = s.fmt !== 'mp4' ? 'audio' : (s.height ? s.height + 'p' : 'best');
+    return underscore(s.vid.title) + '-' + d + '-' + r;
+  }
+  openDetail(id) { this.openPush('detail', { detailId: id, dpos: 0, dplaying: false }); }
+  // gestures
+  pd(e) { if (this.state.sheet || this.state.dialog || this.state.push || this.state.full) return; if (e.target && e.target.closest && e.target.closest('[data-noswipe]')) return; const r = e.currentTarget.getBoundingClientRect(); this.g = { x: e.clientX, y: e.clientY, t: performance.now(), on: false, k: r.width / 390 || 1 }; }
+  pm(e) {
+    const g = this.g; if (!g) return;
+    const dx = (e.clientX - g.x) / g.k, dy = (e.clientY - g.y) / g.k;
+    if (!g.on) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) { g.on = true; g.x = e.clientX; g.t = performance.now(); this.setState({ dragging: true }); } else if (Math.abs(dy) > 12) this.g = null; return; }
+    let d = (e.clientX - g.x) / g.k; const n = this.state.order.length, p = this.state.page;
+    if ((p === 0 && d > 0) || (p === n - 1 && d < 0)) d = d * 0.3;
+    this.setState({ drag: d });
+  }
+  pu() {
+    const g = this.g; this.g = null; if (!g || !g.on) return;
+    const d = this.state.drag, v = d / Math.max(performance.now() - g.t, 1);
+    let p = this.state.page; const n = this.state.order.length;
+    if (d < -117 || v < -0.4) p = Math.min(n - 1, p + 1); else if (d > 117 || v > 0.4) p = Math.max(0, p - 1);
+    this.block = true; setTimeout(() => { this.block = false; }, 80);
+    this.setState({ dragging: false, drag: 0, page: p, navHidden: false });
+  }
+  scroll(key, e) {
+    const top = e.currentTarget.scrollTop, last = this.lastTop[key] || 0; this.lastTop[key] = top;
+    if (!this.state.autoHide) return;
+    if (top - last > 4 && top > 40 && !this.state.navHidden) this.setState({ navHidden: true });
+    else if (last - top > 4 && this.state.navHidden) this.setState({ navHidden: false });
+  }
+  secAt(e, el) { const r = el.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); return f; }
+  od(key, e) { e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); this.og = { key, y: e.clientY, k: r.height / 48 || 1 }; this.setState({ odrag: { key, dy: 0 } }); }
+  om(e) {
+    if (this.sg) { const dy = Math.max(0, (e.clientY - this.sg.y) / this.sg.k); this.setState({ sheetDY: dy }); return; }
+    const g = this.og; if (!g) return;
+    let dy = (e.clientY - g.y) / g.k; const order = this.state.order.slice(), cur = order[this.state.page]; const i = order.indexOf(g.key);
+    if (dy > 32 && i < order.length - 1) { order[i] = order[i + 1]; order[i + 1] = g.key; g.y += 64 * g.k; dy -= 64; }
+    else if (dy < -32 && i > 0) { order[i] = order[i - 1]; order[i - 1] = g.key; g.y -= 64 * g.k; dy += 64; }
+    this.setState({ order, page: order.indexOf(cur), odrag: { key: g.key, dy } });
+  }
+  ou() { if (this.sg) { const close = this.state.sheetDY > 120; this.sg = null; if (close) this.closeSheet(); else this.setState({ sheetDY: 0 }); return; } if (!this.og) return; this.og = null; this.setState({ odrag: null }); }
+  confirm() {
+    const s = this.state, L = this.L(), d = s.dialog;
+    if (d === 'delete') { const id = s.dialogData; this.closeDialog(() => this.deleteClip(id)); }
+    else if (d === 'notif') { this.closeDialog(() => { this.setState({ notifAsked: true, notifOn: true }); this.startJob(); }); }
+    else if (d === 'signout') { this.closeDialog(() => { this.setState({ igSigned: false }); this.snack(L.igOutDone); }); }
+    else if (d === 'reset') { this.closeDialog(() => { this.setState({ engVer: '2026.11.20', engState: 'idle' }); this.snack(L.resetDone); }); }
+    else if (d === 'cache') { this.closeDialog(() => { this.setState({ cacheMb: 0 }); this.snack(L.cacheCleared); }); }
+    else if (d === 'pad') { const v = s.padDraft; this.closeDialog(() => { this.setState({ padS: v }); this.snack(L.padSaved + v + ' s'); }); }
+  }
+  deleteClip(id) {
+    const L = this.L(); const s = this.state; const idx = s.clips.findIndex(c => c.id === id); if (idx < 0) return;
+    const c = s.clips[idx]; const rest = s.clips.filter(x => x.id !== id);
+    const go = () => this.setState({ clips: rest });
+    if (s.push === 'detail') this.closePush(go); else go();
+    this.snack(L.deleted, { label: L.undo, fn: () => { const cl = this.state.clips.slice(); cl.splice(Math.min(idx, cl.length), 0, c); this.setState({ clips: cl }); } }, 5000);
+  }
+
+  renderVals() {
+    const s = this.state, L = T[s.lang];
+    const dark = s.theme === 'dark' || (s.theme === 'system' && s.sysDark);
+    const mono = s.skin === 'mono';
+    const pal = mono ? MONO : (s.palette === 'wall' ? WALL : VIOLET);
+    const c = Object.assign({}, pal[dark ? 'dark' : 'light'], STATUS[dark ? 'dark' : 'light']);
+    const sh = SHAPE[mono ? 'mono' : 'gdds'];
+    const vars = Object.keys(c).map(k => '--' + k + ':' + c[k]).join(';') + ';' + Object.keys(sh).map(k => '--' + k + ':' + sh[k]).join(';') + ';--scene1:linear-gradient(180deg,#F6B26B 50%,#8E6C8A 51%,#4E3D63 80%,#2F2A36 81%);';
+    const grp = (i, n) => 'border-radius:' + (n === 1 ? sh.gs : i === 0 ? sh.gt : i === n - 1 ? sh.gb : sh.gm) + ';';
+    const tabLabel = { clip: L.tabClip, history: L.tabHistory, settings: L.tabSettings };
+    const tabIcon = { clip: I.clip, history: I.history, settings: I.settings };
+
+    // onboarding
+    const engReady = s.engProg >= 100;
+    const out = {
+      vars, I, L,
+      isOnboarding: s.screen === 'onboarding', isMain: s.screen === 'main',
+      ob0: s.ob === 0, ob1: s.ob === 1,
+      obDots: [0, 1].map(i => ({ style: 'width:' + (i === s.ob ? 24 : 8) + 'px;background:' + (i === s.ob ? 'var(--p)' : 'var(--ov)') + ';' })),
+      cookie: wavy(50, 50, 44, 3.6, 9, 180),
+      obFeats: [[I.share, L.obF1], [I.cut, L.obF2], [I.engine, L.obF3]].map((f, i) => ({ icon: f[0], text: f[1], radius: grp(i, 3) })),
+      engineReady: engReady, enginePrep: !engReady, engineLabel: engReady ? L.engReady : L.engPrep,
+      engineSub: engReady ? 'yt-dlp ' + s.engVer : Math.floor(s.engProg) + '%', engineBar: 'width:' + s.engProg + '%;',
+      obNextLabel: s.ob === 0 ? L.next : L.getStarted,
+      obNext: () => { if (s.ob === 0) this.setState({ ob: 1 }); else this.setState({ screen: 'main', page: this.state.order.indexOf('clip') }); },
+      obBack: () => this.setState({ ob: 0 })
+    };
+
+    // pager + nav
+    const n = s.order.length; const pos = Math.max(0, Math.min(n - 1, s.page - s.drag / 390)); const sel = Math.round(pos);
+    const classic = s.navStyle === 'classic', center = s.navStyle === 'pill_center', wide = s.navStyle === 'pill_label';
+    const cells = []; s.order.forEach((k, i) => { if (center && i === Math.floor(n / 2)) cells.push({ fab: true }); cells.push({ key: k, i }); });
+    const inner = classic ? 390 : 342, cw = inner / cells.length;
+    const cx = i => cw * (cells.findIndex(x => x.key && x.i === i) + 0.5);
+    const f0 = Math.floor(pos), t0 = Math.ceil(pos), fr = pos - f0; const x = 8 + cx(f0) + (cx(t0) - cx(f0)) * fr;
+    const iw = wide ? 84 : 60, ih = wide ? 56 : 32, itop = wide ? 8 : 10;
+    out.ind = 'left:' + (x - iw / 2) + 'px;width:' + iw + 'px;top:' + itop + 'px;height:' + ih + 'px;transition:' + (s.dragging ? 'none' : 'left 560ms cubic-bezier(.34,1.45,.55,1), width .3s, height .3s, top .3s') + ';';
+    out.navCells = cells.map(cl => {
+      if (cl.fab) return { isFab: true, isTab: false, label: L.paste, cell: 'width:' + cw + 'px;', click: () => { this.goTab('clip'); this.loadUrl(this.nextSample()); } };
+      const on = cl.i === sel;
+      return { isFab: false, isTab: true, icon: tabIcon[cl.key], label: tabLabel[cl.key], dot: cl.key === 'history' && !!s.job && s.job.state === 'run', cell: 'width:' + cw + 'px;', sw: on ? 2.5 : 2,
+        iconStyle: 'color:' + (on ? 'var(--onpc)' : 'var(--onv)') + ';', labelStyle: 'color:' + (on ? (wide ? 'var(--onpc)' : 'var(--on)') : 'var(--onv)') + ';font-weight:' + (on ? 700 : 500) + ';',
+        classicInd: on ? 'width:64px;margin-left:-32px;opacity:1;' : 'width:24px;margin-left:-12px;opacity:0;', click: () => this.goTab(cl.key) };
+    });
+    out.navFloating = !classic; out.navClassic = classic;
+    const hidden = s.autoHide && s.navHidden;
+    out.navStyleBox = 'transform:translateY(' + (hidden ? (classic ? 90 : 120) : 0) + 'px);';
+    const navTop = classic ? 80 : 92;
+    out.spacer = 'height:' + (classic ? 100 : 116) + 'px;';
+    out.pageLeft = {}; s.order.forEach((k, i) => { out.pageLeft[k] = i * 390; });
+    out.track = 'transform:translateX(' + (-s.page * 390 + s.drag) + 'px);transition:' + (s.dragging ? 'none' : 'transform 350ms cubic-bezier(.2,.9,.3,1)') + ';';
+    out.pd = e => this.pd(e); out.pm = e => this.pm(e); out.pu = () => this.pu();
+    out.cc = e => { if (this.block) { e.stopPropagation(); e.preventDefault(); } };
+    out.scClip = e => this.scroll('clip', e); out.scHistory = e => this.scroll('history', e); out.scSettings = e => this.scroll('settings', e);
+    out.mainStyle = s.push && s.pushIn ? 'transform:translateX(-30%);opacity:0;' : (s.push ? 'transform:none;opacity:1;' : '');
+
+    // clip tab: url
+    const p = parseLink(s.url);
+    const plat = s.platChoice !== 'auto' ? s.platChoice : (p && p.plat) || null;
+    out.url = s.url; out.urlEmpty = !s.url; out.urlFilled = !!s.url; out.showPasteBtn = !s.url && !(s.screen === 'main' && !s.chipUsed && !!SAMPLES[s.chipIdx % SAMPLES.length].plat);
+    out.urlBox = 'border:' + (s.urlFocused ? '2px solid var(--p)' : (mono ? '2px solid var(--bd)' : '2px solid transparent')) + ';';
+    out.urlBad = !!(p && !p.plat && p.hasPath);
+    out.platIcon = plat ? PLAT_ICON[plat] : I.auto; out.platLabel = plat ? PLAT_LABEL[plat] : L.platAuto;
+    out.onUrl = e => { const v = e.target.value; this.setState({ url: v }); const q = parseLink(v); if (q && q.plat) this.loadUrl(v); };
+    out.urlFocus = () => this.setState({ urlFocused: true }); out.urlBlur = () => this.setState({ urlFocused: false });
+    out.pasteNext = () => this.loadUrl(this.nextSample());
+    out.clearUrl = () => this.setState({ url: '', load: 'empty', vid: null, err: null, playing: false });
+    out.togglePlatMenu = () => this.setState({ platMenu: !s.platMenu }); out.closePlatMenu = () => this.setState({ platMenu: false });
+    out.platMenu = s.platMenu;
+    out.platOpts = [['auto', L.platAuto, I.auto], ['youtube', 'YouTube', I.yt], ['tiktok', 'TikTok', I.tt], ['instagram', 'Instagram', I.ig]].map(o => ({ label: o[1], icon: o[2], on: s.platChoice === o[0], pick: () => this.setState({ platChoice: o[0], platMenu: false }) }));
+    const chipSample = SAMPLES[s.chipIdx % SAMPLES.length];
+    out.showChip = s.screen === 'main' && !s.chipUsed && !s.url && !!chipSample.plat;
+    out.chipText = chipSample.url.replace(/^https?:\/\/(www\.)?/, '');
+    out.useChip = () => { this.setState({ chipUsed: true }); this.loadUrl(this.nextSample()); };
+    out.stEmpty = s.load === 'empty'; out.stLoaded = s.load !== 'empty';
+    out.stLoading = s.load === 'loading'; out.stError = s.load === 'error'; out.stReady = s.load === 'ready' && !!s.vid;
+    out.platChips = [['YouTube', I.yt], ['TikTok', I.tt], ['Instagram', I.ig]].map(q => ({ label: q[0], icon: q[1] }));
+    out.recent = s.clips.slice(0, 3).map((r, i) => ({ name: r.name + '.' + r.fmt, meta: PLAT_LABEL[r.plat] + ' · ' + r.fmt.toUpperCase() + ' · ' + sizeText(r.mb), thumb: thumb(r.scene), radius: grp(i, Math.min(3, s.clips.length)), open: () => this.openDetail(r.id) }));
+    // errors
+    out.errTitle = L.errLoginT; out.errBody = L.errLoginB; out.errActionLabel = L.signIn;
+    out.errAction = () => this.openPush('ig', { igFrom: 'error' });
+    out.copyDetails = () => this.snack(L.copied);
+
+    // player
+    const v = s.vid; const dur = v ? v.dur : 1; const endAt = s.end > 0 ? s.end : dur;
+    out.vid = v ? { title: v.title, icon: PLAT_ICON[v.plat], platLabel: PLAT_LABEL[v.plat], durText: clock(v.dur), maxText: v.heights[0] + 'p max' } : { title: '', icon: '', platLabel: '', durText: '', maxText: '' };
+    out.sc = scene(v ? v.scene : 0, v ? s.pos / dur : 0);
+    const controlsOn = !s.playing || Date.now() - s.lastTouch < 3000;
+    out.ctrlStyle = 'opacity:' + (controlsOn ? 1 : 0) + ';';
+    out.showBigPlay = !s.playing;
+    out.playIcon = s.playing ? I.pause : I.play; out.muteIcon = s.muted ? 'M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6' : 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12';
+    out.timeText = clock(s.pos) + ' / ' + clock(dur);
+    out.showBand = true;
+    out.bandStyle = 'left:' + (s.start / dur * 100) + '%;width:' + ((endAt - s.start) / dur * 100) + '%;';
+    out.playedStyle = 'width:' + (s.pos / dur * 100) + '%;'; out.knobStyle = 'left:' + (s.pos / dur * 100) + '%;';
+    out.togglePlay = e => { if (e && e.stopPropagation) e.stopPropagation(); if (!v) return; let p0 = s.pos; if (!s.playing && p0 >= endAt - 0.1) p0 = s.start; this.setState({ playing: !s.playing, pos: p0, lastTouch: Date.now() }); };
+    out.stopPlay = e => { e.stopPropagation(); this.setState({ playing: false, pos: s.start, lastTouch: Date.now() }); };
+    out.back5 = e => { e.stopPropagation(); this.setState({ pos: Math.max(0, s.pos - 5), lastTouch: Date.now() }); };
+    out.fwd5 = e => { e.stopPropagation(); this.setState({ pos: Math.min(dur, s.pos + 5), lastTouch: Date.now() }); };
+    out.toggleMute = e => { e.stopPropagation(); this.setState({ muted: !s.muted, lastTouch: Date.now() }); };
+    out.openFull = e => { e.stopPropagation(); this.setState({ full: true, lastTouch: Date.now() }); };
+    out.closeFull = () => this.setState({ full: false }); out.isFull = s.full && !!v;
+    out.tapVideo = e => {
+      if (!v || s.load !== 'ready') return;
+      const r = e.currentTarget.getBoundingClientRect(); const fx = (e.clientX - r.left) / r.width; const now = Date.now();
+      if (this.lastTap && now - this.lastTap.t < 320 && Math.abs(this.lastTap.fx - fx) < 0.2) {
+        const left = fx < 0.5; this.lastTap = null;
+        this.setState({ pos: left ? Math.max(0, s.pos - 5) : Math.min(dur, s.pos + 5), dbl: { left, id: now } });
+        this.later(() => { if (this.state.dbl && this.state.dbl.id === now) this.setState({ dbl: null }); }, 600);
+        return;
+      }
+      this.lastTap = { t: now, fx }; this.setState({ lastTouch: now });
+    };
+    out.hasDbl = !!s.dbl; out.dblStyle = s.dbl ? (s.dbl.left ? 'left:0;border-radius:0 50% 50% 0;' : 'right:0;border-radius:50% 0 0 50%;') : ''; out.dblText = s.dbl ? (s.dbl.left ? '− 5 s' : '+ 5 s') : '';
+    out.seekDown = e => { e.stopPropagation(); this.seekEl = e.currentTarget; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.setState({ pos: this.secAt(e, this.seekEl) * dur, lastTouch: Date.now() }); };
+    out.seekMove = e => { if (!this.seekEl) return; this.setState({ pos: this.secAt(e, this.seekEl) * dur, lastTouch: Date.now() }); };
+    out.seekUp = () => { this.seekEl = null; };
+
+    // job
+    const j = s.job; out.hasJob = !!j;
+    const stageName = { dl: L.stDownload, cut: L.stCut, conv: L.stConvert, save: L.stSave };
+    const stageIcon = { dl: I.download, cut: I.cut, conv: I.convert, save: I.save };
+    if (j) {
+      const running = j.state === 'run' || j.state === 'finishing';
+      const remain = j.stage === 'dl' ? Math.max(1, Math.round((100 - j.prog) / (100 / 18) / 4 + 4)) : 0;
+      const detail = j.state === 'done' ? j.base + '.' + j.fmt : (j.stage === 'dl' ? Math.floor(j.prog) + '% · ' + j.speed + ' MB/s · ' + remain + ' s' + L.left : Math.floor(j.prog) + '%');
+      const total = j.fmt === 'mp4' ? 3 : 4; const idx = ['dl', 'cut', 'conv', 'save'].indexOf(j.stage) - (j.fmt === 'mp4' && j.stage === 'save' ? 1 : 0);
+      const overall = j.state === 'done' ? 100 : Math.min(100, (idx + j.prog / 100) / total * 100);
+      out.job = { running, stage: j.state === 'done' ? L.stSaved : stageName[j.stage], detail, icon: j.state === 'done' ? I.check : stageIcon[j.stage], bar: 'width:calc(' + overall + '% - 4px);min-width:6px;', rest: 'width:calc(' + (100 - overall) + '% - 6px);', dash: overall.toFixed(0) + ' 100', name: j.base + '.' + j.fmt };
+      out.job.steps = (j.fmt === 'mp4' ? ['dl', 'cut', 'save'] : ['dl', 'cut', 'conv', 'save']).map((k, i2, arr) => { const cur = arr.indexOf(j.stage); const doneS = j.state === 'done' || i2 < cur; return { label: (doneS ? '✓ ' : '') + stageName[k], style: i2 === cur && j.state !== 'done' ? 'background:var(--s);color:var(--on);font-weight:700;' : (doneS ? 'opacity:.9;' : 'opacity:.55;') }; });
+      out.jobCard = j.state === 'done' ? 'background:var(--gc);color:var(--ongc);' : 'background:var(--pc);color:var(--onpc);';
+    } else { out.job = { running: false, stage: '', detail: '', icon: '', bar: '', rest: '', dash: '0 100', name: '', steps: [] }; out.jobCard = ''; }
+    out.cancelJob = () => { this.setState({ job: null }); this.snack(L.cancelled); };
+    const busy = !!j && j.state !== 'done';
+    out.lockStyle = busy ? 'pointer-events:none;' : '';
+
+    // range
+    out.lenText = (s.start === 0 && s.end === 0) ? L.fullVideo : (s.end === 0 ? L.clipLength + clock(dur - s.start) + L.toEnd : (s.end > s.start ? L.clipLength + clock(s.end - s.start) : '—'));
+    if (!this.state.rdrag) { const span = Math.min(dur, Math.max(60, (endAt - s.start) * 3)); const mid = (s.start + endAt) / 2; let w0 = Math.max(0, Math.min(dur - span, mid - span / 2)); this.win = s.zoom ? [w0, w0 + span] : [0, dur]; }
+    const W = this.win || [0, dur]; const wl = W[1] - W[0] || 1;
+    const pct = x => (Math.max(0, Math.min(1, (x - W[0]) / wl)) * 100) + '%';
+    out.zoom = s.zoom; out.zoomLabel = s.zoom ? L.zoomWhole : L.zoomIn; out.zoomIcon = s.zoom ? 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' : 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5M8 11h6M11 8v6';
+    out.zoomBtn = 'background:var(--sc);color:var(--onsc);border:var(--bw) solid var(--bd);';
+    out.toggleZoom = () => this.setState({ zoom: !s.zoom });
+    out.winA = clock(W[0]); out.winB = clock(W[1]);
+    out.rangeBand = 'left:' + pct(s.start) + ';width:calc(' + pct(endAt) + ' - ' + pct(s.start) + ');';
+    out.rangePos = 'left:' + pct(s.pos) + ';';
+    out.hS = 'left:' + pct(s.start) + ';transform:scale(' + (s.rdrag === 'start' ? 1.15 : 1) + ');'; out.hE = 'left:' + pct(endAt) + ';transform:scale(' + (s.rdrag === 'end' ? 1.15 : 1) + ');';
+    out.hasBubble = !!s.rdrag; out.bubble = s.rdrag ? 'left:' + pct(s.rdrag === 'start' ? s.start : endAt) + ';' : ''; out.bubbleText = s.rdrag ? clock(s.rdrag === 'start' ? s.start : endAt) : '';
+    out.rangeDown = e => {
+      if (!v) return; e.stopPropagation(); this.rEl = e.currentTarget; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {}
+      const W2 = this.win || [0, dur]; const sec = Math.round(W2[0] + this.secAt(e, this.rEl) * (W2[1] - W2[0])); const which = Math.abs(sec - s.start) <= Math.abs(sec - endAt) ? 'start' : 'end';
+      this.setState({ rdrag: which }); this.rMove(e, which);
+    };
+    this.rMove = (e, which) => {
+      const st = this.state; const W3 = this.win || [0, dur]; const sec = Math.round(W3[0] + this.secAt(e, this.rEl) * (W3[1] - W3[0])); const eA = st.end > 0 ? st.end : dur;
+      if (which === 'start') { const a = Math.max(0, Math.min(sec, eA - 1)); this.setRange(a, st.end); this.setState({ pos: a, playing: false }); }
+      else { const b = Math.min(dur, Math.max(sec, st.start + 1)); this.setRange(st.start, b >= dur ? 0 : b); this.setState({ pos: b, playing: false }); }
+    };
+    out.rangeMove = e => { if (!this.rEl || !this.state.rdrag) return; this.rMove(e, this.state.rdrag); };
+    out.rangeUp = () => { this.rEl = null; this.setState({ rdrag: null }); };
+    const endErr = s.end !== 0 && s.end <= s.start;
+    const mk = (which) => {
+      const isS = which === 'start'; const kH = isS ? 'sh' : 'eh', kM = isS ? 'sm' : 'em', kS = isS ? 'ss' : 'es';
+      const setPart = (k) => (e) => { const val = e.target.value.replace(/\D/g, '').slice(-2); const tb = Object.assign({}, this.state.tb, { [k]: val }); const sec = (parseInt(tb[kH]) || 0) * 3600 + (parseInt(tb[kM]) || 0) * 60 + (parseInt(tb[kS]) || 0); this.setState(isS ? { tb, start: sec, pos: sec } : { tb, end: sec }); };
+      const blur = () => { const st = this.state; let a = Math.min(st.start, dur), b = Math.min(st.end, dur); if (b >= dur) b = 0; this.setRange(a, b); };
+      const nudge = (d) => () => { const st = this.state; if (isS) { const a = Math.max(0, Math.min((st.end > 0 ? st.end : dur) - 1, st.start + d)); this.setRange(a, st.end); this.setState({ pos: a }); } else { let b = (st.end > 0 ? st.end : dur) + d; b = Math.max(st.start + 1, Math.min(dur, b)); this.setRange(st.start, b >= dur ? 0 : b); } };
+      return { label: isS ? L.start : L.end, h: s.tb[kH], m: s.tb[kM], s: s.tb[kS], onH: setPart(kH), onM: setPart(kM), onS: setPart(kS), blur,
+        hLabel: (isS ? L.start : L.end) + ' hours', mLabel: (isS ? L.start : L.end) + ' minutes', sLabel: (isS ? L.start : L.end) + ' seconds',
+        minus: nudge(-1), plus: nudge(1), useCur: () => { const st = this.state; const cur = Math.floor(st.pos); if (isS) this.setRange(Math.min(cur, (st.end > 0 ? st.end : dur) - 1), st.end); else this.setRange(st.start, Math.max(cur, st.start + 1) >= dur ? 0 : Math.max(cur, st.start + 1)); },
+        err: !isS && endErr, box: 'border:2px solid ' + (!isS && endErr ? 'var(--e)' : 'var(--ov)') + ';' };
+    };
+    out.timeRows = [mk('start'), mk('end')];
+    out.selAll = e => { try { e.target.select(); } catch (x) {} };
+
+    // output
+    const audio = s.fmt !== 'mp4';
+    out.fname = s.customName !== null ? s.customName : this.fileBase(); out.ext = '.' + s.fmt; out.nameCustom = s.customName !== null;
+    out.onName = e => this.setState({ customName: e.target.value }); out.resetName = () => this.setState({ customName: null });
+    out.fmtChips = ['mp4', 'mp3', 'm4a', 'ogg', 'opus'].map((f, i) => ({ label: f.toUpperCase(), on: s.fmt === f, pick: () => this.setState({ fmt: f, qMenu: false }),
+      style: (s.fmt === f ? 'background:var(--pc);color:var(--onpc);border:1px solid transparent;' : 'background:transparent;color:var(--on);border:1px solid var(--o);') + (i === 1 ? 'margin-left:10px;' : '') }));
+    out.qLocked = audio; out.qLabel = audio ? L.bestAudio : (s.height ? s.height + 'p' : L.best);
+    out.qBtn = audio ? 'opacity:.5;' : '';
+    out.toggleQMenu = () => this.setState({ qMenu: !s.qMenu }); out.closeQMenu = () => this.setState({ qMenu: false }); out.qMenu = s.qMenu && !audio;
+    out.qOpts = v ? [0].concat(v.heights).map(h => ({ label: h ? h + 'p' : L.best, on: s.height === h, pick: () => this.setState({ height: h, qMenu: false }) })) : [];
+    const len = endAt - s.start; const kb = audio ? 160 : v ? (v.kbps[s.height] || v.kbps[v.heights[0]]) : 0; const mb = kb * len / 8 / 1000;
+    out.sizeText = v ? L.approx + sizeText(mb) : '';
+
+    // action bar
+    out.showBar = s.screen === 'main' && s.load === 'ready';
+    
+    out.clipSpacer = 'height:' + (s.load === 'ready' ? (classic ? 176 : 192) : (classic ? 100 : 116)) + 'px;';
+    out.noPreview = !v; out.dlDisabled = !v || endErr || busy; out.dlDisabled0 = !v || endErr;
+    out.dlLabel = busy ? (j.stage === 'dl' ? L.stDownload + ' ' + Math.floor(j.prog) + '%' : (j.stage === 'cut' ? L.stCut : j.stage === 'conv' ? L.stConvert : L.stSave) + '…') : L.download;
+    const onClip = s.order[Math.round(pos)] === 'clip';
+    out.fabStyle = 'bottom:' + (hidden ? 24 : navTop + 28) + 'px;' + (busy ? 'background:var(--pc);color:var(--onpc);' : (out.dlDisabled0 ? 'background:var(--shh);color:var(--onv);box-shadow:none;' : 'background:var(--p);color:var(--onp);')) + (onClip ? '' : 'opacity:0;pointer-events:none;');
+    out.fabIdle = !busy; out.fabBusy = busy;
+    out.fadeStyle = 'opacity:' + (s.screen === 'main' ? 1 : 0) + ';';
+    out.dlStyle = out.dlDisabled ? 'background:var(--shh);color:var(--onv);' : 'background:var(--p);color:var(--onp);';
+    out.previewRange = () => this.setState({ pos: s.start, playing: true, lastTouch: Date.now() });
+    out.download = () => { if (this.longPressed) { this.longPressed = false; return; } if (!s.notifAsked) { this.openDialog('notif'); return; } this.startJob(); };
+    out.dlDown = () => { clearTimeout(this.lp); this.lp = setTimeout(() => { this.longPressed = true; this.openSheet('output'); }, 550); };
+    out.dlUp = () => clearTimeout(this.lp);
+
+    // history
+    const fil = s.filter; const isA = c0 => c0.fmt !== 'mp4';
+    const list = s.clips.filter(c0 => fil === 'all' || (fil === 'audio' ? isA(c0) : !isA(c0)));
+    const totalMb = s.clips.reduce((a, b) => a + b.mb, 0);
+    out.histSub = s.clips.length + L.clips + ' · ' + sizeText(totalMb);
+    out.filterChips = [['all', L.all, s.clips.length], ['video', L.video, s.clips.filter(c0 => !isA(c0)).length], ['audio', L.audio, s.clips.filter(isA).length]].map(q => ({ label: q[1], count: q[2], on: fil === q[0], pick: () => this.setState({ filter: q[0] }),
+      style: fil === q[0] ? 'background:var(--pc);color:var(--onpc);border:1px solid transparent;' : 'background:transparent;color:var(--on);border:1px solid var(--o);' }));
+    out.hasProgress = !!j && j.state !== 'done';
+    const groupsDef = [[L.today, list.filter(c0 => c0.day === 0)], [L.yesterday, list.filter(c0 => c0.day === 1)], [L.earlier, list.filter(c0 => c0.day > 1)]];
+    let rowN = 0;
+    out.groups = groupsDef.filter(g => g[1].length).map(g => ({ label: g[0], rows: g[1].map((r, i) => {
+      const k = rowN++;
+      return { name: r.name + '.' + r.fmt, dur: clock(r.dur), audio: r.fmt !== 'mp4', thumb: thumb(r.scene), time: r.day === 0 ? L.today + ' ' + r.time : (r.day === 1 ? L.yesterday + ' ' + r.time : r.time),
+        meta: PLAT_LABEL[r.plat] + ' · ' + r.fmt.toUpperCase() + (r.h ? ' ' + r.h + 'p' : '') + ' · ' + sizeText(r.mb),
+        style: grp(i, g[1].length) + 'animation: row .3s cubic-bezier(.05,.7,.1,1) ' + (k * 40) + 'ms both;' + (r.isNew ? 'box-shadow: inset 0 0 0 2px var(--p);' : ''),
+        open: () => this.openDetail(r.id), more: () => this.openSheet('row', r.id) };
+    }) }));
+    out.histEmpty = list.length === 0;
+
+    // settings
+    const sw = on => ({ on, track: on ? 'background:var(--p);border-color:var(--p);' : 'background:var(--shh);border-color:var(--o);', thumb: on ? 'left:20px;top:2px;width:24px;height:24px;background:var(--onp);' : 'left:6px;top:6px;width:16px;height:16px;background:var(--o);' });
+    const row = (o) => Object.assign({ isRow: true, isSeg: false, isSwitch: false, chev: true, badge: false, disabled: false, role: 'button', on: false, dim: '', labelStyle: '', sub: '' }, o);
+    const seg = (label, icon, opts, cur, pick) => ({ isRow: false, isSeg: true, label, icon, opts: opts.map((o, i) => { const on = cur === o[0]; const r = on ? 'var(--rB)' : (i === 0 ? '20px 6px 6px 20px' : i === opts.length - 1 ? '6px 20px 20px 6px' : '6px'); return { label: o[1], on, pick: () => pick(o[0]), style: (on ? 'background:var(--p);color:var(--onp);' : 'background:var(--sh);color:var(--on);') + 'border-radius:' + (mono ? '6px' : r) + ';' }; }) });
+    const navNames = { classic: L.navClassic, pill: L.navPill, pill_label: L.navPillLabel, pill_center: L.navPillCenter };
+    const g1 = [
+      row({ icon: I.quality, label: L.defQuality, sub: s.defH ? s.defH + 'p' : L.best, click: () => this.openSheet('quality') }),
+      row({ icon: I.format, label: L.defFormat, sub: s.defFmt.toUpperCase(), click: () => this.openSheet('format') }),
+      row({ icon: I.pad, label: L.padding, sub: s.padS + ' s', click: () => this.openDialog('pad') }),
+      row({ icon: I.folder, label: L.saveTo, sub: s.saveDir === 'movies' ? L.moviesDir : L.downloadDir, click: () => this.openSheet('savedir') })
+    ];
+    const g2 = [row({ icon: I.ig, label: L.instagram, sub: s.igSigned ? L.igIn : L.igOut, click: () => s.igSigned ? this.openDialog('signout') : this.openPush('ig', { igFrom: 'settings' }) })];
+    const g3 = [row({ icon: I.engine, label: L.engineRow + s.engVer, sub: s.engVer === '2026.12.08' ? L.upToDate : L.updAvail, badge: s.engVer !== '2026.12.08', click: () => this.openPush('engine') })];
+    const g4 = [
+      seg(L.style, I.style, [['gdds', L.violet], ['mono', L.mono]], s.skin, k => this.setState({ skin: k })),
+      seg(L.theme, I.theme, [['system', L.system], ['light', L.light], ['dark', L.dark]], s.theme, k => this.setState({ theme: k })),
+      row({ icon: I.colors, label: L.colors, sub: mono ? L.colorsMono : (s.palette === 'wall' ? L.wallpaper : L.violet), disabled: mono, dim: mono ? 'opacity:.5;' : '', click: () => this.openSheet('palette') }),
+      row({ icon: I.nav, label: L.navStyle, sub: navNames[s.navStyle], click: () => this.openSheet('nav') }),
+      row({ icon: I.order, label: L.tabOrder, sub: s.order.map(k => tabLabel[k]).join(', '), click: () => this.openSheet('order') }),
+      row(Object.assign({ icon: I.hide, label: L.autoHide, sub: L.autoHideSub, isSwitch: true, chev: false, role: 'switch', click: () => this.setState({ autoHide: !s.autoHide, navHidden: false }) }, sw(s.autoHide))),
+      row({ icon: I.lang, label: L.language, sub: s.lang === 'en' ? 'English' : 'Bahasa Indonesia', click: () => this.openSheet('lang') })
+    ];
+    const g5 = [row({ icon: I.broom, label: L.clearCache, sub: s.cacheMb + ' MB', click: () => this.openDialog('cache') })];
+    const g6 = [
+      row({ icon: I.info, label: L.version, sub: '0.1.0 (build 1)', chev: false, click: () => {} }),
+      row({ icon: I.license, label: L.licenses, sub: 'yt-dlp, QuickJS-ng, FFmpeg, Media3, Chaquopy', click: () => this.openSheet('licenses') }),
+      row({ icon: I.code, label: L.sourceCode, sub: L.sourceSub, click: () => this.snack(L.opened) })
+    ];
+    const fixR = g => g.map((r, i) => Object.assign(r, { radius: grp(i, g.length) }));
+    out.setGroups = [[L.secClips, g1], [L.secAccounts, g2], [L.secEngine, g3], [L.secAppearance, g4], [L.secStorage, g5], [L.secAbout, g6]].map(q => ({ title: q[0], rows: fixR(q[1]) }));
+
+    // push pages
+    out.hasPush = !!s.push; out.pushDetail = s.push === 'detail'; out.pushEngine = s.push === 'engine'; out.pushIg = s.push === 'ig';
+    out.pushStyle = s.pushIn ? 'transform:none;opacity:1;' : 'transform:translateX(30%);opacity:0;';
+    out.pushTitle = s.push === 'detail' ? L.clip : s.push === 'engine' ? L.engineT : L.igTitle;
+    out.pushBackIcon = s.push === 'ig' ? I.close : I.arrowBack;
+    out.closePush = () => this.closePush();
+    out.pushIgLoad = s.push === 'ig' && s.igLoad < 100; out.igBar = 'width:' + s.igLoad + '%;';
+    const dc = s.clips.find(x => x.id === s.detailId) || s.clips[0] || SEED[0];
+    const dAudio = dc.fmt !== 'mp4';
+    out.det = { file: dc.name + '.' + dc.fmt, isVideo: !dAudio, isAudio: dAudio };
+    out.dsc = scene(dc.scene, s.dpos / Math.max(1, dc.dur));
+    out.bars = Array.from({ length: 24 }, (_, i) => ({ style: 'height:' + (14 + Math.abs(Math.sin(i * 1.7 + (s.dplaying ? s.dpos * 3 : 0))) * 60) + 'px;opacity:' + (i / 24 <= s.dpos / dc.dur ? 1 : 0.4) + ';' }));
+    out.dPlayed = 'width:' + (s.dpos / Math.max(1, dc.dur) * 100) + '%;'; out.dPlayIcon = s.dplaying ? I.pause : I.play; out.dTime = clock(s.dpos) + ' / ' + clock(dc.dur);
+    out.toggleDetailPlay = e => { e.stopPropagation(); this.setState({ dplaying: !s.dplaying, dpos: s.dpos >= dc.dur ? 0 : s.dpos }); };
+    out.tapDetailVideo = () => this.setState({ dplaying: !s.dplaying, dpos: s.dpos >= dc.dur ? 0 : s.dpos });
+    const rangeTxt = dc.start === 0 && dc.end === 0 ? L.fullVideo : clock(dc.start) + ' – ' + (dc.end ? clock(dc.end) : L.toEnd.trim());
+    const dRows = [[L.source, dc.title + ' · ' + PLAT_LABEL[dc.plat]], [L.rangeK, rangeTxt], [L.formatK, dc.fmt.toUpperCase() + (dc.h ? ' · ' + dc.h + 'p · H.264' : dc.fmt === 'mp3' ? ' · 320 kbps' : dc.fmt === 'm4a' ? ' · AAC' : dc.fmt === 'opus' ? ' · 160 kbps' : '')], [L.size, sizeText(dc.mb)], [L.savedTo, dAudio ? 'Music/Moka' : (s.saveDir === 'movies' ? 'Movies/Moka' : 'Download/Moka')], [L.savedAt, dc.day === 0 ? L.today + ' ' + dc.time : dc.day === 1 ? L.yesterday + ' ' + dc.time : dc.time]];
+    out.detRows = dRows.map((d, i) => ({ k: d[0], v: d[1], radius: grp(i, dRows.length) }));
+    out.shareDetail = () => this.openSheet('share', dc.id); out.openWithDetail = () => this.openSheet('openwith', dc.id);
+    out.askDeleteDetail = () => this.openDialog('delete', dc.id);
+    out.cutAgain = () => { const cid = dc; this.closePush(() => { this.goTab('clip'); const sm = SAMPLES.find(x => x.plat === cid.plat) || SAMPLES[0]; this.setState({ url: cid.url }); this.setState({ load: 'loading', vid: null }); this.later(() => { if (sm.login && !this.state.igSigned) { this.setState({ load: 'error', err: 'login' }); return; } const vs = this.vidState(sm); vs.start = Math.min(cid.start, sm.dur - 1); vs.end = cid.end > sm.dur ? 0 : cid.end; vs.pos = vs.start; vs.tb = this.tbOf(vs.start, vs.end); vs.fmt = cid.fmt; this.setState(Object.assign(vs, { load: 'ready', fmt: cid.fmt, lastTouch: Date.now() })); this.snack(L.loaded); }, 1200); }); };
+    // engine
+    const avail = s.engVer !== '2026.12.08';
+    out.engBusy = s.engState === 'checking' || s.engState === 'updating';
+    out.engTitle = s.engState === 'checking' ? L.engTitleChecking : s.engState === 'updating' ? L.engTitleUpd : s.engState === 'avail' ? L.engTitleAvail : L.engTitleOk.replace('yt-dlp', 'yt-dlp ' + s.engVer);
+    out.engBody = s.engState === 'avail' ? L.engBodyAvail : L.engBodyOk;
+    out.engBtn = s.engState === 'avail' ? L.update : L.check;
+    out.engBtnStyle = 'background:var(--p);color:var(--onp);' + (out.engBusy ? 'opacity:.5;' : '');
+    out.engBar = 'width:' + s.engUpd + '%;';
+    out.engAction = () => { if (s.engState === 'avail') this.setState({ engState: 'updating', engUpd: 0 }); else if (avail) this.setState({ engState: 'checking', engUpd: 0 }); else { this.setState({ engState: 'checking', engUpd: 0 }); this.later(() => this.setState({ engState: 'idle', engUpd: 0 }), 1500); } };
+    const eRows = [['yt-dlp', s.engVer], [L.ejsRow, '0.4.1'], [L.qjsRow, '0.17.0'], [L.ffRow, '8.0 (audio)'], [L.pyRow, '3.13.9'], [L.srcRow, s.engVer === '2026.12.08' ? L.updatedSrc : L.bundled]];
+    out.engRows = eRows.map((d, i) => ({ k: d[0], v: d[1], radius: grp(i, eRows.length) }));
+    out.testText = s.testText;
+    out.testEngine = () => { this.setState({ testText: L.testing }); this.later(() => this.setState({ testText: 'OK · 1.8 s' }), 1800); };
+    out.askReset = () => this.openDialog('reset');
+    out.igSignIn = () => { const from = s.igFrom; this.setState({ igSigned: true }); this.closePush(() => { this.snack(L.igSignedIn); if (from === 'error') this.loadUrl(this.state.url || SAMPLES[2].url); }); };
+
+    // snack, heads
+    out.hasSnack = !!s.snack;
+    const snackBottom = s.sheet ? 24 : (s.screen === 'main' && !s.push ? (s.load === 'ready' && this.state.page === s.order.indexOf('clip') ? (hidden ? 92 : navTop + 104) : (hidden ? 20 : navTop + 28)) : 24);
+    out.snackStyle = 'bottom:' + snackBottom + 'px;transform:translateY(' + (s.snackIn ? 0 : 16) + 'px);opacity:' + (s.snackIn ? 1 : 0) + ';';
+    out.snackText = s.snack ? s.snack.text : '';
+    out.snackHasAction = !!(s.snack && s.snack.action); out.snackActLabel = s.snack && s.snack.action ? s.snack.action.label : '';
+    out.snackAct = () => { const a = s.snack && s.snack.action; this.setState({ snackIn: false }); this.later(() => this.setState({ snack: null }), 200); if (a && a.fn) a.fn(); };
+    out.hasHeads = !!s.heads; out.heads = s.heads || { title: '', body: '' };
+    out.headsStyle = 'transform:translateY(' + (s.headsIn ? 0 : -120) + 'px);opacity:' + (s.headsIn ? 1 : 0) + ';';
+
+    // sheets
+    const sk = s.sheet; out.hasSheet = !!sk;
+    out.scrim = 'opacity:' + (s.sheetIn ? 1 : 0) + ';';
+    out.sheetStyle = 'transform:translateY(' + (s.sheetIn ? s.sheetDY + 'px' : '105%') + ');' + (s.sheetDY ? 'transition:none;' : '');
+    out.closeSheet = () => this.closeSheet(); out.om = e => this.om(e); out.ou = () => this.ou();
+    out.sheetDragDown = e => { const r = e.currentTarget.getBoundingClientRect(); this.sg = { y: e.clientY, k: r.width / 390 || 1 }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} };
+    const rc = sk === 'row' || sk === 'share' || sk === 'openwith' ? (s.clips.find(x => x.id === s.sheetData) || dc) : null;
+    out.sheetHead = !!rc; out.sh = rc ? { thumb: thumb(rc.scene), name: rc.name + '.' + rc.fmt, meta: PLAT_LABEL[rc.plat] + ' · ' + rc.fmt.toUpperCase() + ' · ' + sizeText(rc.mb) } : { thumb: '', name: '', meta: '' };
+    const titles = { quality: L.defQuality, format: L.defFormat, savedir: L.saveTo, palette: L.colors, nav: L.navStyle, order: L.tabOrder, lang: L.language, output: L.output, share: L.shareVia, openwith: L.openWithT, licenses: L.licensesT };
+    out.sheetTitle = titles[sk] || ''; out.sheetTitleOn = !!titles[sk];
+    out.sheetBody = sk === 'order' ? L.tabOrderBody : ''; out.sheetBodyOn = sk === 'order';
+    out.sheetOrder = sk === 'order'; out.sheetShare = sk === 'share';
+    out.sheetList = !!sk && sk !== 'order' && sk !== 'share';
+    out.sheetDone = ['quality', 'format', 'savedir', 'palette', 'nav', 'order', 'lang', 'output', 'licenses'].indexOf(sk) >= 0;
+    const opt = (o) => Object.assign({ hasIcon: false, icon: '', iconStyle: 'color:var(--onv);', hasPrev: false, hasSw: false, hasDesc: !!o.desc, desc: '', on: false, labelStyle: '', bar: '', dot: '', c1: '', c2: '', c3: '' }, o, { style: o.on ? 'background:var(--sh);' : '' });
+    let opts = [];
+    if (sk === 'quality') opts = [[1080, '1080p'], [720, '720p'], [480, '480p'], [360, '360p'], [0, L.best]].map(q => opt({ label: q[1], on: s.defH === q[0], pick: () => this.setState({ defH: q[0] }) }));
+    if (sk === 'format' || sk === 'output') {
+      const cur = sk === 'format' ? s.defFmt : s.fmt; const set = k => sk === 'format' ? this.setState({ defFmt: k }) : this.setState({ fmt: k });
+      opts = [['mp4', 'MP4', 'Video · H.264 + AAC'], ['mp3', 'MP3', 'Audio · plays everywhere'], ['m4a', 'M4A', 'Audio · no re-encode'], ['ogg', 'OGG', 'Audio · Vorbis'], ['opus', 'OPUS', 'Audio · smallest']].map(q => opt({ hasIcon: true, icon: q[0] === 'mp4' ? I.photo : I.music, label: q[1], desc: q[2], on: cur === q[0], pick: () => set(q[0]) }));
+    }
+    if (sk === 'savedir') opts = [['movies', L.moviesDir, L.moviesDesc], ['download', L.downloadDir, L.downloadDesc]].map(q => opt({ hasIcon: true, icon: I.folder, label: q[1], desc: q[2], on: s.saveDir === q[0], pick: () => this.setState({ saveDir: q[0] }) }));
+    if (sk === 'palette') opts = [['violet', L.violet, L.violetDesc, VIOLET], ['wall', L.wallpaper, L.wallDesc, WALL]].map(q => { const pc = q[3][dark ? 'dark' : 'light']; return opt({ hasSw: true, label: q[1], desc: q[2], on: s.palette === q[0], c1: 'background:' + pc.p + ';', c2: 'background:' + pc.pc + ';', c3: 'background:' + pc.sc + ';', pick: () => this.setState({ palette: q[0] }) }); });
+    if (sk === 'nav') opts = [['classic', L.navClassic, L.navClassicDesc, 'left:0;right:0;bottom:0;height:10px;', 'left:7px;bottom:2px;width:14px;height:6px;'], ['pill', L.navPill, L.navPillDesc, 'left:5px;right:5px;bottom:4px;height:10px;border-radius:5px;', 'left:10px;bottom:6px;width:10px;height:6px;'], ['pill_label', L.navPillLabel, L.navPillLabelDesc, 'left:5px;right:5px;bottom:4px;height:12px;border-radius:6px;', 'left:8px;bottom:5px;width:14px;height:10px;'], ['pill_center', L.navPillCenter, L.navPillCenterDesc, 'left:5px;right:5px;bottom:4px;height:12px;border-radius:6px;', 'left:23px;bottom:3px;width:10px;height:16px;border-radius:4px;background:var(--p);']].map(q => opt({ hasPrev: true, label: q[1], desc: q[2], bar: q[3], dot: q[4], on: s.navStyle === q[0], pick: () => this.setState({ navStyle: q[0], navHidden: false }) }));
+    if (sk === 'lang') opts = [['en', 'English'], ['id', 'Bahasa Indonesia']].map(q => opt({ label: q[1], on: s.lang === q[0], pick: () => this.setState({ lang: q[0] }) }));
+    if (sk === 'licenses') opts = [['yt-dlp', 'Unlicense'], ['yt-dlp-ejs', 'Unlicense'], ['QuickJS-ng', 'MIT'], ['FFmpeg (audio build)', 'LGPL 2.1'], ['Chaquopy', 'MIT'], ['AndroidX Media3', 'Apache 2.0'], ['Figtree', 'OFL 1.1']].map(q => opt({ label: q[0], desc: q[1], pick: () => {} }));
+    if (sk === 'row') opts = [[I.share, L.share, () => this.closeSheet(() => this.openSheet('share', rc.id))], [I.openWith, L.openWith, () => this.closeSheet(() => this.openSheet('openwith', rc.id))], [I.clip, L.cutAgain, () => this.closeSheet(() => { this.openDetail(rc.id); })], [I.trash, L.delete, () => this.closeSheet(() => this.openDialog('delete', rc.id))]].map((q, i) => opt({ hasIcon: true, icon: q[0], label: q[1], pick: q[2], iconStyle: i === 3 ? 'color:var(--e);' : 'color:var(--onv);', labelStyle: i === 3 ? 'color:var(--e);' : '' }));
+    if (sk === 'openwith') { const au = rc && rc.fmt !== 'mp4'; opts = (au ? [[I.music, L.owMusic], [I.drive, L.owFiles]] : [[I.photo, L.owGallery], [I.play, L.owPlayer], [I.drive, L.owFiles]]).map(q => opt({ hasIcon: true, icon: q[0], label: q[1], pick: () => this.closeSheet(() => this.snack(L.openWith + ': ' + q[1])) })); }
+    out.sheetOpts = opts;
+    out.shareApps = [[I.near, L.shareQuick, '#1A73E8'], [I.msg, L.shareMsg, '#0B8043'], [I.send, 'Telegram', '#229ED9'], [I.drive, L.shareDrive, '#F9AB00'], [I.copy, L.shareCopy, '#5F6368'], [I.msg, L.shareMail, '#D93025'], [I.folder, L.shareSaveFiles, '#7B1FA2'], [I.share, L.shareMore, '#5F6368']].map(q => ({ icon: q[0], label: q[1], style: 'background:' + q[2] + '1F;color:' + q[2] + ';', pick: () => this.closeSheet(() => this.snack(L.sharedTo + q[1])) }));
+    out.orderRows = s.order.map((k, i) => { const dr = s.odrag && s.odrag.key === k; return { icon: tabIcon[k], label: tabLabel[k], first: i === 0, style: dr ? 'transform:translateY(' + s.odrag.dy + 'px) scale(1.02);z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.2);background:var(--sh);' : 'transition:transform .2s;', down: e => this.od(k, e) }; });
+
+    // dialogs
+    const dk = s.dialog; out.hasDialog = !!dk;
+    out.dScrim = 'opacity:' + (s.dialogIn ? 1 : 0) + ';';
+    out.dialogStyle = 'opacity:' + (s.dialogIn ? 1 : 0) + ';transform:translateY(-50%) scale(' + (s.dialogIn ? 1 : 0.85) + ');';
+    const dT = { delete: [L.deleteTitle, L.deleteBody, L.delete, true], notif: [L.notifTitle, L.notifBody, L.allow, false], signout: [L.signOutTitle, L.signOutBody, L.signOut, true], reset: [L.resetTitle, L.resetBody, L.reset, true], cache: [L.clearCache + '?', L.clearCacheBody, L.clearBtn, false], pad: [L.padTitle, '', L.save, false] }[dk] || ['', '', '', false];
+    out.dialogTitle = dT[0]; out.dialogBody = dT[1]; out.dialogBodyOn = !!dT[1] && dk !== 'pad'; out.confirmLabel = dT[2];
+    out.confirmStyle = dT[3] ? 'background:var(--e);color:var(--s);' : 'background:var(--p);color:var(--onp);';
+    out.dialogIconOn = dk === 'notif' || dk === 'delete'; out.dialogIcon = dk === 'notif' ? I.bell : I.trash;
+    out.dialogTitleStyle = out.dialogIconOn ? 'text-align:center;' : '';
+    out.dialogStacked = dk === 'notif'; out.dialogInline = !!dk && dk !== 'notif'; out.dialogPad = dk === 'pad';
+    out.dismissDialog = () => this.closeDialog();
+    out.denyDialog = () => this.closeDialog(() => { this.setState({ notifAsked: true }); this.startJob(); });
+    out.confirmDialog = () => this.confirm();
+    out.padText = s.padDraft + ' s'; out.padFill = 'width:' + ((s.padDraft - 1) / 9 * 100) + '%;'; out.padKnob = 'left:' + ((s.padDraft - 1) / 9 * 100) + '%;';
+    out.padDown = e => { this.pEl = e.currentTarget; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.setState({ padDraft: Math.round(1 + this.secAt(e, this.pEl) * 9) }); };
+    out.padMove = e => { if (!this.pEl) return; this.setState({ padDraft: Math.round(1 + this.secAt(e, this.pEl) * 9) }); };
+    out.padUp = () => { this.pEl = null; };
+    return out;
+  }
+}
+</script>
+</body>
+</html>
