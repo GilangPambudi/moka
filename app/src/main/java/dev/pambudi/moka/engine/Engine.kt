@@ -100,7 +100,7 @@ object Engine {
      * Same call as Klip-Klop's /api/info: title, duration, the list of heights, and for YouTube a
      * direct MP4 stream with audio for the preview.
      */
-    suspend fun probe(context: Context, url: String, platform: Platform): ProbeResult = withContext(Dispatchers.IO) {
+    suspend fun probe(context: Context, url: String, platform: Platform?): ProbeResult = withContext(Dispatchers.IO) {
         prepare(context)
         if (_state.value.status != EngineStatus.READY) throw EngineException("E_ENGINE", _state.value.error)
         val req = base(url).apply {
