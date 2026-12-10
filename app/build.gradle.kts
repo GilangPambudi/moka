@@ -8,7 +8,7 @@ val keystorePath: String? = System.getenv("MOKA_KEYSTORE")
 val hasReleaseKey = !keystorePath.isNullOrBlank() && file(keystorePath).exists()
 
 val appVersionName = System.getenv("MOKA_VERSION")?.removePrefix("v")?.takeIf { it.isNotBlank() } ?: "0.1.0"
-val appVersionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val appVersionCode = 1000 + (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toInt()
 
 android {
     namespace = "dev.pambudi.moka"
