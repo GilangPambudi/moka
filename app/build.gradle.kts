@@ -89,5 +89,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.youtubedl.library)
     implementation(libs.youtubedl.ffmpeg)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.ui)
+    implementation(libs.androidx.work)
     testImplementation(libs.junit)
 }

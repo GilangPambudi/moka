@@ -14,9 +14,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.intOrNull
-import kotlinx.serialization.json.jsonPrimitive
 
 enum class EngineStatus { IDLE, PREPARING, READY, FAILED }
 
@@ -29,13 +26,29 @@ data class EngineState(
     val error: String = "",
 )
 
+/** One stream yt-dlp can fetch; enough to list qualities and estimate a file size. */
+@kotlinx.serialization.Serializable
+data class FormatInfo(
+    val height: Int? = null,
+    /** Total bitrate in kbit/s. */
+    val tbr: Double? = null,
+    val vcodec: String? = null,
+    val acodec: String? = null,
+    val ext: String? = null,
+) {
+    val hasVideo: Boolean get() = !vcodec.isNullOrBlank() && vcodec != "none"
+    val hasAudio: Boolean get() = !acodec.isNullOrBlank() && acodec != "none"
+}
+
 data class ProbeResult(
     val title: String,
     val durationSec: Int,
     /** Highest first, no duplicates. */
     val heights: List<Int>,
-    /** A direct progressive stream for the preview player, when the site offers one. */
-    val previewUrl: String,
+    val formats: List<FormatInfo>,
+    val thumbnail: String,
+    /** What the preview player opens: a direct https stream (YouTube) or a local file path. */
+    val preview: String,
 )
 
 class EngineException(val code: String, message: String) : Exception(message)
@@ -96,45 +109,79 @@ object Engine {
         }
     }
 
+    /** Instagram cookies saved by the sign-in screen, in Netscape format. */
+    fun cookieFile(context: Context) = java.io.File(context.noBackupFilesDir, "ig_cookies.txt")
+
+    internal fun addCookies(context: Context, req: YoutubeDLRequest, platform: Platform?) {
+        val file = cookieFile(context)
+        if (platform == Platform.INSTAGRAM && file.exists()) req.addOption("--cookies", file.absolutePath)
+    }
+
+    private val FORMATS_TEMPLATE = "%(formats.:.{height,tbr,vcodec,acodec,ext})j"
+
     /**
-     * Same call as Klip-Klop's /api/info: title, duration, the list of heights, and for YouTube a
-     * direct MP4 stream with audio for the preview.
+     * Klip-Klop's /api/info for YouTube (a direct MP4 stream for the preview), and its
+     * probeWithPreview for the other sites (a small MP4 downloaded to the cache).
      */
     suspend fun probe(context: Context, url: String, platform: Platform?): ProbeResult = withContext(Dispatchers.IO) {
         prepare(context)
         if (_state.value.status != EngineStatus.READY) throw EngineException("E_ENGINE", _state.value.error)
+        val previewDir = java.io.File(context.cacheDir, "preview").apply { mkdirs() }
+        sweep(previewDir, 30 * 60 * 1000L)
+        val token = java.util.UUID.randomUUID().toString().replace("-", "")
+        val youtube = platform == Platform.YOUTUBE
         val req = base(url).apply {
-            if (platform == Platform.YOUTUBE) {
+            addCookies(context, this, platform)
+            if (youtube) {
                 addOption("--extractor-args", "youtube:player_client=default,web_embedded")
                 addOption("-g")
                 addOption("-f", "best[ext=mp4][vcodec!=none][acodec!=none][protocol=https]/best")
             } else {
-                addOption("--simulate")
+                addOption("--no-simulate")
+                addOption("-f", "best[ext=mp4][vcodec!=none][acodec!=none]/best[ext=mp4]/best")
+                addOption("-S", "vcodec:h264")
+                addOption("--max-filesize", "200M")
+                addOption("--remux-video", "mp4")
+                addOption("-o", java.io.File(previewDir, "$token.%(ext)s").absolutePath)
             }
             addOption("--print", "%(title)s")
             addOption("--print", "%(duration)s")
-            addOption("--print", "%(formats.:.height)j")
+            addOption("--print", FORMATS_TEMPLATE)
+            addOption("--print", "%(thumbnail)s")
         }
         val out = try {
             YoutubeDL.getInstance().execute(req, null, null).out
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
         } catch (e: Throwable) {
-            throw classify(e.message ?: "")
+            previewDir.listFiles()?.filter { it.name.startsWith(token) }?.forEach { it.delete() }
+            val err = classify(e.message ?: "")
+            if (url.contains("/photo/")) throw EngineException("E_PHOTO", err.message.orEmpty())
+            throw err
         }
         val lines = out.split('\n', '\r').map { it.trim() }.filter { it.isNotEmpty() }
         val title = lines.getOrNull(0).orEmpty()
         val duration = lines.getOrNull(1)?.toDoubleOrNull()?.toInt() ?: 0
-        val heights = runCatching {
-            (json.parseToJsonElement(lines.getOrNull(2) ?: "[]") as JsonArray)
-                .mapNotNull { it.jsonPrimitive.intOrNull }
-                .filter { it > 0 }
-                .distinct()
-                .sortedDescending()
-        }.getOrDefault(emptyList())
-        val preview = lines.drop(3).firstOrNull {
-            it.startsWith("http") && !it.contains("manifest.googlevideo")
-        }.orEmpty()
+        val formats = parseFormats(lines.getOrNull(2))
+        val thumbnail = lines.getOrNull(3)?.takeIf { it.startsWith("http") }.orEmpty()
+        val preview = if (youtube) {
+            lines.drop(4).firstOrNull { it.startsWith("http") && !it.contains("manifest.googlevideo") }.orEmpty()
+        } else {
+            previewDir.listFiles()?.firstOrNull { it.name.startsWith(token) && it.extension == "mp4" }?.absolutePath.orEmpty()
+        }
         if (title.isBlank()) throw EngineException("E_NOT_FOUND", out.take(300))
-        ProbeResult(title, duration, heights, preview)
+        val heights = formats.filter { it.hasVideo }.mapNotNull { it.height }.filter { it > 0 }.distinct().sortedDescending()
+        ProbeResult(title, duration, heights, formats, thumbnail, preview)
+    }
+
+    fun parseFormats(text: String?): List<FormatInfo> = runCatching {
+        json.decodeFromString(kotlinx.serialization.builtins.ListSerializer(FormatInfo.serializer()), text ?: "[]")
+    }.getOrDefault(emptyList())
+
+    /** Delete files older than [maxAgeMs] in [dir]. */
+    fun sweep(dir: java.io.File, maxAgeMs: Long) {
+        val cutoff = System.currentTimeMillis() - maxAgeMs
+        dir.listFiles()?.forEach { if (it.lastModified() < cutoff) it.deleteRecursively() }
     }
 
     /** A quick end-to-end check used by Settings → Engine. Returns elapsed milliseconds. */

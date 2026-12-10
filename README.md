@@ -13,19 +13,16 @@
 
 ---
 
-Moka is the native Android version of [Klip-Klop](https://klip.pambudi.dev). Paste or share a link, pick the start and end, and the clip is saved to the phone. There is no server: yt-dlp, Python, QuickJS and FFmpeg all run on the device.
+Moka is a native Android version of [Klip-Klop](https://klip.pambudi.dev). Paste or share a link, pick the start and end, and the clip is saved to the phone. There is no server: yt-dlp, Python, QuickJS and FFmpeg all run on the device.
 
-## Status
+## Features
 
-Work in progress, built in iterations on the `dev` branch.
-
-| Iteration | What | State |
-|---|---|---|
-| 0 + 1 | Project, CI, both styles, onboarding, engine, link reading, settings | in progress |
-| 2 | Preview player, range picker with zoom, time boxes, quality and format | planned |
-| 3 | Download job, notification, save to the gallery | planned |
-| 4 | History | planned |
-| 5 | Instagram login, polish | planned |
+- Paste a link or share a video to Moka from YouTube, TikTok, Instagram or the browser
+- Reads the title, length and available qualities on the phone
+- Preview player with Klip-Klop's controls: tap to play, double-tap to jump 5 s, full screen
+- Two styles: Classic and Modern, each with light and dark themes
+- English and Bahasa Indonesia
+- yt-dlp can be updated from inside the app when a site changes
 
 ## Two styles
 

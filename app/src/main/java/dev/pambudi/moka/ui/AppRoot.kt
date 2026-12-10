@@ -46,7 +46,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.pambudi.moka.data.AppStore
 import dev.pambudi.moka.data.MainTab
 import dev.pambudi.moka.data.NavStyle
+import dev.pambudi.moka.player.PreviewPlayer
+import dev.pambudi.moka.ui.screens.ClipActions
 import dev.pambudi.moka.ui.screens.ClipScreen
+import dev.pambudi.moka.ui.screens.ClipSession
 import dev.pambudi.moka.ui.screens.EngineScreen
 import dev.pambudi.moka.ui.screens.HistoryScreen
 import dev.pambudi.moka.ui.screens.OnboardingScreen
@@ -89,6 +92,13 @@ private fun MainScreen(host: SnackbarHostState) {
     val scope = rememberCoroutineScope()
 
     var engineOpen by rememberSaveable { mutableStateOf(false) }
+    val fullscreen by PreviewPlayer.fullscreen.collectAsStateWithLifecycle()
+    val clipEditor by ClipSession.editor.collectAsStateWithLifecycle()
+    val clipActions = ClipActions(
+        openEngine = { engineOpen = true },
+        openInstagram = { engineOpen = false },
+        openHistory = {},
+    )
     var navHidden by remember { mutableStateOf(false) }
     val autoHide by rememberUpdatedState(settings.autoHide)
     val hideOnScroll = remember {
@@ -137,7 +147,7 @@ private fun MainScreen(host: SnackbarHostState) {
                 key = { tabs[it] },
             ) { page ->
                 when (tabs[page]) {
-                    MainTab.CLIP -> ClipScreen()
+                    MainTab.CLIP -> ClipScreen(clipActions)
                     MainTab.HISTORY -> HistoryScreen(onStart = { goTo(MainTab.CLIP) })
                     MainTab.SETTINGS -> SettingsScreen(onOpenEngine = { engineOpen = true })
                 }
@@ -167,6 +177,14 @@ private fun MainScreen(host: SnackbarHostState) {
             exit = slideOutHorizontally { it / 3 } + fadeOut(),
         ) {
             EngineScreen(onBack = { engineOpen = false })
+        }
+        if (fullscreen) {
+            FullscreenPlayer(
+                PreviewPlayer,
+                rangeStartMs = clipEditor.start * 1000L,
+                rangeEndMs = clipEditor.end * 1000L,
+                onExit = { PreviewPlayer.setFullscreen(false) },
+            )
         }
     }
 }

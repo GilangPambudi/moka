@@ -98,7 +98,7 @@ fun OnboardingScreen() {
             .padding(horizontal = 24.dp, vertical = 16.dp),
     ) {
         Row(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            repeat(2) { i ->
+            repeat(3) { i ->
                 val width by animateDpAsState(if (i == step) 24.dp else 8.dp, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "dot")
                 Box(
                     Modifier
@@ -121,18 +121,18 @@ fun OnboardingScreen() {
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 40.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                if (s == 0) {
-                    Welcome()
-                } else {
-                    Prepare(resumeTick) {
+                when (s) {
+                    0 -> Welcome()
+                    1 -> Prepare(resumeTick) {
                         if (Build.VERSION.SDK_INT >= 33) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                     }
+                    else -> ShareHow()
                 }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (step == 1) {
-                FilledTonalButton(onClick = { step = 0 }, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
+            if (step > 0) {
+                FilledTonalButton(onClick = { step -= 1 }, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
                     Text(stringResource(R.string.back))
                 }
             }
@@ -141,19 +141,21 @@ fun OnboardingScreen() {
                 onClick = {
                     when {
                         step == 0 -> step = 1
-                        failed -> scope.launch { Engine.prepare(context) }
+                        step == 1 && failed -> scope.launch { Engine.prepare(context) }
+                        step == 1 -> step = 2
                         else -> AppStore.updateSettings { it.copy(onboarded = true) }
                     }
                 },
-                enabled = step == 0 || engine.status == EngineStatus.READY || failed,
+                enabled = step != 1 || engine.status == EngineStatus.READY || failed,
                 modifier = Modifier.weight(1f).heightIn(min = 56.dp),
             ) {
                 Text(
                     stringResource(
                         when {
-                            step == 0 -> R.string.get_started
+                            step == 0 -> R.string.next
+                            step == 2 -> R.string.get_started
                             failed -> R.string.retry
-                            engine.status == EngineStatus.READY -> R.string.finish
+                            engine.status == EngineStatus.READY -> R.string.next
                             else -> R.string.preparing
                         },
                     ),
@@ -228,4 +230,27 @@ private fun Prepare(tick: Int, onNotif: () -> Unit) {
             Button(onClick = onNotif) { Text(stringResource(R.string.allow)) }
         }
     }
+}
+
+@Composable
+private fun ShareHow() {
+    val colors = MaterialTheme.colorScheme
+    // A small sketch of Android's share sheet with Moka in the row of apps.
+    Column(
+        Modifier.fillMaxWidth().card(segmentShape(0, 1)).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(stringResource(R.string.share_sheet), style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            listOf(Icons.Filled.Share to null, Icons.Filled.ContentCut to "Moka", Icons.Filled.PhoneAndroid to null).forEach { (icon, label) ->
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ShapeBadge(48.dp, if (label != null) colors.primary else colors.surfaceContainerHighest) {
+                        Icon(icon, null, tint = if (label != null) colors.onPrimary else colors.onSurfaceVariant)
+                    }
+                    Text(label ?: "", style = MaterialTheme.typography.labelSmall)
+                }
+            }
+        }
+    }
+    Title(stringResource(R.string.ob_share_title), stringResource(R.string.ob_share_body))
 }
