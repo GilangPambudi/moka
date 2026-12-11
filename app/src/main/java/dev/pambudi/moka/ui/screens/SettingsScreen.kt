@@ -28,7 +28,6 @@ import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.SwapVert
@@ -68,7 +67,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.pambudi.moka.BuildConfig
 import dev.pambudi.moka.R
 import dev.pambudi.moka.data.AppStore
 import dev.pambudi.moka.data.AppStyle
@@ -281,7 +279,7 @@ fun SettingsScreen(onOpenEngine: () -> Unit, onOpenInstagram: () -> Unit, onOpen
             )
 
             SectionTitle(stringResource(R.string.sec_about))
-            SettingRow(Icons.Filled.Info, stringResource(R.string.version), segmentShape(0, 3), subtitle = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            UpdateRow(segmentShape(0, 3))
             SettingRow(Icons.Filled.Gavel, stringResource(R.string.licenses), segmentShape(1, 3), onClick = onOpenLicenses)
             SettingRow(
                 Icons.AutoMirrored.Filled.OpenInNew,

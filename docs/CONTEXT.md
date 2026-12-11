@@ -26,6 +26,8 @@ Read this first, then `docs/PROJECT.md` for the full spec.
 - Screens outside a `Scaffold` had black text in dark mode (Compose's default content color); `MainActivity` now wraps the app in a `Surface`.
 - Version codes are 1000 + the CI run number, so a CI APK installs over a local test build.
 - From now on, phone testing uses the APK built by GitHub Actions, not local builds.
+- 12 Dec 2026, "perfect navbar actived": both floating nav styles (Floating, Floating with labels) now share one layout like Sheesh's `FloatingPillNavBar`: equal `weight(1f)` slots in a row padded 6 dp, the indicator fills the whole slot (icon and label), keeps its size and only slides with the pager; active icon and label share one colour (Modern `onPrimaryContainer`, Classic `onPrimary`), label not bold; ripple clipped to the indicator shape. Modern bar: 1 dp `outlineVariant` 65% border + shadow; Classic keeps its 12 dp bar, 2 dp `outline` border and 8 dp indicator. The two floating styles now differ only by icon size (24 vs 22 dp).
+- 12 Dec 2026, in-app updater: Settings → About → "Update app" (replaces the plain Version row and shows the version). Tap → `releases/latest` → dialog "Version X is available" with trimmed notes, Update / Later → install permission once (`ACTION_MANAGE_UNKNOWN_APP_SOURCES`, resumes on return) → download to `cacheDir/update` with percent → SHA-256 from the `.apk.sha256` asset (missing or mismatch = error, file deleted) → `PackageInstaller` confirm screen. No check on app start (owner's choice). Debug builds compare and report only. Code: `update/Updater.kt`, `AppUpdate.kt` (state outside the UI), `UpdateReceiver.kt`, `ui/screens/UpdateRow.kt`. Updates only install when the release is signed with the same key as the installed app (currently `signing/debug.keystore` in CI).
 
 ## Build, test, release
 
@@ -62,6 +64,7 @@ Read this first, then `docs/PROJECT.md` for the full spec.
 | `ui/screens/ClipScreen.kt`, `ClipSession.kt`, `EditorCards.kt`, `JobCard.kt` | Clip tab: URL field + platform menu, clipboard chip, player area, info, range card (zoom slider, HH:MM:SS boxes, ±1, use position, `?t=` offer), output card, download + progress card |
 | `ui/screens/HistoryScreen.kt`, `ClipDetailsScreen.kt` | History groups/filters/queue/menu/delete-undo/missing files; details page |
 | `ui/screens/SettingsScreen.kt`, `EngineScreen.kt`, `InstagramScreen.kt`, `LicensesScreen.kt`, `OnboardingScreen.kt` | The rest |
+| `update/` | In-app updater: `Updater` (GitHub release, download, SHA-256, PackageInstaller), `AppUpdate` (state), `UpdateReceiver` (confirm screen) |
 | `util/` | `LinkParser` (platforms.ts port), `Filenames`, `Quality`, `TimeText`, `Range` (zoom window), `Locales`, `Clipboard`, `ClipIntents`, `Cache` |
 
 ## Decisions (with the owner)

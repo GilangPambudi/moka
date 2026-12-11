@@ -25,6 +25,8 @@ Moka is a native Android version of [Klip-Klop](https://klip.pambudi.dev). Paste
 - Two styles: Classic and Modern, each with light and dark themes
 - English and Bahasa Indonesia
 - yt-dlp can be updated from inside the app when a site changes
+- Updates itself from GitHub Releases: Settings → About → Update app checks the latest release, downloads the APK, verifies its SHA-256 and opens Android's installer (no check on app start)
+- Floating navigation bar whose active highlight fills the whole tab slot and slides with the swipe
 
 ## Two styles
 
