@@ -3,6 +3,7 @@
 package dev.pambudi.moka.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -19,11 +20,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.foundation.border
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Settings
@@ -52,12 +51,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.lerp
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import dev.pambudi.moka.R
@@ -114,6 +113,12 @@ fun MainNavBar(
     }
 }
 
+/**
+ * Floating bar like Sheesh's `FloatingPillNavBar`: every tab gets an equal slot and the
+ * indicator fills the whole slot (icon and label), keeps its size and only slides with
+ * the pager. [wide] ("Floating with labels") uses a slightly smaller icon; both modes
+ * share the same slot, indicator, colours and ripple shape.
+ */
 @Composable
 private fun PillBar(
     tabs: List<MainTab>,
@@ -122,7 +127,7 @@ private fun PillBar(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val slots = remember(tabs, wide) { mutableStateMapOf<Int, LayoutCoordinates>() }
+    val slots = remember(tabs) { mutableStateMapOf<Int, LayoutCoordinates>() }
     var box by remember { mutableStateOf<LayoutCoordinates?>(null) }
     val clamped = position.coerceIn(0f, (tabs.size - 1).coerceAtLeast(0).toFloat())
     val density = LocalDensity.current
@@ -131,18 +136,23 @@ private fun PillBar(
     val barShape = if (style.classic) RoundedCornerShape(style.pill) else CircleShape
     val indicatorShape = if (style.classic) RoundedCornerShape(style.medium) else CircleShape
     val indicatorColor = if (style.classic) colors.primary else colors.primaryContainer
+    val border = if (style.classic) {
+        BorderStroke(style.border, colors.outline)
+    } else {
+        BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.65f))
+    }
 
     Surface(
         shape = barShape,
         color = if (style.classic) colors.surfaceContainer else colors.surfaceContainerHigh,
         shadowElevation = if (style.classic) 0.dp else 8.dp,
         tonalElevation = if (style.classic) 0.dp else 3.dp,
+        border = border,
         modifier = modifier
             .navigationBarsPadding()
             .padding(PILL_MARGIN)
             .fillMaxWidth()
-            .height(PILL_HEIGHT)
-            .then(if (style.classic) Modifier.border(style.border, colors.outline, barShape) else Modifier),
+            .height(PILL_HEIGHT),
     ) {
         Box(Modifier.fillMaxSize().onGloballyPositioned { box = it }) {
             val origin = box
@@ -165,22 +175,22 @@ private fun PillBar(
                 }
             }
             Row(
-                Modifier.fillMaxSize().padding(if (wide) 6.dp else 0.dp).padding(horizontal = if (wide) 0.dp else 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(if (wide) 4.dp else 0.dp),
+                Modifier.fillMaxSize().padding(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 tabs.forEachIndexed { i, tab ->
-                    var slot = Modifier.weight(1f).fillMaxHeight()
-                    if (wide) slot = slot.onGloballyPositioned { slots[i] = it }
-                    Box(slot, contentAlignment = Alignment.Center) {
-                        PillTab(
-                            spec = tab.spec(),
-                            selected = i == clamped.roundToInt(),
-                            wide = wide,
-                            onPlaced = { slots[i] = it },
-                            onClick = { onSelect(i) },
-                        )
-                    }
+                    PillTab(
+                        spec = tab.spec(),
+                        selected = i == clamped.roundToInt(),
+                        wide = wide,
+                        shape = indicatorShape,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .onGloballyPositioned { slots[i] = it },
+                        onClick = { onSelect(i) },
+                    )
                 }
             }
         }
@@ -192,7 +202,8 @@ private fun PillTab(
     spec: TabSpec,
     selected: Boolean,
     wide: Boolean,
-    onPlaced: (LayoutCoordinates) -> Unit,
+    shape: Shape,
+    modifier: Modifier,
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -204,29 +215,23 @@ private fun PillTab(
         classic -> colors.onPrimary
         else -> colors.onPrimaryContainer
     }
-    var outer = Modifier.clip(if (classic) RoundedCornerShape(LocalStyle.current.medium) else CircleShape)
-    if (wide) outer = outer.fillMaxSize()
     Column(
-        modifier = outer
-            .clickable(interactionSource = interaction, indication = ripple(), onClick = onClick)
-            .padding(horizontal = if (wide) 0.dp else 4.dp, vertical = if (wide) 0.dp else 6.dp),
+        modifier = modifier
+            .clip(shape)
+            .clickable(interactionSource = interaction, indication = ripple(bounded = true), onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(if (wide) 2.dp else 4.dp, Alignment.CenterVertically),
     ) {
-        var iconBox = Modifier.size(width = if (wide) 24.dp else 60.dp, height = if (wide) 24.dp else 32.dp)
-        if (!wide) iconBox = iconBox.onGloballyPositioned(onPlaced)
-        Box(iconBox.scale(if (pressed) 0.9f else 1f), contentAlignment = Alignment.Center) {
-            Icon(if (selected) spec.selected else spec.icon, null, tint = tint, modifier = Modifier.size(if (wide) 22.dp else 24.dp))
-        }
+        Icon(
+            if (selected) spec.selected else spec.icon,
+            null,
+            tint = tint,
+            modifier = Modifier.size(if (wide) 22.dp else 24.dp).scale(if (pressed) 0.9f else 1f),
+        )
         Text(
             stringResource(spec.label),
             style = MaterialTheme.typography.labelMedium,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = when {
-                !selected -> colors.onSurfaceVariant
-                classic && wide -> colors.onPrimary
-                else -> colors.onSurface
-            },
+            color = tint,
             maxLines = 1,
         )
     }
