@@ -2,9 +2,6 @@
 set -u
 
 PKG=dev.pambudi.moka
-LINK='https://www.youtube.com/watch?v=aqz-KE-bpKQ'
-CLIP_START=65
-CLIP_END=100
 OUT="shots/api${API_LEVEL:-34}"
 DBG="$OUT/debug"
 mkdir -p "$OUT" "$DBG"
@@ -133,17 +130,6 @@ swipe_v() {
   sleep 2
 }
 
-# A y position for vertical swipes that is not on the range slider (it takes any drag).
-safe_y() {
-  local want="$1"
-  if dump && read -r _ _ _ sy1 _ sy2 _ < <(find_xy '^Start .*End '); then
-    if [ "$want" -gt $((sy1 - 80)) ] && [ "$want" -lt $((sy2 + 80)) ]; then
-      if [ $((sy2 + 200)) -lt 1750 ]; then want=$((sy2 + 200)); else want=$((sy1 - 200)); fi
-    fi
-  fi
-  echo "$want"
-}
-
 adb wait-for-device
 log "device sdk $(adb shell getprop ro.build.version.sdk) abilist $(adb shell getprop ro.product.cpu.abilist)"
 { adb shell getprop | grep -i -E 'native.bridge|abilist|version.sdk'; adb shell ls /proc/sys/fs/binfmt_misc; } > "$DBG/props.txt" 2>&1
@@ -199,44 +185,6 @@ else
   log "no onboarding shown"
 fi
 
-# Emulator only: the x86_64 emulator runs Moka's arm64 Python through ARM translation. The x86_64
-# translation runner inherits the engine's LD_LIBRARY_PATH and refuses to start when an arm64 copy
-# of a system library sits there. Move only those clashing files aside, inside the app data.
-fix_engine() {
-  local base="/data/data/$PKG/no_backup/youtubedl-android/packages"
-  adb root >/dev/null 2>&1
-  sleep 5
-  adb wait-for-device
-  local apkdir
-  apkdir=$(adb shell pm path "$PKG" | head -1 | tr -d '\r' | sed 's/^package://; s#/base.apk$##')
-  local libdir="$apkdir/lib/arm64"
-  {
-    echo "libdir $libdir"
-    adb shell ls -la "$libdir"
-    adb shell ls "$base"
-    adb shell "ls -la $base/*/usr/lib | head -150"
-  } > "$DBG/engine-files.txt" 2>&1
-  local ldp="$base/python/usr/lib:$base/ffmpeg/usr/lib:$base/aria2c/usr/lib"
-  local out lib
-  for _ in $(seq 1 20); do
-    out=$(adb shell "cd /data/local/tmp && LD_LIBRARY_PATH=$ldp PYTHONHOME=$base/python/usr HOME=$base/python/usr PYTHONDONTWRITEBYTECODE=1 $libdir/libpython.so -B -c 'print(40 + 2)'" 2>&1 | tr -d '\r')
-    echo "$out" | head -5 >> "$DBG/engine-fix.txt"
-    lib=$(echo "$out" | grep -o '"[^"]*" is for EM_AARCH64' | head -1 | cut -d'"' -f2)
-    case "$lib" in
-      "$base"/*) log "moving aside $lib"; adb shell mv "$lib" "$lib.x86emu" ;;
-      *) break ;;
-    esac
-  done
-  log "python check: $(echo "$out" | tail -1)"
-  adb unroot >/dev/null 2>&1
-  sleep 5
-  adb wait-for-device
-  sleep 2
-}
-
-fix_engine
-PROBE=yes
-
 pass() {
   local mode="$1"
   log "=== $mode pass ==="
@@ -249,89 +197,16 @@ pass() {
   tap '^Settings$' lowest
   wait_for '^Appearance$' 30
   sleep 3
-  shot "04-settings-$mode"
-  tap '^Clip$' lowest
+  shot "02-settings-$mode"
+
+  swipe_v 1700 700 1500
   sleep 2
-
-  [ "$PROBE" = yes ] || return 0
-  log "sharing link"
-  adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '$LINK' -n $PKG/.MainActivity" >/dev/null
-  local t=0 state=wait
-  while [ "$t" -lt 480 ]; do
-    if dump; then
-      if find_xy '^Range$' >/dev/null; then state=ready; break; fi
-      if find_xy '^Copy details$' >/dev/null; then state=failed; break; fi
-    fi
-    sleep 5; t=$((t + 7))
-  done
-  log "probe state: $state after ~${t}s"
-  if [ "$state" != ready ]; then
-    cp ui.xml "$DBG/probe-$mode.xml" 2>/dev/null
-    adb exec-out screencap -p > "$DBG/probe-$mode.png"
-    PROBE=no
-    return 0
-  fi
-  sleep 9
-  adb exec-out screencap -p > "$DBG/loaded-top-$mode.png"
-
-  dump
-  local ry
-  read -r _ ry _ < <(find_xy '^Range$')
-  local delta=$((ry - 220))
-  while [ "$delta" -gt 60 ]; do
-    local step=$delta
-    [ "$step" -gt 1300 ] && step=1300
-    swipe_v 1700 $((1700 - step - 25)) 1500
-    delta=$((delta - step))
-  done
-  local ys
-  ys=$(safe_y 900)
-  swipe_v "$ys" $((ys + 170)) 800
+  tap '^yt-dlp'
+  wait_for 'Nothing goes through a server' 30
+  sleep 3
+  shot "03-engine-$mode"
+  adb shell input keyevent 4
   sleep 2
-
-  dump
-  local plan
-  plan=$(python3 - "$DENSITY" "$CLIP_START" "$CLIP_END" <<'PY'
-import re, sys, xml.etree.ElementTree as ET
-dens, s, e = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-root = ET.parse('ui.xml').getroot()
-for n in root.iter('node'):
-    d = n.get('content-desc') or ''
-    m = re.match(r'Start (\S+), End (\S+)', d)
-    if not m:
-        continue
-    x1, y1, x2, y2 = map(int, re.findall(r'-?\d+', n.get('bounds')))
-    parts = [int(p) for p in m.group(2).split(':')]
-    dur = 0
-    for p in parts:
-        dur = dur * 60 + p
-    pad = 14 * dens / 160
-    inner = (x2 - x1) - 2 * pad
-    y = (y1 + y2) // 2
-    sx0 = x1 + pad / 2
-    sx1 = x1 + pad / 2 + (s + 0.5) / dur * inner
-    ex0 = x2 - pad / 2
-    ex1 = x1 + pad * 1.5 + (e + 0.5) / dur * inner
-    print(int(sx0), int(sx1), int(ex0), int(ex1), y, dur)
-    break
-PY
-)
-  log "slider plan: $plan"
-  if [ -n "$plan" ]; then
-    read -r sx0 sx1 ex0 ex1 sy dur <<< "$plan"
-    adb shell input swipe "$sx0" "$sy" "$sx1" "$sy" 1200
-    sleep 2
-    adb shell input swipe "$ex0" "$sy" "$ex1" "$sy" 1200
-    sleep 6
-  fi
-  shot "03-clip-range-$mode"
-
-  for _ in 1 2 3; do
-    ys=$(safe_y 1300)
-    swipe_v "$ys" $((ys + 800)) 600
-  done
-  sleep 4
-  shot "02-clip-loaded-$mode"
 }
 
 pass light
