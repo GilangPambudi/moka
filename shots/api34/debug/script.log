@@ -1,0 +1,29 @@
+[03:17:30] device sdk 34 abilist x86_64,arm64-v8a
+[03:17:31] density 420
+[03:17:31] installing apk/Moka-v0.2.0.apk
+Performing Streamed Install
+Success
+Night mode: no
+[03:20:01] timeout waiting for /^Welcome to Moka$/
+[03:20:01] no onboarding shown
+[03:20:01] === light pass ===
+Night mode: no
+[03:21:34] timeout waiting for /Paste or share a link/
+[03:21:40] captured 01-home-light
+[03:22:21] timeout waiting for /^Settings$/
+[03:23:01] timeout waiting for /^Appearance$/
+[03:23:07] captured 04-settings-light
+[03:23:48] timeout waiting for /^Clip$/
+[03:23:50] sharing link
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+[03:31:56] probe state: wait after ~483s
+[03:31:56] === dark pass ===
+Night mode: yes
+[03:33:29] timeout waiting for /Paste or share a link/
+[03:33:35] captured 01-home-dark
+[03:34:15] timeout waiting for /^Settings$/
+[03:34:55] timeout waiting for /^Appearance$/
+[03:35:02] captured 04-settings-dark
+[03:35:42] timeout waiting for /^Clip$/
+[03:35:44] done
+[03:35:44] collecting logs
