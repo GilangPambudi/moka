@@ -12,11 +12,29 @@ exec > >(tee -a "$DBG/script.log") 2>&1
 
 log() { echo "[$(date +%H:%M:%S)] $*"; }
 
-dump() {
+dump_raw() {
   rm -f ui.xml
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1
   [ -s ui.xml ]
+}
+
+# System "isn't responding" dialogs cover the app on a busy emulator: wait for Moka, close anything else.
+dump() {
+  dump_raw || return 1
+  if grep -qE "isn(&apos;|')t responding" ui.xml; then
+    local btn='^Close app$'
+    grep -qE "Moka isn(&apos;|')t responding" ui.xml && btn='^Wait$'
+    local cx cy
+    if read -r cx cy _ < <(find_xy "$btn"); then
+      log "dismissing an ANR dialog with /$btn/"
+      adb shell input tap "$cx" "$cy"
+      sleep 3
+      demo
+    fi
+    dump_raw || return 1
+  fi
+  return 0
 }
 
 # Prints "cx cy x1 y1 x2 y2 desc" of the node whose text or content-desc matches the regex.
@@ -140,6 +158,7 @@ if ! adb install -r -g "$APK"; then
 fi
 
 adb shell cmd overlay enable com.android.internal.systemui.navbar.gestural
+adb shell settings put global hide_error_dialogs 1
 adb shell settings put global sysui_demo_allowed 1
 sleep 3
 demo
@@ -180,6 +199,42 @@ else
   log "no onboarding shown"
 fi
 
+# Emulator only: the x86_64 emulator runs Moka's arm64 Python through ARM translation. The x86_64
+# translation runner inherits the engine's LD_LIBRARY_PATH and refuses to start when an arm64 copy
+# of a system library sits there. Move only those clashing files aside, inside the app data.
+fix_engine() {
+  local base="/data/data/$PKG/no_backup/youtubedl-android/packages"
+  adb root >/dev/null 2>&1
+  sleep 5
+  adb wait-for-device
+  local apkdir
+  apkdir=$(adb shell pm path "$PKG" | head -1 | tr -d '\r' | sed 's/^package://; s#/base.apk$##')
+  local libdir="$apkdir/lib/arm64"
+  {
+    echo "libdir $libdir"
+    adb shell ls -la "$libdir"
+    adb shell ls "$base"
+    adb shell "ls -la $base/*/usr/lib | head -150"
+  } > "$DBG/engine-files.txt" 2>&1
+  local ldp="$base/python/usr/lib:$base/ffmpeg/usr/lib:$base/aria2c/usr/lib"
+  local out lib
+  for _ in $(seq 1 20); do
+    out=$(adb shell "cd /data/local/tmp && LD_LIBRARY_PATH=$ldp PYTHONHOME=$base/python/usr HOME=$base/python/usr PYTHONDONTWRITEBYTECODE=1 $libdir/libpython.so -B -c 'print(40 + 2)'" 2>&1 | tr -d '\r')
+    echo "$out" | head -5 >> "$DBG/engine-fix.txt"
+    lib=$(echo "$out" | grep -o '"[^"]*" is for EM_AARCH64' | head -1 | cut -d'"' -f2)
+    case "$lib" in
+      "$base"/*) log "moving aside $lib"; adb shell mv "$lib" "$lib.x86emu" ;;
+      *) break ;;
+    esac
+  done
+  log "python check: $(echo "$out" | tail -1)"
+  adb unroot >/dev/null 2>&1
+  sleep 5
+  adb wait-for-device
+  sleep 2
+}
+
+fix_engine
 PROBE=yes
 
 pass() {
