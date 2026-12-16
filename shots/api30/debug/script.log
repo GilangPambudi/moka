@@ -1,0 +1,31 @@
+[03:17:13] device sdk 30 abilist x86_64,x86,arm64-v8a,armeabi-v7a,armeabi
+[03:17:13] density 420
+[03:17:13] installing apk/Moka-v0.2.0.apk
+Performing Streamed Install
+Success
+Night mode: no
+[03:17:53] captured 00-onboarding-light
+Night mode: yes
+[03:18:05] captured 00-onboarding-dark
+Night mode: no
+[03:18:13] tap /^Next$/ at 540,2242
+[03:18:17] engine ready: yes
+[03:18:19] tap /^Next$/ at 786,2242
+[03:18:23] tap /^Get started$/ at 787,2242
+[03:18:25] === light pass ===
+Night mode: no
+[03:18:45] captured 01-home-light
+[03:18:47] tap /^Settings$/ at 865,2258
+[03:18:56] captured 04-settings-light
+[03:18:58] tap /^Clip$/ at 215,2258
+[03:19:02] sharing link
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+[03:19:04] probe state: failed after ~0s
+[03:19:04] === dark pass ===
+Night mode: yes
+[03:19:24] captured 01-home-dark
+[03:19:25] tap /^Settings$/ at 865,2258
+[03:19:35] captured 04-settings-dark
+[03:19:37] tap /^Clip$/ at 215,2258
+[03:19:41] done
+[03:19:41] collecting logs

@@ -1,0 +1,2 @@
+--------- beginning of crash
+12-16 03:19:02.649  6683  6683 F linker  : CANNOT LINK EXECUTABLE "/system/bin/ndk_translation_program_runner_binfmt_misc_arm64": "/data/data/dev.pambudi.moka/no_backup/youtubedl-android/packages/ffmpeg/usr/lib/libandroid.so" is for EM_AARCH64 (183) instead of EM_X86_64 (62)
