@@ -1,0 +1,163 @@
+libdir /data/app/~~AwqGWOxQBZntn7YERV2nAA==/dev.pambudi.moka-v7mmnQrB-pYJjRXdHOshwA==/lib/arm64
+total 50268
+drwxr-xr-x 2 system system     4096 2026-12-16 03:39 .
+drwxr-xr-x 3 system system     4096 2026-12-16 03:39 ..
+-rwxr-xr-x 1 system system    10096 1981-01-01 01:01 libandroidx.graphics.path.so
+-rwxr-xr-x 1 system system   317120 1981-01-01 01:01 libffmpeg.so
+-rwxr-xr-x 1 system system 35624931 1981-01-01 01:01 libffmpeg.zip.so
+-rwxr-xr-x 1 system system   233664 1981-01-01 01:01 libffprobe.so
+-rwxr-xr-x 1 system system     4384 1981-01-01 01:01 libpython.so
+-rwxr-xr-x 1 system system 14305904 1981-01-01 01:01 libpython.zip.so
+-rwxr-xr-x 1 system system   916104 1981-01-01 01:01 libqjs.so
+ffmpeg
+python
+/data/data/dev.pambudi.moka/no_backup/youtubedl-android/packages/ffmpeg/usr/lib:
+total 76264
+drwx------ 5 u0_a167 u0_a167     8192 2026-12-16 03:40 .
+drwx------ 3 u0_a167 u0_a167     4096 2026-12-16 03:40 ..
+drwx------ 2 u0_a167 u0_a167     4096 2026-12-16 03:40 girepository-1.0
+drwx------ 3 u0_a167 u0_a167     4096 2026-12-16 03:40 glib-2.0
+-rw------- 1 u0_a167 u0_a167   357526 2026-12-16 03:40 libOpenCL.a
+-rw------- 1 u0_a167 u0_a167      979 2026-12-16 03:40 libOpenCL.la
+-rw------- 1 u0_a167 u0_a167   167392 2026-12-16 03:40 libOpenCL.so
+lrwxrwxrwx 1 u0_a167 u0_a167       12 2026-12-16 03:40 libOpenCL.so.1 -> libOpenCL.so
+-rw------- 1 u0_a167 u0_a167    12728 2026-12-16 03:40 libOpenSLES.so
+-rw------- 1 u0_a167 u0_a167  4397920 2026-12-16 03:40 libSvtAv1Enc.so
+-rw------- 1 u0_a167 u0_a167    10536 2026-12-16 03:40 libandroid-glob.so
+-rw------- 1 u0_a167 u0_a167    59392 2026-12-16 03:40 libandroid.so
+-rw------- 1 u0_a167 u0_a167  6737088 2026-12-16 03:40 libaom.so
+-rw------- 1 u0_a167 u0_a167   172728 2026-12-16 03:40 libass.so
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libavcodec.so -> libavcodec.so.61.19.101
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libavcodec.so.61 -> libavcodec.so.61.19.101
+-rw------- 1 u0_a167 u0_a167 13135752 2026-12-16 03:40 libavcodec.so.61.19.101
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libavdevice.so -> libavdevice.so.61.3.100
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libavdevice.so.61 -> libavdevice.so.61.3.100
+-rw------- 1 u0_a167 u0_a167    19704 2026-12-16 03:40 libavdevice.so.61.3.100
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libavfilter.so -> libavfilter.so.10.4.100
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libavfilter.so.10 -> libavfilter.so.10.4.100
+-rw------- 1 u0_a167 u0_a167  4585288 2026-12-16 03:40 libavfilter.so.10.4.100
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libavformat.so -> libavformat.so.61.7.100
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libavformat.so.61 -> libavformat.so.61.7.100
+-rw------- 1 u0_a167 u0_a167  2662088 2026-12-16 03:40 libavformat.so.61.7.100
+lrwxrwxrwx 1 u0_a167 u0_a167       22 2026-12-16 03:40 libavutil.so -> libavutil.so.59.39.100
+lrwxrwxrwx 1 u0_a167 u0_a167       22 2026-12-16 03:40 libavutil.so.59 -> libavutil.so.59.39.100
+-rw------- 1 u0_a167 u0_a167   744936 2026-12-16 03:40 libavutil.so.59.39.100
+-rw------- 1 u0_a167 u0_a167   248040 2026-12-16 03:40 libbluray.so
+-rw------- 1 u0_a167 u0_a167   133120 2026-12-16 03:40 libbrotlicommon.so
+-rw------- 1 u0_a167 u0_a167    44680 2026-12-16 03:40 libbrotlidec.so
+-rw------- 1 u0_a167 u0_a167   655032 2026-12-16 03:40 libbrotlienc.so
+lrwxrwxrwx 1 u0_a167 u0_a167       15 2026-12-16 03:40 libbz2.so -> libbz2.so.1.0.8
+lrwxrwxrwx 1 u0_a167 u0_a167       15 2026-12-16 03:40 libbz2.so.1.0 -> libbz2.so.1.0.8
+-rw------- 1 u0_a167 u0_a167    50328 2026-12-16 03:40 libbz2.so.1.0.8
+-rw------- 1 u0_a167 u0_a167     3944 2026-12-16 03:40 libcharset.so
+-rw------- 1 u0_a167 u0_a167   746560 2026-12-16 03:40 libdav1d.so
+-rw------- 1 u0_a167 u0_a167    85912 2026-12-16 03:40 libffi.so
+-rw------- 1 u0_a167 u0_a167   695944 2026-12-16 03:40 libfftw3.so
+-rw------- 1 u0_a167 u0_a167    23288 2026-12-16 03:40 libfftw3_threads.so
+-rw------- 1 u0_a167 u0_a167   696136 2026-12-16 03:40 libfftw3f.so
+-rw------- 1 u0_a167 u0_a167    23352 2026-12-16 03:40 libfftw3f_threads.so
+-rw------- 1 u0_a167 u0_a167  1338488 2026-12-16 03:40 libfftw3l.so
+-rw------- 1 u0_a167 u0_a167    23352 2026-12-16 03:40 libfftw3l_threads.so
+-rw------- 1 u0_a167 u0_a167   267672 2026-12-16 03:40 libfontconfig.so
+-rw------- 1 u0_a167 u0_a167   636152 2026-12-16 03:40 libfreetype.so
+-rw------- 1 u0_a167 u0_a167   114224 2026-12-16 03:40 libfribidi.so
+lrwxrwxrwx 1 u0_a167 u0_a167       15 2026-12-16 03:40 libgio-2.0.so -> libgio-2.0.so.0
+lrwxrwxrwx 1 u0_a167 u0_a167       22 2026-12-16 03:40 libgio-2.0.so.0 -> libgio-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167  1861136 2026-12-16 03:40 libgio-2.0.so.0.8600.0
+lrwxrwxrwx 1 u0_a167 u0_a167       24 2026-12-16 03:40 libgirepository-2.0.so -> libgirepository-2.0.so.0
+lrwxrwxrwx 1 u0_a167 u0_a167       31 2026-12-16 03:40 libgirepository-2.0.so.0 -> libgirepository-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167   222560 2026-12-16 03:40 libgirepository-2.0.so.0.8600.0
+lrwxrwxrwx 1 u0_a167 u0_a167       16 2026-12-16 03:40 libglib-2.0.so -> libglib-2.0.so.0
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libglib-2.0.so.0 -> libglib-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167  1273168 2026-12-16 03:40 libglib-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167   331152 2026-12-16 03:40 libgme.so
+lrwxrwxrwx 1 u0_a167 u0_a167       19 2026-12-16 03:40 libgmodule-2.0.so -> libgmodule-2.0.so.0
+lrwxrwxrwx 1 u0_a167 u0_a167       26 2026-12-16 03:40 libgmodule-2.0.so.0 -> libgmodule-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167    12896 2026-12-16 03:40 libgmodule-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167   402272 2026-12-16 03:40 libgmp.so
+-rw------- 1 u0_a167 u0_a167    48592 2026-12-16 03:40 libgmpxx.so
+-rw------- 1 u0_a167 u0_a167    47744 2026-12-16 03:40 libgnutls-dane.so
+-rw------- 1 u0_a167 u0_a167  1847760 2026-12-16 03:40 libgnutls.so
+-rw------- 1 u0_a167 u0_a167    79448 2026-12-16 03:40 libgnutlsxx.so
+lrwxrwxrwx 1 u0_a167 u0_a167       19 2026-12-16 03:40 libgobject-2.0.so -> libgobject-2.0.so.0
+lrwxrwxrwx 1 u0_a167 u0_a167       26 2026-12-16 03:40 libgobject-2.0.so.0 -> libgobject-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167   356824 2026-12-16 03:40 libgobject-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167   177008 2026-12-16 03:40 libgraphite2.so
+lrwxrwxrwx 1 u0_a167 u0_a167       19 2026-12-16 03:40 libgthread-2.0.so -> libgthread-2.0.so.0
+lrwxrwxrwx 1 u0_a167 u0_a167       26 2026-12-16 03:40 libgthread-2.0.so.0 -> libgthread-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167     4248 2026-12-16 03:40 libgthread-2.0.so.0.8600.0
+-rw------- 1 u0_a167 u0_a167    45296 2026-12-16 03:40 libharfbuzz-cairo.so
+-rw------- 1 u0_a167 u0_a167   117312 2026-12-16 03:40 libharfbuzz-gobject.so
+-rw------- 1 u0_a167 u0_a167  1234880 2026-12-16 03:40 libharfbuzz-subset.so
+-rw------- 1 u0_a167 u0_a167  1097264 2026-12-16 03:40 libharfbuzz.so
+lrwxrwxrwx 1 u0_a167 u0_a167       18 2026-12-16 03:40 libhogweed.so -> libhogweed.so.6.11
+lrwxrwxrwx 1 u0_a167 u0_a167       18 2026-12-16 03:40 libhogweed.so.6 -> libhogweed.so.6.11
+-rw------- 1 u0_a167 u0_a167   290976 2026-12-16 03:40 libhogweed.so.6.11
+-rw------- 1 u0_a167 u0_a167  1082512 2026-12-16 03:40 libiconv.so
+-rw------- 1 u0_a167 u0_a167   194016 2026-12-16 03:40 libidn2.so
+-rw------- 1 u0_a167 u0_a167   350592 2026-12-16 03:40 liblcms2.so
+lrwxrwxrwx 1 u0_a167 u0_a167       16 2026-12-16 03:40 liblzma.so -> liblzma.so.5.8.1
+lrwxrwxrwx 1 u0_a167 u0_a167       16 2026-12-16 03:40 liblzma.so.5 -> liblzma.so.5.8.1
+-rw------- 1 u0_a167 u0_a167   159272 2026-12-16 03:40 liblzma.so.5.8.1
+-rw------- 1 u0_a167 u0_a167    42208 2026-12-16 03:40 libmediandk.so
+-rw------- 1 u0_a167 u0_a167   244848 2026-12-16 03:40 libmp3lame.so
+lrwxrwxrwx 1 u0_a167 u0_a167       13 2026-12-16 03:40 libmp3lame.so.0 -> libmp3lame.so
+-rw------- 1 u0_a167 u0_a167   241368 2026-12-16 03:40 libmpg123.so
+lrwxrwxrwx 1 u0_a167 u0_a167       17 2026-12-16 03:40 libnettle.so -> libnettle.so.8.11
+lrwxrwxrwx 1 u0_a167 u0_a167       17 2026-12-16 03:40 libnettle.so.8 -> libnettle.so.8.11
+-rw------- 1 u0_a167 u0_a167   311344 2026-12-16 03:40 libnettle.so.8.11
+-rw------- 1 u0_a167 u0_a167    27760 2026-12-16 03:40 libogg.so
+-rw------- 1 u0_a167 u0_a167   138424 2026-12-16 03:40 libopencore-amrnb.so
+-rw------- 1 u0_a167 u0_a167    66296 2026-12-16 03:40 libopencore-amrwb.so
+-rw------- 1 u0_a167 u0_a167  1606168 2026-12-16 03:40 libopenmpt.so
+-rw------- 1 u0_a167 u0_a167   308248 2026-12-16 03:40 libopus.so
+-rw------- 1 u0_a167 u0_a167    51264 2026-12-16 03:40 libout123.so
+-rw------- 1 u0_a167 u0_a167   452512 2026-12-16 03:40 libpcre2-16.so
+-rw------- 1 u0_a167 u0_a167   434056 2026-12-16 03:40 libpcre2-32.so
+-rw------- 1 u0_a167 u0_a167   482256 2026-12-16 03:40 libpcre2-8.so
+-rw------- 1 u0_a167 u0_a167     6960 2026-12-16 03:40 libpcre2-posix.so
+lrwxrwxrwx 1 u0_a167 u0_a167       11 2026-12-16 03:40 libpng.so -> libpng16.so
+-rw------- 1 u0_a167 u0_a167   176736 2026-12-16 03:40 libpng16.so
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libpostproc.so -> libpostproc.so.58.3.100
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libpostproc.so.58 -> libpostproc.so.58.3.100
+-rw------- 1 u0_a167 u0_a167    38160 2026-12-16 03:40 libpostproc.so.58.3.100
+lrwxrwxrwx 1 u0_a167 u0_a167       17 2026-12-16 03:40 librav1e.so -> librav1e.so.0.8.1
+lrwxrwxrwx 1 u0_a167 u0_a167       17 2026-12-16 03:40 librav1e.so.0 -> librav1e.so.0.8.1
+-rw------- 1 u0_a167 u0_a167  2264936 2026-12-16 03:40 librav1e.so.0.8.1
+-rw------- 1 u0_a167 u0_a167   450552 2026-12-16 03:40 librubberband-jni.so
+-rw------- 1 u0_a167 u0_a167   446448 2026-12-16 03:40 librubberband.so
+-rw------- 1 u0_a167 u0_a167  1485656 2026-12-16 03:40 libsamplerate.so
+-rw------- 1 u0_a167 u0_a167    20448 2026-12-16 03:40 libsharpyuv.so
+-rw------- 1 u0_a167 u0_a167   247392 2026-12-16 03:40 libsodium.so
+-rw------- 1 u0_a167 u0_a167     9200 2026-12-16 03:40 libsoxr-lsr.so
+-rw------- 1 u0_a167 u0_a167   961800 2026-12-16 03:40 libsoxr.so
+-rw------- 1 u0_a167 u0_a167   788608 2026-12-16 03:40 libsrt.so
+-rw------- 1 u0_a167 u0_a167   534456 2026-12-16 03:40 libssh.so
+lrwxrwxrwx 1 u0_a167 u0_a167       24 2026-12-16 03:40 libswresample.so -> libswresample.so.5.3.100
+lrwxrwxrwx 1 u0_a167 u0_a167       24 2026-12-16 03:40 libswresample.so.5 -> libswresample.so.5.3.100
+-rw------- 1 u0_a167 u0_a167   100448 2026-12-16 03:40 libswresample.so.5.3.100
+lrwxrwxrwx 1 u0_a167 u0_a167       21 2026-12-16 03:40 libswscale.so -> libswscale.so.8.3.100
+lrwxrwxrwx 1 u0_a167 u0_a167       21 2026-12-16 03:40 libswscale.so.8 -> libswscale.so.8.3.100
+-rw------- 1 u0_a167 u0_a167   760368 2026-12-16 03:40 libswscale.so.8.3.100
+-rw------- 1 u0_a167 u0_a167    62440 2026-12-16 03:40 libsyn123.so
+-rw------- 1 u0_a167 u0_a167   146472 2026-12-16 03:40 libtheora.so
+-rw------- 1 u0_a167 u0_a167    43512 2026-12-16 03:40 libtheoradec.so
+-rw------- 1 u0_a167 u0_a167   126384 2026-12-16 03:40 libtheoraenc.so
+-rw------- 1 u0_a167 u0_a167    31144 2026-12-16 03:40 libudfread.so
+-rw------- 1 u0_a167 u0_a167  2011248 2026-12-16 03:40 libunistring.so
+drwx------ 3 u0_a167 u0_a167     4096 2026-12-16 03:40 libv4l
+-rw------- 1 u0_a167 u0_a167    20280 2026-12-16 03:40 libv4l1.so
+-rw------- 1 u0_a167 u0_a167    49584 2026-12-16 03:40 libv4l2.so
+-rw------- 1 u0_a167 u0_a167    22080 2026-12-16 03:40 libv4l2rds.so
+-rw------- 1 u0_a167 u0_a167   128136 2026-12-16 03:40 libv4lconvert.so
+-rw------- 1 u0_a167 u0_a167   880392 2026-12-16 03:40 libvidstab.so
+-rw------- 1 u0_a167 u0_a167   735056 2026-12-16 03:40 libvmaf.so
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libvo-amrwbenc.so -> libvo-amrwbenc.so.0.0.4
+lrwxrwxrwx 1 u0_a167 u0_a167       23 2026-12-16 03:40 libvo-amrwbenc.so.0 -> libvo-amrwbenc.so.0.0.4
+-rw------- 1 u0_a167 u0_a167    86928 2026-12-16 03:40 libvo-amrwbenc.so.0.0.4
+-rw------- 1 u0_a167 u0_a167   150272 2026-12-16 03:40 libvorbis.so
+-rw------- 1 u0_a167 u0_a167   647104 2026-12-16 03:40 libvorbisenc.so
+-rw------- 1 u0_a167 u0_a167    28472 2026-12-16 03:40 libvorbisfile.so
+lrwxrwxrwx 1 u0_a167 u0_a167       16 2026-12-16 03:40 libvpx.so -> libvpx.so.11.0.1
+lrwxrwxrwx 1 u0_a167 u0_a167       16 2026-12-16 03:40 libvpx.so.11 -> libvpx.so.11.0.1
+lrwxrwxrwx 1 u0_a167 u0_a167       16 2026-12-16 03:40 libvpx.so.11.0 -> libvpx.so.11.0.1
